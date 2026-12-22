@@ -1,0 +1,12 @@
+{
+"name":"格鲁莫世界 · GRUMO",
+"short_name":"格鲁莫",
+"description":"把油画棒小剧场装进口袋",
+"lang":"zh-CN",
+"start_url":"./index.html",
+"scope":"./",
+"display":"standalone",
+"background_color":"#ffda72",
+"theme_color":"#ffda72",
+"icons":[{"src":"art/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"art/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]
+}
