@@ -1,15 +1,18 @@
-const prefix='grumo28-',cacheName=prefix+'02',base=new URL('./',self.location.href)
-const startup=['index.html','art/brush.woff2']
-self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(cacheName);await self.skipWaiting()})()))
-self.addEventListener('activate',event=>event.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k);await self.clients.claim()})()))
-self.addEventListener('fetch',event=>{
- const req=event.request,u=new URL(req.url)
- if(req.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||req.headers.has('Range'))return
- const key=u.pathname.slice(base.pathname.length)||'index.html'
- if(!startup.includes(key))return
- event.respondWith((async()=>{
-   const c=await caches.open(cacheName),fixed=new URL(key,base).href
-   try{let res=await fetch(req,{cache:'no-cache'});if(res.ok)await c.put(fixed,res.clone());return res}
-   catch(e){return await c.match(fixed)||Response.error()}
- })())
+const v='grumo28-30b',base=new URL('./',self.location.href)
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('grumo28-')&&k!==v)await caches.delete(k);await self.clients.claim()})()))
+self.addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url)
+ if(r.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||r.headers.has('range')||u.search)return
+ const path=decodeURIComponent(u.pathname.slice(base.pathname.length))||'index.html'
+ const page=['index.html','work/27/格鲁莫世界/index.html','work/27/格鲁莫世界/月亮.html','work/27/格鲁莫世界/字跑了.html','work/27/格鲁莫世界/别打拍子.html'].includes(path)
+ const art=path.startsWith('art/')&&/\.(woff2|webp|png)$/.test(path)
+ if(!art&&!page)return
+ const key=new URL(path,base).href
+ const cache=caches.open(v),previous=cache.then(c=>c.match(key)).catch(()=>undefined)
+ const pull=async()=>{const res=await fetch(r);if(res.ok&&!res.redirected){const copy=res.clone();cache.then(c=>c.put(key,copy)).catch(()=>{})}return res}
+ if(art){e.respondWith(previous.then(x=>x||pull()));return}
+ const network=pull()
+ e.waitUntil(network.then(()=>{},()=>{}))
+ e.respondWith(previous.then(stored=>stored?Promise.race([network.then(x=>x.ok?x:stored).catch(()=>stored),new Promise(resolve=>setTimeout(()=>resolve(stored),950))]):network))
 })

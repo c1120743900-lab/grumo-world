@@ -46,7 +46,7 @@ const seconds=n=>Math.floor(Math.round(n)/60)+':'+('0'+Math.round(n)%60).slice(-
 function install(){
  for(let f of films.filter(f=>f.id!=='trio')){
    let n=btn('','rackItem'+(f.id==='voice'?' wip':''),()=>project(f)),poster=make('span','poster cut')
-   poster.append(art('art/f-'+f.id+'.webp'),make('small','',seconds(f.duration)),make('span','go','▶'))
+   poster.append(art('art/quick/f-'+f.id+'.webp'),make('small','',seconds(f.duration)),make('span','go','▶'))
    n.append(poster,make('strong','',f.title),make('small','',f.id==='voice'?f.kind:f.actors.map(name).join('、')))
    $('#films').append(n)
  }
@@ -70,6 +70,7 @@ function install(){
 }
 let panel=$('#panel'),view=$('#view')
 function clearView(){
+ if(leaveScreen)leaveScreen()
  const v=view.querySelector('video,audio');if(v){v.pause();v.removeAttribute('src');v.load()}
  view.replaceChildren()
 }
@@ -90,14 +91,30 @@ function lastWatch(){
    item.replaceChildren(btn('上次看过 · '+f.title,'',()=>project(f)))
  }catch{}
 }
+const fastSource=src=>src
+// Keep a single active player. Loading another film invalidates all pending callbacks.
+let leaveScreen=null
 function project(f,added=false){
  sheet('film')
- const v=make('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','')
- if(!added||local(f.poster))v.poster=f.poster
- v.src=f.src
- const info=make('div','summary')
+ const movie=make('div','screen30'),info=make('div','summary')
+ const poster=added?(local(f.poster)?f.poster:''):'art/f-'+f.id+'.webp'
+ const image=make('img','still30')
+ image.alt='';image.fetchPriority='high'
+ if(poster)image.src=poster
+ const controls=make('div','message30'),notice=make('span','sourceNote')
+ notice.setAttribute('role','status')
+ notice.setAttribute('aria-live','polite')
+ const again=btn('重新播放','replay30',()=>openStream(current,0))
+ controls.append(notice,again)
+ movie.append(image,controls)
  panel.setAttribute('aria-label',f.title)
- info.append(make('small','',added?'新放映':f.kind+'　/　'+seconds(f.duration)),make('h2','',f.title))
+ const streams=[...new Set([fastSource(f.src),f.src].filter(Boolean))]
+ let current=0,live=null,timer=0,buffer=0,serial=0
+ const title=make('small','',added?'新放映':f.kind+'　/　'+seconds(f.duration))
+ const select=make('div','quality30')
+ const guide=make('div','filmHead30')
+ guide.append(title,select)
+ info.append(guide,make('h2','',f.title))
  if(f.desc)info.append(make('p','',f.desc))
  if(!added){
    const people=make('div','director')
@@ -105,12 +122,111 @@ function project(f,added=false){
    let next=films[(films.indexOf(f)+1)%films.length]
    info.append(people,btn('下一部 · '+next.title,'mark',()=>project(next)))
    if(f.id!=='trio')info.append(a(home+'watch/'+f.id,'extra','去放映室 ↗'))
-   if(f.id==='rift')info.append(a('https://grumo-world.nice-bow-9789.chatgpt.site/work/18/特别场/走调/走调.mp4','extra','打开高清原片 ↗'))
-   v.onplay=()=>{try{localStorage.setItem('grumo.last28',f.id);lastWatch()}catch{}}
  }
- v.onerror=()=>{if(v.isConnected&&v.hasAttribute('src')){const note=make('p','sourceNote','原片暂时连不上。还可以去玩一场，或读读他们的故事。');note.setAttribute('role','status');info.prepend(note);info.append(a('#play','extra','去玩一场'),a(f.src,'extra','打开原片 ↗'));note.nextElementSibling;info.querySelector('a[href="#play"]').onclick=()=>panel.close()}}
- view.append(v,info);v.play().catch(()=>{})
+ const shortcuts=make('div','shortcuts30')
+ const games=a('#play','extra','去玩一场')
+ games.onclick=()=>panel.close()
+ shortcuts.append(games)
+ if(f.src.startsWith('https://')){
+   const original=a(f.src,'extra','打开原片 ↗')
+   original.rel='noopener noreferrer';original.target='_blank';shortcuts.append(original)
+ }
+ info.append(shortcuts)
+ function cancel(){
+   clearTimeout(timer);clearTimeout(buffer)
+   serial++
+   if(live){
+     const old=live;live=null
+     old.pause();old.removeAttribute('src');old.remove();old.load()
+   }
+ }
+ leaveScreen=()=>{cancel();leaveScreen=null}
+ function message(text,act,label){
+   notice.textContent=text
+   controls.hidden=!text
+   again.hidden=!act
+   again.textContent=label||'重试'
+   again.onclick=act||null
+   movie.classList.toggle('card30',!!act)
+ }
+ function openStream(index,resume=0,auto=false){
+   cancel();current=index
+   const mark=serial
+   const video=make('video')
+   live=video
+   video.controls=true;video.playsInline=true;video.preload='auto'
+   video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','')
+   video.setAttribute('x5-playsinline','true')
+   video.setAttribute('aria-label',f.title)
+   if(poster)video.poster=poster
+   let started=false,postponed=false
+   const valid=()=>mark===serial&&video===live&&panel.open&&movie.isConnected
+   const position=()=>Math.max(resume,Number.isFinite(video.currentTime)?video.currentTime:0)
+   const fail=()=>{
+     if(!valid())return
+     const at=position()
+     if(!index&&streams.length>1&&!auto){openStream(1,at,true);return}
+     cancel()
+     movie.dataset.phase='failed'
+     message('影片暂时没连上',()=>openStream(0,at),'重新播放')
+   }
+   const loading=()=>{
+     if(!valid()||postponed)return
+     clearTimeout(buffer);clearTimeout(timer)
+     buffer=setTimeout(()=>{if(valid()&&!postponed)message(auto?'正在切换片源…':started?'正在缓冲…':'正在载入影片…')},450)
+     const initialTime=video.currentTime
+     timer=setTimeout(()=>{
+       if(!valid()||postponed||video.currentTime>initialTime+.25)return
+       if(started&&video.paused){message('');return}
+       fail()
+     },started?10500:8500)
+   }
+   function play(){
+     if(!valid())return
+     postponed=false
+     message('')
+     loading()
+     const promise=video.play()
+     if(promise)promise.catch(e=>{
+       if(!valid()||e.name==='AbortError')return
+       if(e.name==='NotAllowedError'){
+         postponed=true;clearTimeout(timer);clearTimeout(buffer)
+         message('点一下开始放映',play,'播放')
+       }else fail()
+     })
+   }
+   function moving(){
+     if(!valid())return
+     if(!started&&!added){try{localStorage.setItem('grumo.last28',f.id)}catch{}lastWatch()}
+     started=true;postponed=false
+     clearTimeout(timer);clearTimeout(buffer)
+     if(movie.dataset.phase!=='playing'||!controls.hidden)message('')
+     movie.dataset.phase='playing'
+   }
+   video.addEventListener('loadedmetadata',()=>{if(valid()&&resume>0&&resume<video.duration-.1)try{video.currentTime=resume}catch{}},{once:true})
+   video.addEventListener('playing',moving)
+   video.addEventListener('timeupdate',()=>{if(!video.paused&&video.readyState>=2&&video.currentTime>0)moving()})
+   video.addEventListener('waiting',()=>{if(valid()&&started&&!video.paused)loading()})
+   video.addEventListener('pause',()=>{if(valid()&&started){clearTimeout(timer);clearTimeout(buffer);message('')}})
+   video.addEventListener('error',fail,{once:true})
+   if(select.children.length)Array.from(select.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+   movie.dataset.phase='starting'
+   movie.insertBefore(video,controls)
+   video.src=streams[index]
+   play()
+ }
+ if(streams.length>1){
+   select.setAttribute('role','group')
+   select.setAttribute('aria-label','清晰度')
+   for(const [i,quality] of ['流畅','原片'].entries())select.append(btn(quality,'',()=>{
+     if(current===i&&live)return
+     openStream(i,live?.currentTime||0)
+   }))
+ }
+ view.append(movie,info)
+ openStream(0)
 }
+
 function openExtra(e){
  if(e.kind==='video'){project(e,true);return}
  if(e.kind==='html'){

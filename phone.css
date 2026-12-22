@@ -117,3 +117,37 @@ dialog.film{width:100%;height:100dvh;max-height:100dvh}
 @media(hover:none){.rackItem:hover .go{opacity:0}.rackItem:hover img{transform:none}}
 
 
+
+/* A stable frame even when the connection or the system player fails. */
+.film #view{grid-template-rows:minmax(0,1fr);min-height:0}
+.screen30{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;height:100%;min-width:0;min-height:0;background:#081828;isolation:isolate}
+.film .screen30 video,.screen30 .still30{grid-area:1/1;position:absolute;inset:0;display:block;height:100%;width:100%;max-height:none;max-width:none;object-fit:contain}
+.screen30[data-phase="starting"] video{opacity:0}
+.screen30[data-phase="playing"] .still30{visibility:hidden}
+.screen30.card30:after{content:"";position:absolute;inset:0;background:#07153180;pointer-events:none}
+.film .cross{z-index:8;isolation:isolate;width:44px;height:44px}
+.film .message30{z-index:2;position:relative;display:flex;align-items:center;flex-direction:column;gap:14px;color:#fff5d9;font-size:17px;line-height:1.45}
+.message30[hidden],.replay30[hidden]{display:none!important}
+.film .sourceNote{display:block;font-size:15px;line-height:1.5;color:var(--cream);padding:8px 16px;background:#0e2545eb;border-radius:5px}
+.film .replay30{color:var(--blue);background:var(--gold);padding:13px 24px 12px;font:600 20px/1.3 var(--hand);border-radius:4px;min-height:48px}
+.filmHead30,.quality30,.shortcuts30{display:flex;align-items:center;gap:14px}
+.filmHead30{width:100%;justify-content:space-between;flex-wrap:wrap}
+.filmHead30 small{font:17px Georgia,var(--hand)}
+.quality30{border:1px solid #ffebbd70;border-radius:25px;padding:3px;gap:1px}
+.quality30:empty{display:none}
+.quality30 button{padding:8px 13px;border-radius:20px;min-height:36px;line-height:1.2;font-size:15px;color:var(--cream)}
+.quality30 button[aria-pressed=true]{background:var(--gold);color:var(--blue);font-weight:700}
+.film #view .shortcuts30{gap:22px;flex-wrap:wrap}
+.film #view .shortcuts30 a{min-height:40px;margin-top:8px;display:inline-flex;align-items:center}
+.film .mark{display:block}
+.film .summary{overscroll-behavior:contain}
+.film:modal{overscroll-behavior:contain}
+@media(max-width:720px){
+  .screen30{height:min(67vh,158vw);height:min(67svh,158vw)}
+  .film .summary{padding-top:14px}
+  .film #view h2{margin:8px 0 .42em}
+  .film .panelShell{height:auto}
+  .filmHead30{gap:6px}
+  .film .cross{top:calc(env(safe-area-inset-top) + 8px);right:9px}
+}
+@media(max-height:505px) and (orientation:landscape){.film #view{display:grid;height:100dvh;grid-template-columns:55% 45%}.screen30{height:100%}.film .summary{padding:48px 12px 20px}.film .panelShell{height:100%}}
