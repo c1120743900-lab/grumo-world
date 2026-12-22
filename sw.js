@@ -1,4 +1,4 @@
-const v='grumo28-32-c424bbd678',base=new URL('./',self.location.href)
+const v='grumo28-32-cc131986f5',base=new URL('./',self.location.href)
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('grumo28-')&&k!==v)await caches.delete(k);await self.clients.claim()})()))
 self.addEventListener('fetch',e=>{

@@ -306,12 +306,16 @@ for(let [i,g]of games32.entries()){
  const el=btn('','',()=>game(i));el.append(make('span','',pad(i+1)),document.createTextNode(g[0]))
  $('#picks').append(el)
 }
+$('#gameArt').addEventListener('load',e=>e.target.style.backgroundImage='none')
 function game(i,update=true){
  gamePos=loop(i,games32.length)
  const [title,hint,img,to]=games32[gamePos]
  $$('#picks button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===gamePos)))
  $('#playPreview').href=to;$('#playPreview').setAttribute('aria-label','开玩 '+title)
- $('#gameArt').src=img;$('#gameArt').alt=title;$('#actionLine').textContent=hint
+ if($('#gameArt').getAttribute('src')!==img){
+  $('#gameArt').style.backgroundImage='';$('#gameArt').src=img
+ }
+ $('#gameArt').alt=title;$('#actionLine').textContent=hint
  if(update){setPage('play',gamePos+1);enter($('#playPreview'))}
 }
 slide($('#playPreview'),d=>game(gamePos+d))
