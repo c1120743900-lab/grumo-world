@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>格鲁莫　·　替我吹一声</title><script>document.addEventListener('click',e=>{
- const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><!-- intermission-33 --><script defer src="../../../../../thread.js?r=f5667e246"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>格鲁莫　·　替我吹一声</title><script>document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');if(a&&a.pathname.startsWith('/media/')&&a.pathname.endsWith('.mp4')){
  a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
 },true)</script><style>:root{--ink:#1c2b42;--amber:#ffeecc;--orange:#ef582e;--cream:#fbf1d9;--thin:#18294738;--serif:"Songti SC","Source Han Serif SC",SimSun,serif}
 *{box-sizing:border-box}html{background:var(--cream);color:var(--ink);font:16px/1.63 "Microsoft Yahei","PingFang SC",sans-serif;-webkit-text-size-adjust:100%}
@@ -92,7 +92,7 @@ for(const type of ['playing','emptied','loadstart'])document.addEventListener(ty
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
  clear(v);if(!v.src.startsWith('https:'))return;
- v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，打开原片';a.href=v.src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/m30/','https://grumo-world.nice-bow-9789.chatgpt.site/');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，在新窗口重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
  if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
  warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
@@ -1881,7 +1881,7 @@ const back=()=>room()?link('../../../../27/格鲁莫世界/index.html','回格�
 function boot(){
   $('#brand').innerHTML=img('logo','','GRUMO')
   $('nav').innerHTML=(gift?'':a('film','看动画'))+a('pen','写哨信')+a('open','读一封信')
-  $('footer').innerHTML=back()+(room()?link('https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/格鲁莫世界/assets/rift-demo.mp4','52 秒横屏演示 ↗','text'):isPack?link('https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/走调/一封哨信，四个去处.mp4','52 秒横屏演示 ↗','text'):'')+paper()+(room()?link("../../../格鲁莫世界/rift-host.pdf","试演手册 ↗","text"):isPack?link("../一封哨信，带来下一位观众.pdf","试演手册 ↗","text"):"")+(!isPack||gift?'':link('https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/走调/走调.mp4','高清放映文件 ↗','text'))+'<span>格鲁莫　/　倒着长的邮局</span>'
+  $('footer').innerHTML=back()+(room()?link('https://grumo-world.netlify.app/media/2deb97e747110fb4a3.mp4','52 秒横屏演示 ↗','text'):isPack?link('https://grumo-world.netlify.app/media/2deb97e747110fb4a3.mp4','52 秒横屏演示 ↗','text'):'')+paper()+(room()?link("../../../格鲁莫世界/rift-host.pdf","试演手册 ↗","text"):isPack?link("../一封哨信，带来下一位观众.pdf","试演手册 ↗","text"):"")+(!isPack||gift?'':link('https://grumo-world.netlify.app/media/5d4a461c628d7d3912.mp4','高清放映文件 ↗','text'))+'<span>格鲁莫　/　倒着长的邮局</span>'
   if(gift)choose()
   else if(location.hash.endsWith('/pen'))pen()
   else if(location.hash.endsWith('/open'))open()

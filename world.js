@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 const art=(s,lazy=true)=>{const a=make('img');a.alt='';if(lazy)a.loading='lazy';a.decoding='async';a.src=s;return a}
 const actor=id=>'art/actor'+id+'.webp',name=id=>cast[id-1].cn
-const a=(to,css,label)=>{let x=make('a',css,label);x.href=to;if(x.hostname==='grumo-world.nice-bow-9789.chatgpt.site'){x.target='_blank';x.rel='noopener noreferrer'}return x}
+const a=(to,css,label)=>{let x=make('a',css,label);x.href=to;if(x.pathname.startsWith('/media/')){x.target='_blank';x.rel='noopener noreferrer'}return x}
 function btn(label,cls,act){let n=make('button',cls,label);n.type='button';n.onclick=act;return n}
 const label={image:'画页',text:'故事',video:'影片',audio:'声音',html:'互动'}
 let extras=[]
@@ -37,10 +37,10 @@ const other=[
  ['夜访簿','跟着格鲁串门',home+'lamp/11'],['世界地图','六个地方','#map'],['成果总览','作品、印本与合作',wrap+'成果总览.html'],['合作','合作提案',home+'business']
 ]
 const downloads=[
- ['月亮，借我一下','35 张壁纸、夜游和声音','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/moonjon.zip'],
- ['字跑了！','字画册、翻面卡与短片链接','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/lettersjon.zip'],
- ['格鲁的夜访簿','35 张中英文角色卡','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/cast.zip'],
- ['林间乐团','音乐互动与演示链接','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/forest.zip'],
+ ['月亮，借我一下','35 张壁纸、夜游和声音','https://grumo-world.netlify.app/downloads/moonjon.zip'],
+ ['字跑了！','字画册、翻面卡与短片链接','https://grumo-world.netlify.app/downloads/lettersjon.zip'],
+ ['格鲁的夜访簿','35 张中英文角色卡','https://grumo-world.netlify.app/downloads/cast.zip'],
+ ['林间乐团','音乐互动与演示链接','https://grumo-world.netlify.app/downloads/forest.zip'],
  ['别眨眼！','照相馆演示','别眨眼！·格鲁的照相馆.mp4']
 ]
 const seconds=n=>Math.floor(Math.round(n)/60)+':'+('0'+Math.round(n)%60).slice(-2)
@@ -67,11 +67,10 @@ function lastWatch(){
    item.replaceChildren(btn('上次看过 · '+f.title,'',()=>project(f)))
  }catch{}
 }
-const streamPaths={"work/18/格鲁莫世界/assets/air.mp4":"1afad16efb13fffafb.mp4","work/18/格鲁莫世界/assets/beak.mp4":"13704a92819432e97c.mp4","work/18/格鲁莫世界/assets/bloom.mp4":"6e1c65b88d8117db21.mp4","work/18/格鲁莫世界/assets/bookflip.mp4":"627d1c205f6db3af95.mp4","work/18/格鲁莫世界/assets/breath.mp4":"4e8d1248fc200f72a8.mp4","work/18/格鲁莫世界/assets/clock.mp4":"5af4de3c7a7ad70150.mp4","work/18/格鲁莫世界/assets/door.mp4":"331a1ff265a6704720.mp4","work/18/格鲁莫世界/assets/echo.mp4":"f19f4e63925b589f21.mp4","work/18/格鲁莫世界/assets/found.mp4":"4806d60ab5da8f3195.mp4","work/18/格鲁莫世界/assets/gaze.mp4":"7e4f811c507789dc77.mp4","work/18/格鲁莫世界/assets/geruo.mp4":"1f6ebaede47a739faf.mp4","work/18/格鲁莫世界/assets/hush.mp4":"6a7c06b567867f471e.mp4","work/18/格鲁莫世界/assets/lap.mp4":"75f0b50523f83a0c30.mp4","work/18/格鲁莫世界/assets/laugh.mp4":"8d2034a2b00145ba3d.mp4","work/18/格鲁莫世界/assets/pass-demo.mp4":"4a7db2c51aa4e229e9.mp4","work/18/格鲁莫世界/assets/quiet.mp4":"c559f83e94ed3a9386.mp4","work/18/格鲁莫世界/assets/rain.mp4":"45050ff31a64a9c9e4.mp4","work/18/格鲁莫世界/assets/relay.mp4":"b33207655c34453c21.mp4","work/18/格鲁莫世界/assets/rift-demo.mp4":"2deb97e747110fb4a3.mp4","work/18/格鲁莫世界/assets/rift.mp4":"c890386de7a90855cf.mp4","work/18/格鲁莫世界/assets/shadow.mp4":"daa7adccc9ef4b2370.mp4","work/18/格鲁莫世界/assets/snap.mp4":"fd733c2749c25247c9.mp4","work/18/格鲁莫世界/assets/snips.mp4":"f201949dbe43baac2c.mp4","work/18/格鲁莫世界/assets/sun.mp4":"ab7ad58790d498c441.mp4","work/18/格鲁莫世界/assets/tide.mp4":"54fa22c989f3c45434.mp4","work/18/格鲁莫世界/assets/trailer.mp4":"289bc7b47f3646316b.mp4","work/18/格鲁莫世界/assets/turn.mp4":"d41a9d5a0d5427883c.mp4","work/18/格鲁莫世界/assets/twins.mp4":"ccf2fe959ca55bfd17.mp4","work/18/格鲁莫世界/assets/voice.mp4":"2c9bc819537707d2dd.mp4","work/18/特别场/一张票的背面/01-幕布林.mp4":"335518c63de47cb1e6.mp4","work/18/特别场/一张票的背面/02-倒着长的邮局.mp4":"3fd45c83d17d155977.mp4","work/18/特别场/一张票的背面/03-失物坡.mp4":"bfa2e738305ca0d6cc.mp4","work/18/特别场/一张票的背面/04-没睡的山.mp4":"6031846b13cf3622cb.mp4","work/18/特别场/一张票的背面/05-半拍码头.mp4":"d7ef392f12ac66f31e.mp4","work/18/特别场/一张票的背面/06-白纸河.mp4":"99b32308d9255311d7.mp4","work/18/特别场/一张票的背面/一张票的背面.mp4":"1d2d58da39a3d45344.mp4","work/18/特别场/你先过/一座桥，三种日出.mp4":"7c3eab673ac800d19e.mp4","work/18/特别场/你先过/下一幕/第五把伞.mp4":"45050ff31a64a9c9e4.mp4","work/18/特别场/你先过/你先过 · 双片连映.mp4":"953e1adb464749c450.mp4","work/18/特别场/你先过/单独放映/01 中间那位.mp4":"32ccd4eaf1b4ae5c11.mp4","work/18/特别场/你先过/单独放映/02 天刚亮了一下.mp4":"5a593ca01c3f920e0a.mp4","work/18/特别场/你先过/另两场日出/右边先让 · 露珠.mp4":"333166fb0541ec1660.mp4","work/18/特别场/你先过/另两场日出/左边先让 · 芦苇.mp4":"6095c75bce763db29d.mp4","work/18/特别场/再往左一点/借我靠一下.mp4":"53d3e7b1da2bfe0b5e.mp4","work/18/特别场/再往左一点/再往左一点.mp4":"d881fd9fc248d74dc3.mp4","work/18/特别场/再往左一点/掌心里的戏.mp4":"eade3376d56d82328a.mp4","work/18/特别场/再往左一点/歪着也行.mp4":"e50ce81e96b1bc4a95.mp4","work/18/特别场/画里的那位请入座/画里的那位请入座-横屏.mp4":"6ebf80087c330fca98.mp4","work/18/特别场/画里的那位请入座/画里的那位请入座-竖屏.mp4":"064cf42ef094ce9c75.mp4","work/18/特别场/第100张凭条/有一位到了.mp4":"98953bbefaf5439c5c.mp4","work/18/特别场/第100张凭条/第100张凭条.mp4":"2bd0d87b59e01e4fae.mp4","work/18/特别场/第100张凭条/袜子招领.mp4":"7437c59c772680c497.mp4","work/18/特别场/第100张凭条/这回我来.mp4":"f1b92a392a21875d62.mp4","work/18/特别场/走调/一封哨信，四个去处.mp4":"2deb97e747110fb4a3.mp4","work/18/特别场/走调/四封回信/01-排在我前面-27483617.mp4":"fc0e3a15b153f861b7.mp4","work/18/特别场/走调/四封回信/02-风转了个身-26372647.mp4":"b8eaae20a63fb75d68.mp4","work/18/特别场/走调/四封回信/03-差最后一步-33338333.mp4":"527c73d599c3ba4daf.mp4","work/18/特别场/走调/四封回信/04-你先收下-87655432.mp4":"7353f754150d6d27a8.mp4","work/18/特别场/走调/走调.mp4":"5d4a461c628d7d3912.mp4","work/19/格鲁莫世界/assets/mirror.mp4":"181667a1494cc32448.mp4","work/27/字跑了！.mp4":"782cec56b5bf767b95.mp4","work/27/格鲁来帮忙·三部连映.mp4":"b0d5a0a64fd4d29d23.mp4","work/27/格鲁莫世界/assets/pop.mp4":"9489028423a548f318.mp4","work/27/格鲁，别打拍子！· 演示.mp4":"7572f4e77f64e33eda.mp4","work/releases/别眨眼！·格鲁的照相馆.mp4":"35f1f3647ffa20acdf.mp4"}
-const fastSource=src=>{if(!src||!src.startsWith('https://grumo-world.nice-bow-9789.chatgpt.site/'))return src;const file=streamPaths[decodeURI(new URL(src).pathname.slice(1))];return file?'https://grumo-world.netlify.app/media/'+file:src}
+const fastSource=src=>src
 // Keep a single active player. Loading another film invalidates all pending callbacks.
 let leaveScreen=null
-function project(f,added=false){
+function project(f,added=false){ if(!added)window.dispatchEvent(new CustomEvent('grumo-project',{detail:f.id}));
  sheet('film')
  const movie=make('div','screen30'),info=make('div','summary')
  const poster=added?(local(f.poster)?f.poster:''):'art/f-'+f.id+'.webp'
@@ -95,10 +94,10 @@ function project(f,added=false){
  if(f.desc)info.append(make('p','',f.desc))
  if(!added){
    const people=make('div','director')
-   for(let i of f.actors){const card=a(home+'person/'+i);card.append(art(actor(i),false),document.createTextNode(name(i)));people.append(card)}
+   for(let i of f.actors){const card=a('#cast/'+i);card.append(art(actor(i),false),document.createTextNode(name(i)));people.append(card)}
    let next=films[(films.indexOf(f)+1)%films.length]
    info.append(people,btn('下一部 · '+next.title,'mark',()=>project(next)))
-   if(f.id!=='trio')info.append(a(home+'watch/'+f.id,'extra','去放映室 ↗'))
+   if(f.id!=='trio')info.append(a(home+'watch/'+f.id,'extra','原作档案'))
  }
  const shortcuts=make('div','shortcuts30')
  const games=a('#play','extra','去玩一场')
@@ -131,7 +130,7 @@ function project(f,added=false){
    const mark=serial
    const video=make('video')
    live=video
-   video.controls=true;video.playsInline=true;video.preload='auto'
+   video.muted=GR.muted;video.controls=true;video.playsInline=true;video.preload='auto'
    video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','')
    video.setAttribute('x5-playsinline','true')
    video.setAttribute('aria-label',f.title)
@@ -181,7 +180,8 @@ function project(f,added=false){
      movie.dataset.phase='playing'
    }
    video.addEventListener('loadedmetadata',()=>{if(valid()&&resume>0&&resume<video.duration-.1)try{video.currentTime=resume}catch{}},{once:true})
-   video.addEventListener('playing',moving)
+   video.addEventListener('playing',()=>{moving();movie.classList.remove('finished')})
+   video.addEventListener('ended',()=>{ if(valid()){movie.classList.add('finished');GR.coda(movie)} })
    video.addEventListener('timeupdate',()=>{if(!video.paused&&video.readyState>=2&&video.currentTime>0)moving()})
    video.addEventListener('waiting',()=>{if(valid()&&started&&!video.paused)loading()})
    video.addEventListener('pause',()=>{if(valid()&&started){clearTimeout(timer);clearTimeout(buffer);message('')}})
@@ -200,7 +200,10 @@ function project(f,added=false){
      openStream(i,live?.currentTime||0)
    }))
  }
- view.append(movie,info)
+ const details=make('details','filmBill'),tag=make('summary',null,'场刊')
+ details.append(tag,info)
+ if(!added)info.append(btn('分享这一部','extra',()=>GR.share('shows/'+f.id,f.title)))
+ view.append(movie,details)
  openStream(0)
 }
 
@@ -217,207 +220,8 @@ function openExtra(e){
  if(e.kind==='image'){let im=art(e.src,false);im.alt=e.title;box.append(im)}
  if(e.kind==='audio'){let snd=make('audio');snd.src=e.src;snd.controls=true;box.append(snd);snd.play().catch(()=>{})}
 }
-document.addEventListener('grumo:cast',()=>search('cast'))
-function search(mode){
- sheet('find')
- let castOnly=mode==='cast'
- setHeading(castOnly?'你在找谁？':'想看点什么？')
- let input=make('input');input.type='search';input.placeholder=castOnly?'输入中文名、英文名或住处':'试试 格鲁、Geruo、月亮…';input.setAttribute('aria-label',input.placeholder)
- let result=make('section');view.append(input,result)
- const key=v=>String(v).normalize('NFKC').toLowerCase().replace(/[\s，。？！、]/g,'')
- function fill(){
-  result.replaceChildren()
-  let term=key(input.value)
-  let match=(...text)=>text.some(x=>key(x).includes(term))
-  let section=(name,items)=>{
-    if(!items.length)return
-    result.append(make('h3','',name))
-    let pad=make('div','items')
-    for(let [title,sub,src,link] of items){
-     let item=typeof link==='function'?btn('','hit',link):a(link,'hit')
-     if(src)item.append(art(src))
-     const entry=make('span','',title)
-     if(sub)entry.append(make('small','',sub))
-     item.append(entry);pad.append(item)
-    }
-    result.append(pad)
-  }
-  let people=cast.filter(d=>match(d.cn,d.en,d.place))
-  if(!castOnly)section('刚刚到站',extras.filter(d=>match(d.title,d.desc,label[d.kind])).map(d=>[d.title,label[d.kind],'',()=>openExtra(d)]))
-  if(term||castOnly)section('居民',people.map(d=>[d.cn+'  '+d.en,d.place,actor(d.id),home+'person/'+d.id]))
-  if(!castOnly){
-   section('互动与去处',[...list.map(([t,d,i,l])=>[t,d,l]),...other].filter(([t,d])=>match(t,d)).map(([t,d,l])=>[t,d,'',l]))
-   section('影片',films.filter(f=>match(f.title,f.kind,...f.actors.flatMap(i=>[name(i),cast[i-1].en]))).map(f=>[f.title,seconds(f.duration),'art/f-'+f.id+'.webp',()=>project(f)]))
-   if(!term)section('居民',people.map(d=>[d.cn+'  '+d.en,d.place,actor(d.id),home+'person/'+d.id]))
-   section('故事',cast.filter(d=>match(d.title,d.cn,d.en,'故事')).map(d=>[d.title,d.cn,'',home+'read/'+d.id]))
-  }
-  if(!result.childElementCount)result.append(make('p','','没找到。换个字，或者试试英文名。'))
- }
- input.oninput=fill;fill();input.focus({preventScroll:true})
-}
-const rooms=['start','shows','play','cast','shelf','map','carry','new']
-const portal=$('#curtain'),quiet=matchMedia('(prefers-reduced-motion: reduce)')
-let paint=null, filmPos=0, storyPos=11, placePos=0, gamePos=0
-const pad=n=>String(n).padStart(2,'0')
-const loop=(n,t)=>((n%t)+t)%t
-const link=(route,value)=>'#'+route+(value==null?'':'/'+value)
-function setPage(route,value){
- const hash=link(route,value)
- if(location.hash!==hash)history.replaceState(null,'',hash)
-}
-function enter(el){if(!quiet.matches&&el.animate)el.animate([{transform:'translateY(6px)',opacity:.57},{transform:'none',opacity:1}],{duration:235,easing:'ease-out'})}
-function slide(node,change){
- let down=null
- node.addEventListener('touchstart',e=>{if(e.touches.length===1)down=e.touches[0]},{passive:true})
- node.addEventListener('touchend',e=>{if(!down||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-down.clientX,dy=e.changedTouches[0].clientY-down.clientY;down=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)){change(dx<0?1:-1)}},{passive:true})
-}
-function reveal(n,update=true){
- filmPos=loop(n,films.length)
- const f=films[filmPos],s=$('#posters')
- s.replaceChildren()
- for(const j of [-1,1,0]){
-  const i=loop(filmPos+j,films.length),k=films[i]
-  const card=btn('',j===0?'posterMain':'posterSide '+(j<0?'back':'next'),()=>j?reveal(i):project(k))
-  card.setAttribute('aria-label',(j?'切换至':'播放')+'《'+k.title+'》')
-  card.append(art('art/quick/f-'+k.id+'.webp',false));s.append(card)
- }
- $('#filmCounter').textContent=pad(filmPos+1)+' / '+films.length+'　'+f.kind+'　'+seconds(f.duration)
- $('#nowTitle').textContent=f.title;$('#nowCaption').textContent=f.desc
- $('#watch32').onclick=()=>project(f)
- if(update){enter($('.filminfo'));enter(s);setPage('shows',f.id)}
- lastWatch()
-}
-$('#filmPrev').onclick=()=>reveal(filmPos-1)
-$('#filmNext').onclick=()=>reveal(filmPos+1)
-slide($('#posters'),d=>reveal(filmPos+d))
-function directory(title,rows,onselect){
- sheet('find directory32');setHeading(title)
- const area=make('div','items')
- for(const [i,r]of rows.entries()){
-  const el=btn('','hit',()=>{panel.close();onselect(i)})
-  if(r[2])el.append(art(r[2]))
-  const t=make('span','',r[0]);t.append(make('small','',r[1]));el.append(t);area.append(el)
- }
- view.append(area)
-}
-$('#allFilms').onclick=()=>directory('选一部动画',films.map(f=>[f.title,f.kind+' · '+seconds(f.duration),'art/quick/f-'+f.id+'.webp']),i=>reveal(i))
-const games32=[...list,['各响各的','给九个邻居排一张唱片。','art/mix.webp',root+'各响各的.html'],['还没落地','伸手，接住那颗泡泡。','art/fall.webp',root+'还没落地.html'],['别眨眼！','给格鲁莫们拍一张合影。','art/crowd.webp',wrap+'别眨眼！·格鲁莫合影.html']]
-for(let [i,g]of games32.entries()){
- const el=btn('','',()=>game(i));el.append(make('span','',pad(i+1)),document.createTextNode(g[0]))
- $('#picks').append(el)
-}
-$('#gameArt').addEventListener('load',e=>e.target.style.backgroundImage='none')
-function game(i,update=true){
- gamePos=loop(i,games32.length)
- const [title,hint,img,to]=games32[gamePos]
- $$('#picks button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===gamePos)))
- $('#playPreview').href=to;$('#playPreview').setAttribute('aria-label','开玩 '+title)
- if($('#gameArt').getAttribute('src')!==img){
-  $('#gameArt').style.backgroundImage='';$('#gameArt').src=img
- }
- $('#gameArt').alt=title;$('#actionLine').textContent=hint
- if(update){setPage('play',gamePos+1);enter($('#playPreview'))}
-}
-slide($('#playPreview'),d=>game(gamePos+d))
-function story(id,update=true){
- storyPos=loop(id-1,35)+1
- const d=books[storyPos]
- $('#ill32').src='work/18/格鲁莫世界/assets/dusk/'+d.id+'.webp';$('#ill32').alt=d.title
- $('#writer32').textContent=d.cn+'　'+d.en+' ↗';$('#writer32').href=home+'person/'+d.id
- $('#ch32').textContent=pad(d.id)+' / 35　'+d.place
- $('#chapterTitle').textContent=d.title
- $('#lines32').replaceChildren(...d.story.split('\n').map(x=>make('p','',x)))
- $('#full32').textContent='写回信 ↗';$('#full32').href=home+'ticket/'+d.id
- if(update){setPage('shelf',d.id);enter($('.book32'));window.scrollTo(0,0)}
-}
-$('#library').onclick=()=>directory('选一篇故事',cast.map(d=>[d.title,d.cn+' · '+d.place,actor(d.id)]),i=>story(i+1))
-$('#nextPage').onclick=()=>story(storyPos+1)
-$('#backPage').onclick=()=>story(storyPos-1)
-slide($('.book32'),d=>story(storyPos+d))
-const pins=[[17,32],[45,23],[80,27],[83,74],[48,86],[14,75]]
-zones.forEach(([label],i)=>{
- const b=btn(label,'',()=>place(i));b.style.left=pins[i][0]+'%';b.style.top=pins[i][1]+'%';$('#chart32').append(b)
-})
-function place(i,update=true){
- placePos=loop(i,6)
- const [where,k,x,y,tag,copy]=zones[placePos],people=cast.filter(r=>r.place===where)
- $$('#chart32 button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===placePos)))
- $('#mapCount').textContent=pad(placePos+1)+' / 06　'+people.length+' 位居民'
- $('#placeTitle').textContent=where;$('#placeLine').textContent=copy||tag
- const faces=$('#faces32');faces.replaceChildren()
- for(const d of people){const u=a(home+'person/'+d.id);u.title=d.cn;u.setAttribute('aria-label',d.cn);u.append(art(actor(d.id),false));faces.append(u)}
- $('#visit32').href=home+'atlas/'+k
- if(update){enter($('.placard32'));setPage('map',placePos+1)}
-}
-$('#wander').onclick=()=>place(placePos+1+Math.floor(5*Math.random()))
-const covers=['moon','letters','crowd','rhythm','f-snap']
-for(const [i,[title,sub,file]]of downloads.entries()){
- const item=a(file.endsWith('.mp4')?fastSource('https://grumo-world.nice-bow-9789.chatgpt.site/work/releases/'+file):file)
- if(!file.endsWith('.mp4'))item.download=file.split('/').pop()
- const copy=make('span');copy.append(make('strong','',title),make('small','',sub))
- item.append(art('art/'+covers[i]+'.webp'),copy,make('b','',i===4?'▶':'ZIP ↓'));$('#release32').append(item)
-}
-const drawer=$('#moremenu')
-function shut(){drawer.hidden=true;$('#more32').setAttribute('aria-expanded','false')}
-$('#more32').onclick=()=>{drawer.hidden=!drawer.hidden;$('#more32').setAttribute('aria-expanded',String(!drawer.hidden))}
-document.addEventListener('click',e=>{if(!e.target.closest('#more32'))shut()})
-$('.cross').onclick=()=>panel.close()
-panel.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))panel.close()})
-panel.onclose=()=>{if(!panel.open)clearView()}
-panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
-$('.find32').onclick=()=>search('any')
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){shut();return}
- if(panel.open||e.ctrlKey||e.altKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
- const d=e.key==='ArrowLeft'?-1:1
- switch(document.body.dataset.room){
- case 'shows':reveal(filmPos+d);break
- case 'play':game(gamePos+d);break
- case 'shelf':story(storyPos+d);break
- case 'map':place(placePos+d);break
- case 'cast':$(d===1?'.tug27':'.prev27')?.click()
- }
-})
-function route32(){
- const [slug,param]=location.hash.slice(1).split('/')
- if(slug==='content')return
- const alt={curtain:'cast',cinema:'shows',atlas:'map',games:'play',stories:'shelf',downloads:'carry'}
- const where=rooms.includes(slug)?slug:alt[slug]||'start'
- if(panel.open)panel.close()
- shut()
- document.body.dataset.room=where
- $$('.room').forEach(el=>el.hidden=el.dataset.view!==where)
- $$('#route a').forEach(el=>{if(el.hash==='#'+where)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')})
- const number=Number(param)
- if(where==='start'){if(!paint)paint=window.night32();else paint()}
- if(where==='shows')reveal(films.some(x=>x.id===param)?films.findIndex(x=>x.id===param):filmPos,false)
- if(where==='play')game(Number.isInteger(number)?number-1:gamePos,false)
- if(where==='shelf')story(Number.isInteger(number)?number:storyPos,false)
- if(where==='map')place(Number.isInteger(number)?number-1:placePos,false)
- if(where==='cast'){
-   portal.dataset.page='cast'
-   if(!portal.firstChild)portal.append(document.createComment('stage'))
- }
- document.title=['格鲁莫世界','放映室','游乐场','格鲁莫小剧场','夜读','世界地图','作品下载','新到的作品'][rooms.indexOf(where)]+' · GRUMO'
- window.scrollTo(0,0)
-}
-function newWorks32(){
- fresh()
- const has=$('#moremenu [href="#new"]')
- if(extras.length&&!has)drawer.prepend(a('#new','','新到的作品'))
- if(!extras.length&&has)has.remove()
- if(!extras.length&&document.body.dataset.room==='new')location.replace('#start')
-}
-window.newWorks32=newWorks32
-window.addEventListener('hashchange',route32)
-route32()
-let loaded=Date.now()
-function update(){
- if(Date.now()-loaded<30000)return
- loaded=Date.now()
- const n=make('script');n.src='updates/list.js?v='+Math.floor(loaded/300000);n.onload=()=>{newWorks32();n.remove()};n.onerror=()=>n.remove();document.head.append(n)
-}
-addEventListener('pageshow',update)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{})
-})()
+
+downloads[4][2]='https://grumo-world.netlify.app/media/35f1f3647ffa20acdf.mp4'
+ Object.assign(window.GR,{cast,films,books,zones,actor,play:project,openExtra,local,sheet,clearView,home,wrap,other,list,downloads,seconds,
+ games:[...list.map(x=>[x[0],x[1],x[3]]),...other.slice(0,3)],fresh,getExtras:()=>extras})
+})();

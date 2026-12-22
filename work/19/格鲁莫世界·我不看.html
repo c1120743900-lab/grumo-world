@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- intermission-33 --><script defer src="../../thread.js?r=f5667e246"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff0d0">
 <title>我不看 · 格鲁莫世界</title><script>document.addEventListener('click',e=>{
- const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ const a=e.target.closest?.('a[href]');if(a&&a.pathname.startsWith('/media/')&&a.pathname.endsWith('.mp4')){
  a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
 },true)</script>
 <style>
@@ -93,7 +93,7 @@ for(const type of ['playing','emptied','loadstart'])document.addEventListener(ty
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
  clear(v);if(!v.src.startsWith('https:'))return;
- v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，打开原片';a.href=v.src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/m30/','https://grumo-world.nice-bow-9789.chatgpt.site/');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，在新窗口重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
  if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
  warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
@@ -141,7 +141,7 @@ function blob(k,mime){
 const unpack=k=>new TextDecoder().decode(Uint8Array.from(atob(get(k)),v=>v.charCodeAt(0)))
 let it,side=0
 function start(){
- if(!v.src)v.src="https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/19/格鲁莫世界/assets/mirror.mp4"
+ if(!v.src)v.src="https://grumo-world.netlify.app/media/181667a1494cc32448.mp4"
  v.currentTime=0;$('#end').hidden=true;v.play().catch(()=>{if(location.hash==='#watch'&&v.paused)$('#resume').hidden=false})
 }
 $('#restart').onclick=$('#resume').onclick=start

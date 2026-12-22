@@ -1,7 +1,7 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><!-- intermission-33 --><script defer src="../../../../thread.js?r=f5667e246"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>格鲁莫世界 · 画里的那位，请入座</title><script>document.addEventListener('click',e=>{
- const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ const a=e.target.closest?.('a[href]');if(a&&a.pathname.startsWith('/media/')&&a.pathname.endsWith('.mp4')){
  a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
 },true)</script>
 <style>
@@ -41,7 +41,7 @@ nav{margin-top:1em;padding-top:.52em;gap:.25em 1em}footer{gap:14px}.mainbtn{padd
 <p>画一位客人，让它演完这七幕戏。<br>散场时，请身边的人添一笔。</p>
 <footer><a id="next" class="mainbtn" href="../../格鲁莫世界/画里的那位请入座.html">给朋友留个座　↗</a><button id="again" class="draw">再看一次　↻</button></footer></div>
 <nav><a href="小鱼的八页书.pdf" target="_blank" rel="noopener">翻八页书</a>
-<a href="小鱼的单张折页.pdf" target="_blank" rel="noopener">印一张 A4</a><a href="两人散场票.pdf" target="_blank" rel="noopener">领六张散场票</a><span class="copies"><a href="https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/画里的那位请入座/画里的那位请入座-横屏.mp4">横屏片</a><a href="https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/画里的那位请入座/画里的那位请入座-竖屏.mp4">竖屏片</a></span></nav>
+<a href="小鱼的单张折页.pdf" target="_blank" rel="noopener">印一张 A4</a><a href="两人散场票.pdf" target="_blank" rel="noopener">领六张散场票</a><span class="copies"><a href="https://grumo-world.netlify.app/media/6ebf80087c330fca98.mp4">横屏片</a><a href="https://grumo-world.netlify.app/media/064cf42ef094ce9c75.mp4">竖屏片</a></span></nav>
 <p id="note" role="status" hidden>原片暂时连不上。可以再试一次，或先领一张散场票。</p>
 </section></main>
 <div id="screen" class="visible" hidden><video id="feature" playsinline controls preload="metadata"></video><button id="close">回到剧场</button></div>
@@ -63,7 +63,7 @@ function finish(done=false){
 }
 async function start(){
  $('note').hidden=true
- const file='https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/画里的那位请入座/画里的那位请入座-'+(innerWidth>innerHeight?'横屏':'竖屏')+'.mp4'
+ const file=''+({"画里的那位请入座-横屏":"https://grumo-world.netlify.app/media/6ebf80087c330fca98.mp4","画里的那位请入座-竖屏":"https://grumo-world.netlify.app/media/064cf42ef094ce9c75.mp4"})['画里的那位请入座-'+(innerWidth>innerHeight?'横屏':'竖屏')]+''
  if(film.getAttribute('src')!==file)film.src=file
  else film.currentTime=0
  showing=true;document.body.classList.add('on');stage.hidden=false;wake()

@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><!-- intermission-33 --><script defer src="../../../thread.js?r=f5667e246"></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>倒着长的邮局　·　格鲁莫世界</title><script>document.addEventListener('click',e=>{
- const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ const a=e.target.closest?.('a[href]');if(a&&a.pathname.startsWith('/media/')&&a.pathname.endsWith('.mp4')){
  a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
 },true)</script>
 <style>
@@ -131,7 +131,7 @@ for(const type of ['playing','emptied','loadstart'])document.addEventListener(ty
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
  clear(v);if(!v.src.startsWith('https:'))return;
- v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，打开原片';a.href=v.src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/m30/','https://grumo-world.nice-bow-9789.chatgpt.site/');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，在新窗口重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
  if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
  warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
@@ -771,7 +771,7 @@ const Mailbox=(()=>{
    const k=chain.shift()
    stage.hidden=false;el('welcome').hidden=true
    show.scrollTop=0
-   tv.src='https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/格鲁莫世界/assets/'+k+'.mp4'
+   tv.src=''+({"air":"https://grumo-world.netlify.app/media/1afad16efb13fffafb.mp4","beak":"https://grumo-world.netlify.app/media/13704a92819432e97c.mp4","bloom":"https://grumo-world.netlify.app/media/6e1c65b88d8117db21.mp4","bookflip":"https://grumo-world.netlify.app/media/627d1c205f6db3af95.mp4","breath":"https://grumo-world.netlify.app/media/4e8d1248fc200f72a8.mp4","clock":"https://grumo-world.netlify.app/media/5af4de3c7a7ad70150.mp4","door":"https://grumo-world.netlify.app/media/331a1ff265a6704720.mp4","echo":"https://grumo-world.netlify.app/media/f19f4e63925b589f21.mp4","found":"https://grumo-world.netlify.app/media/4806d60ab5da8f3195.mp4","gaze":"https://grumo-world.netlify.app/media/7e4f811c507789dc77.mp4","geruo":"https://grumo-world.netlify.app/media/1f6ebaede47a739faf.mp4","hush":"https://grumo-world.netlify.app/media/6a7c06b567867f471e.mp4","lap":"https://grumo-world.netlify.app/media/75f0b50523f83a0c30.mp4","laugh":"https://grumo-world.netlify.app/media/8d2034a2b00145ba3d.mp4","pass-demo":"https://grumo-world.netlify.app/media/4a7db2c51aa4e229e9.mp4","quiet":"https://grumo-world.netlify.app/media/c559f83e94ed3a9386.mp4","rain":"https://grumo-world.netlify.app/media/45050ff31a64a9c9e4.mp4","relay":"https://grumo-world.netlify.app/media/b33207655c34453c21.mp4","rift-demo":"https://grumo-world.netlify.app/media/2deb97e747110fb4a3.mp4","rift":"https://grumo-world.netlify.app/media/c890386de7a90855cf.mp4","shadow":"https://grumo-world.netlify.app/media/daa7adccc9ef4b2370.mp4","snap":"https://grumo-world.netlify.app/media/fd733c2749c25247c9.mp4","snips":"https://grumo-world.netlify.app/media/f201949dbe43baac2c.mp4","sun":"https://grumo-world.netlify.app/media/ab7ad58790d498c441.mp4","tide":"https://grumo-world.netlify.app/media/54fa22c989f3c45434.mp4","trailer":"https://grumo-world.netlify.app/media/289bc7b47f3646316b.mp4","turn":"https://grumo-world.netlify.app/media/d41a9d5a0d5427883c.mp4","twins":"https://grumo-world.netlify.app/media/ccf2fe959ca55bfd17.mp4","voice":"https://grumo-world.netlify.app/media/2c9bc819537707d2dd.mp4"})[k]+''
    tv.poster='assets/'+k+'.webp'
    tv.setAttribute('aria-label',k==='air'?'《省下的一口气》':'《涨潮了》')
    tv.play().catch(()=>{});focus()

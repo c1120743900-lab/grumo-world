@@ -1,14 +1,14 @@
-const v='grumo28-32-cc131986f5',base=new URL('./',self.location.href)
+const v='grumo28-33-f5667e246',base=new URL('./',self.location.href)
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('grumo28-')&&k!==v)await caches.delete(k);await self.clients.claim()})()))
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url)
- if(r.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||r.headers.has('range')||u.search)return
+ if(r.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||r.headers.has('range')||(u.search&&!u.search.startsWith('?r=')))return
  const path=decodeURIComponent(u.pathname.slice(base.pathname.length))||'index.html'
  const page=['index.html','work/27/格鲁莫世界/index.html','work/27/格鲁莫世界/月亮.html','work/27/格鲁莫世界/字跑了.html','work/27/格鲁莫世界/别打拍子.html'].includes(path)
- const art=path.startsWith('art/')&&/\.(woff2|webp|png)$/.test(path)
+ const art=['catalog.js','stage.js','world.js','light.js','world.css'].includes(path)||path.startsWith('art/')&&/\.(woff2|webp|png)$/.test(path)
  if(!art&&!page)return
- const key=new URL(path,base).href
+ const key=r.url.replace(/#.*$/,'')
  const cache=caches.open(v),previous=cache.then(c=>c.match(key)).catch(()=>undefined)
  const pull=async()=>{const res=await fetch(r);if(res.ok&&!res.redirected){const copy=res.clone();cache.then(c=>c.put(key,copy)).catch(()=>{})}return res}
  if(art){e.respondWith(previous.then(x=>x||pull()));return}
