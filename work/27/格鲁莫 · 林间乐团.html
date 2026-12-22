@@ -9,7 +9,7 @@ for(const type of ['playing','emptied','loadstart'])document.addEventListener(ty
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
  clear(v);if(!v.src.startsWith('https:'))return;
- v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，打开原片';a.href=v.src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/m30/','https://grumo-world.nice-bow-9789.chatgpt.site/');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
  if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
  warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
@@ -128,7 +128,7 @@ button:focus-visible{outline:2px dashed #fff7dc;outline-offset:5px}
    last=$(current).contentDocument.activeElement;mute(current);returnTo=current
    $('mine').textContent=current==='band'?'回去敲　→':'我来敲　→'
    $('back').textContent=current==='album'?'回到唱片　↗':'听九张唱片　↗'
-   if(!$('show').src)$('show').src="https://grumo-world.nice-bow-9789.chatgpt.site/work/27/格鲁，别打拍子！· 演示.mp4"
+   if(!$('show').src)$('show').src="https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/27/格鲁，别打拍子！· 演示.mp4"
    $('watch').showModal()
    $('show').currentTime=0;$('show').play().catch(()=>{})
  }

@@ -3085,7 +3085,7 @@ function lastWatch(){
    item.replaceChildren(btn('上次看过 · '+f.title,'',()=>project(f)))
  }catch{}
 }
-const fastSource=src=>src
+const fastSource=src=>src.startsWith('https://grumo-world.nice-bow-9789.chatgpt.site/work/')?src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/work/','https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/'):src
 // Keep a single active player. Loading another film invalidates all pending callbacks.
 let leaveScreen=null
 function project(f,added=false){

@@ -92,7 +92,7 @@ for(const type of ['playing','emptied','loadstart'])document.addEventListener(ty
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
  clear(v);if(!v.src.startsWith('https:'))return;
- v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，打开原片';a.href=v.src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/m30/','https://grumo-world.nice-bow-9789.chatgpt.site/');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
  if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
  warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
@@ -1881,7 +1881,7 @@ const back=()=>room()?link('../../../27/格鲁莫世界/index.html','回格鲁�
 function boot(){
   $('#brand').innerHTML=img('logo','','GRUMO')
   $('nav').innerHTML=(gift?'':a('film','看动画'))+a('pen','写哨信')+a('open','读一封信')
-  $('footer').innerHTML=back()+(room()?link('https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/rift-demo.mp4','52 秒横屏演示 ↗','text'):isPack?link('https://grumo-world.nice-bow-9789.chatgpt.site/work/18/特别场/走调/一封哨信，四个去处.mp4','52 秒横屏演示 ↗','text'):'')+paper()+(room()?link("../../格鲁莫世界/rift-host.pdf","试演手册 ↗","text"):isPack?link("一封哨信，带来下一位观众.pdf","试演手册 ↗","text"):"")+(!isPack||gift?'':link('https://grumo-world.nice-bow-9789.chatgpt.site/work/18/特别场/走调/走调.mp4','高清放映文件 ↗','text'))+'<span>格鲁莫　/　倒着长的邮局</span>'
+  $('footer').innerHTML=back()+(room()?link('https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/格鲁莫世界/assets/rift-demo.mp4','52 秒横屏演示 ↗','text'):isPack?link('https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/走调/一封哨信，四个去处.mp4','52 秒横屏演示 ↗','text'):'')+paper()+(room()?link("../../格鲁莫世界/rift-host.pdf","试演手册 ↗","text"):isPack?link("一封哨信，带来下一位观众.pdf","试演手册 ↗","text"):"")+(!isPack||gift?'':link('https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/走调/走调.mp4','高清放映文件 ↗','text'))+'<span>格鲁莫　/　倒着长的邮局</span>'
   if(gift)choose()
   else if(location.hash.endsWith('/pen'))pen()
   else if(location.hash.endsWith('/open'))open()
@@ -1904,7 +1904,7 @@ function home(){
  reset('front')
  root.innerHTML='<div class="board"><article class="letter"><span class="kicker">格鲁莫　/　风口特别场</span><h1>走调</h1><p class="lede">他替别人送了半辈子口信。<br>今天，信里漏出了一声笑。</p><div class="actions">'+primary('film','▶　看正片　1′28″')+a('pen','替他吹一声')+'</div><p class="stamp">一部没有对白的短片，<br>一封只有你能写的哨信。</p><p class="note">请开声音。散场后，画一阵风给朋友。对方选一只眼睛，欧泊就追着你画的声音跑进下一场戏。</p></article><div class="cover"><div class="frame">'+img('poster','','瑞德带着一封圆信，站在维洛身边。')+'</div></div></div>'
 }
-const mediaURL="https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/rift.mp4"
+const mediaURL="https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/格鲁莫世界/assets/rift.mp4"
 function movie(){
  reset('film')
  root.innerHTML='<section class="stage"><div class="frame"><video id="movie" class="mv" controls playsinline preload="metadata" poster="'+master.poster+'"></video></div><aside class="letter"><small>格鲁莫　/　倒着长的邮局</small><h2>走调</h2><p class="note">伊芙把笑声寄了出去。谁会第一个听见？</p><div class="actions" id="controls">'+a('front','回封面')+primary('pen','写哨信')+'</div></aside></section>'

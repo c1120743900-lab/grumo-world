@@ -17,7 +17,7 @@ for(const type of ['playing','emptied','loadstart'])document.addEventListener(ty
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
  clear(v);if(!v.src.startsWith('https:'))return;
- v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，打开原片';a.href=v.src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/m30/','https://grumo-world.nice-bow-9789.chatgpt.site/');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
  if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
  warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
@@ -2719,7 +2719,7 @@ return {make,anchors}
  }
  const header=()=>{ $('#brand').innerHTML='<img src="'+art.logo+'" alt="GRUMO">'
  $('nav').innerHTML=button('jump','到桥头','')+button('paper','从纸桥来','')+pdf()
- $('footer').innerHTML='<b>格鲁莫　 /　 没睡的山</b>'+(hall?a('../../../27/格鲁莫世界/index.html#play','回互动厅 ↗','')+a('../../../27/格鲁莫世界/index.html#business','合作放映 ↗',''):pack?a('https://grumo-world.nice-bow-9789.chatgpt.site/work/18/特别场/你先过/一座桥，三种日出.mp4','48 秒三屏演示 ↗','')+a('同一座桥，三次天亮.pdf','合作读本 ↗',''):'<span>双片连映　/　离线放映</span>')}
+ $('footer').innerHTML='<b>格鲁莫　 /　 没睡的山</b>'+(hall?a('../../../27/格鲁莫世界/index.html#play','回互动厅 ↗','')+a('../../../27/格鲁莫世界/index.html#business','合作放映 ↗',''):pack?a('https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/你先过/一座桥，三种日出.mp4','48 秒三屏演示 ↗','')+a('同一座桥，三次天亮.pdf','合作读本 ↗',''):'<span>双片连映　/　离线放映</span>')}
  function home(){
    show('<section class="front"><article><div class="tag">没睡的山　 /　 双人放映场</div><h1>你先过</h1><p>桥面只够走一位。<br>偏偏两位都太客气。</p><div class="row">'+button('play','▶　一起看','btn hot')+button('jump','直接去让路')+'</div><small>两部无对白短片，连映 1 分 48 秒。<br>到桥头会停下，等你们按住屏幕两边。</small><div>'+button('straight','只看电影，不停下来　→','text')+'</div></article><div class="poster">'+button('play','<img src="'+art.twins+'" alt="把第三位夹在中间的蒂洛">','page')+'</div></section><section class="route"><div class="stripe"><div><div class="stride">01　　 1′12″</div><h3>中间那位</h3><p>草里有一只眼睛，一整夜都没眨。蒂洛把它夹在中间。它们往左看，它也往左看。</p>'+button('first','从草丛开始　→','text')+'</div><div><div class="stride">02　　 0′36″</div><h3>天刚亮了一下</h3><p>对面山上，奎因今天已经数到四次日出。弥拉不敢相信，只好再睁眼看一次。</p>'+button('dawn','从山顶开始　→','text')+'</div></div><div class="stripe"><div><h3>你想让谁多看一眼？</h3><p>五只眼睛，只能留一只醒着。替一个还没到场的人，带回一张会动的明信片。</p>'+button('post','去寄一小场雨　→','text')+'</div><div><h3>有一张纸也能过桥</h3><p>拿到纸桥票，记住谁先让路。回到这里，接着看桥那头的天是怎么亮的。</p>'+button('paper','从纸桥来　→','text')+'</div></div></section>')
  }
@@ -2880,7 +2880,7 @@ return {make,anchors}
    document.querySelectorAll('.mini button').forEach((e,i)=>e.classList.toggle('sel',i===k))
    let start=performance.now(),prev=-1,opened=false
    $('.join h2').textContent=copy[index][0];$('.join #intro').textContent=copy[index][1]
-   $('#reply').innerHTML='<div class="row">'+button('letter','保存会动的信','btn hot')+button('png','收藏画片')+'</div><p class="download">会动的信可用浏览器打开，内含这次日出。</p><div class="after">'+button('repeat',receiver?'看寄信人那场日出　→':'重看这一路　→','text')+(hall?'<br>'+a('../../../27/格鲁莫世界/index.html#watch/rain','下一部 · 第五把伞 →')+'<br>'+a('../../格鲁莫世界/雨落在了别处.html','到伞边替另一个人留场雨 →'):pack?'<br>'+a('https://grumo-world.nice-bow-9789.chatgpt.site/work/18/特别场/你先过/下一幕/第五把伞.mp4','下一部 · 第五把伞 →')+'<br>'+button('play','再邀请一个人过桥　→','text'):'<br>'+button('play','再邀请一个人过桥　→','text'))+'<br>'+button('post','换一只眼睛','text')+'</div>'
+   $('#reply').innerHTML='<div class="row">'+button('letter','保存会动的信','btn hot')+button('png','收藏画片')+'</div><p class="download">会动的信可用浏览器打开，内含这次日出。</p><div class="after">'+button('repeat',receiver?'看寄信人那场日出　→':'重看这一路　→','text')+(hall?'<br>'+a('../../../27/格鲁莫世界/index.html#watch/rain','下一部 · 第五把伞 →')+'<br>'+a('../../格鲁莫世界/雨落在了别处.html','到伞边替另一个人留场雨 →'):pack?'<br>'+a('https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/你先过/下一幕/第五把伞.mp4','下一部 · 第五把伞 →')+'<br>'+button('play','再邀请一个人过桥　→','text'):'<br>'+button('play','再邀请一个人过桥　→','text'))+'<br>'+button('post','换一只眼睛','text')+'</div>'
    if(innerWidth<676&&innerHeight>innerWidth){const slot=$('.join .ticket');slot.style.order='-2';slot.scrollIntoView({block:'start'})}
    const tones=[350,394,441,525,587],steps=[.23,.47,.71,.95,1.74,4.58,4.67,5.35,6.1,6.22]
    function cycle(){

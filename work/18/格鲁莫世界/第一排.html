@@ -362,7 +362,7 @@ for(const type of ['playing','emptied','loadstart'])document.addEventListener(ty
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
  clear(v);if(!v.src.startsWith('https:'))return;
- v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，打开原片';a.href=v.src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/m30/','https://grumo-world.nice-bow-9789.chatgpt.site/');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
  if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
  warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
@@ -433,7 +433,7 @@ function player(){
  const d=secondary?take:work
  const source=secondary?take.next:work.watch,poster=secondary?take.cover:work.watch
  const back=secondary?'read':'seat',finish=secondary?'project':'choose'
- main.innerHTML='<div class="screen"><div class="movie"><video preload="auto" controls playsinline webkit-playsinline poster="assets/'+poster+'.webp" src="https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/'+source+'.mp4" aria-label="动画《'+d.film+'》"></video>'+
+ main.innerHTML='<div class="screen"><div class="movie"><video preload="auto" controls playsinline webkit-playsinline poster="assets/'+poster+'.webp" src="https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/格鲁莫世界/assets/'+source+'.mp4" aria-label="动画《'+d.film+'》"></video>'+
    '<div class="try" hidden>'+rect('try',filmplay+'继续放映','go')+'</div></div>'+
    '<aside class="cue"><div>'+rect(back,'←　'+(secondary?'回票背':'回第一排'),'back')+'<div class="mTag">'+(secondary?'加映　 /　'+take.guest:automatic?'三片连映　 /　'+(seat+1)+' · 3':short[seat]+'　 /　第 '+serial(seat)+' 席')+'</div>'+
    '<h1>'+d.film+'</h1><p>'+d.len+'　 /　无对白动画</p></div>'+

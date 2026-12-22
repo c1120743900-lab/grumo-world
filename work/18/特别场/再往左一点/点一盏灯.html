@@ -58,7 +58,7 @@ for(const type of ['playing','emptied','loadstart'])document.addEventListener(ty
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
  clear(v);if(!v.src.startsWith('https:'))return;
- v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='播放未成功，打开原片';a.href=v.src.replace('https://grumo-world.nice-bow-9789.chatgpt.site/m30/','https://grumo-world.nice-bow-9789.chatgpt.site/');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
  if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
  warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
@@ -92,6 +92,6 @@ document.onkeydown=e=>{if(e.key==='Escape'&&!screening.hidden)back()}
 v.onended=()=>{id('after').hidden=false;reveal()}
 document.querySelectorAll('[data-clip]').forEach(u=>u.onclick=()=>{
   id('after').hidden=true;screening.hidden=false;id('lobby').hidden=true
-  v.src='https://grumo-world.nice-bow-9789.chatgpt.site/work/18/特别场/再往左一点/'+u.dataset.clip+'.mp4';v.play().catch(()=>{v.controls=true});reveal()
+  v.src='https://grumo-world.nice-bow-9789.chatgpt.site/m30/work/18/特别场/再往左一点/'+u.dataset.clip+'.mp4';v.play().catch(()=>{v.controls=true});reveal()
 })
 </script></body></html>
