@@ -1,6 +1,30 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><script>// Lightweight compatibility for older embedded WebViews. Native dialogs always win.
+;(function(){
+ for (var i=0;i<2;i++){
+  var p=i?String.prototype:Array.prototype
+  if(!p.at)Object.defineProperty(p,'at',{value:function(n){
+    var p=Math.trunc(Number(n)||0);return this[p<0?this.length+p:p]
+  },configurable:true,writable:true})
+ }
+ if(typeof document.createElement('dialog').showModal==='function')return
+ var st=document.createElement('style')
+ st.textContent='dialog:not([open]){display:none!important}dialog[open]{display:block;position:fixed!important;inset:0;top:0;left:0;bottom:0;right:0;z-index:200000!important;margin:auto;overflow:auto;max-height:90vh;background:#ffefcc;box-shadow:0 0 0 200vmax rgba(6,17,38,.82)}#panel.film[open]{height:100vh;max-height:100vh}#panel.directory #view{height:82vh;max-height:580px}'
+ document.head.appendChild(st)
+ function prepare(d){
+   if(!d||d.showModal)return
+   if(!('open' in d))Object.defineProperty(d,'open',{get:function(){return d.hasAttribute('open')},set:function(v){if(v)d.setAttribute('open','');else d.removeAttribute('open')}})
+   d.showModal=function(){d.open=true}
+   d.close=function(){if(!d.open)return;d.open=false;setTimeout(function(){d.dispatchEvent(new Event('close'))},0)}
+ }
+ function setup(o){
+   if(o.tagName==='DIALOG')prepare(o)
+   if(o.querySelectorAll)o.querySelectorAll('dialog').forEach(prepare)
+ }
+ setup(document);new MutationObserver(function(rows){rows.forEach(function(m){m.addedNodes.forEach(setup)})}).observe(document.documentElement,{childList:true,subtree:true})
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('dialog[open]');if(d){e.preventDefault();e.stopImmediatePropagation();d.close()}}},true)
+})();</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>格鲁莫世界 · GRUMO</title>
 <meta name="theme-color" content="#0b1e37">
 <meta name="description" content="格鲁替大家检查过了，今晚没有谁的角挡住银幕。">
