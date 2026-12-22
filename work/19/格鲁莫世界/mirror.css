@@ -1,0 +1,16 @@
+
+body[data-place=home]{background:#fff5df;--gblue:#115451}
+.gIntro .gInvite h1{color:#172c2a;letter-spacing:-.055em}
+.gIntro .gInvite h1 em{color:#a34020;transform:rotate(-6deg) translateY(.07em)}
+.gIntro .gArt{transform:rotate(1.4deg)}
+.gIntro .gArt:hover{transform:rotate(0)}
+.gIntro .gSeal{left:auto;bottom:auto;right:9%;top:10%;color:#fff7df;background:#115451}
+.gIndex .qSteps{width:min(86vw,1160px);margin-inline:auto;color:#fff4dc;border-color:#fff4dc55}
+.gIndex .qSteps a:first-child{color:#ffd16a}
+.qSteps.mPlay{background:#174e4d;color:#fff6db}.qSteps.mPlay a:hover{color:#ffd269}
+body[data-place=home] .gInk,.qAfter .gInk,.gIndex .qSteps a{min-height:44px}
+.projector .gCurtain.mCall{left:72%;top:6%;padding:11px 16px;background:#13514d;color:#fff5db}
+.projector .gCurtain.mCall:hover{background:#973a1c;color:white}
+@media(max-width:610px){.projector .gCurtain.mCall{padding:10px 12px;min-height:44px;font-size:14px}}
+@media(max-width:370px){.gIntro .gAct{gap:15px}.gIntro .gGo{padding-inline:15px}}
+@media(prefers-reduced-motion:reduce){.gIntro .gArt{transition:none;transform:none}}
