@@ -1,0 +1,229 @@
+/* Volume I · 35 paintings on a single paper roll. */
+#main .rBook[data-leaf="25"]{
+  --leaf-body:"FangSong","STFangsong","Songti SC",SimSun,serif;
+  --leaf-ochre:#d17b18;
+  --leaf-stroke:polygon(.4% 1.1%,9% .4%,25% .75%,52% 0,68% .4%,77% .2%,91% .95%,99.6% .55%,99.9% 22%,99.65% 64%,100% 96%,99.55% 99.5%,87% 99.1%,65% 100%,37% 99.5%,20% 99.8%,1% 99%,.75% 82%,0 50%,.52% 33%);
+  color:#152f51;
+}
+#main .rBook.l25Volume{width:min(90vw,1320px)}
+.l25Opening{display:grid;grid-template-columns:41% 54%;column-gap:5%;align-content:center;padding:4svh 0 6.4svh;min-height:calc(100svh - 80px)}
+.l25Head,.l25Text{padding-left:5.2%;align-self:end;min-width:0}
+.l25Start{display:flex;align-items:center;gap:clamp(14px,1.65vw,30px);font:700 clamp(15px,1.35vw,19px)/1.25 var(--rK)}
+.l25Start>span{margin-right:auto;color:var(--rL)}
+.rBook .l25Start :is(.rIndex,.rStart){font:inherit;white-space:nowrap;min-height:44px}
+.rBook .l25Start .rIndex{min-width:3.5em}
+.rBook .l25Start .rRing{inset:11% -4% 0;max-height:80%}
+.l25Head h1{font:900 clamp(56px,min(8.4vw,12.2svh),114px)/1.02 var(--rK);margin:.28em 0 .34em -.035em;letter-spacing:-.048em}
+.l25Head h1 .rHeadline{position:relative;text-align:left}
+.l25Head h1 .rHeadline>span:last-of-type{padding-left:.65em}
+.l25Head .rHeadline>svg{position:absolute;bottom:-.115em;width:1.77em;right:.18em;color:#e59b1d;transform:rotate(-3deg)}
+.l25Text{align-self:start}
+.l25Caption{display:flex;align-items:baseline;flex-wrap:wrap;gap:.12em .5em;font:800 clamp(20px,1.85vw,27px)/1.45 var(--rK)}
+.l25Caption span{font-size:.78em;font-weight:700;color:var(--rL)}
+.l25Caption strong{font-weight:900}
+.l25Caption:hover strong{color:var(--rR)}
+.rBook .l25Excerpt{font:500 clamp(18px,1.48vw,23px)/1.68 var(--leaf-body);margin:.55em 0 0;max-width:23em;min-height:3.36em;line-break:strict;text-wrap:pretty}
+.l25Actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(18px,3.1vw,48px);margin-top:clamp(12px,2.4svh,30px)}
+.rBook .l25Read{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.54em;padding:.76em 1.1em;color:#fff5db;font:900 clamp(18px,1.68vw,25px)/1.25 var(--rK);white-space:nowrap}
+.l25Read::before,.l25Read::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--rR);clip-path:polygon(.2% 9%,20% 5%,14% 4%,80% 2%,98% 0,98% 4%,99% 2%,100% 89%,92% 89%,97% 92%,37% 95%,5% 100%,1% 97%,2% 80%,.5% 81%)}
+.l25Read::after{inset:6% 2%;opacity:.55;background:#ffd597;clip-path:polygon(0 6%,68% 2%,30% 6%,6% 8%,7% 11%,0 8%,0 95%,33% 91%,96% 88%,96% 90%,0 96%)}
+.l25Read svg{width:1.55em}
+.l25Game{display:inline-flex;align-items:center;gap:.4em;min-height:48px;font:800 clamp(17px,1.36vw,21px)/1.15 var(--rK);white-space:nowrap;color:#1c534b}
+.l25Game>svg{margin-left:-.47em;width:1.36em;transform:rotate(-24deg)}
+.l25Stamp{position:relative;width:2.32em;height:2.3em;color:var(--rR);display:grid;place-items:center;transform:rotate(-10deg)}
+.l25Stamp svg{position:absolute;inset:0;width:100%}
+.l25Stamp b{font:900 1.42em/1 var(--rK);margin-left:-.02em}
+.l25Roll{grid-area:1/2/3;align-self:center;margin:1.5svh auto 0;min-width:0;width:min(100%,81svh,680px)}
+.l25Window{position:relative;overflow:hidden;width:100%;touch-action:pan-y pinch-zoom;clip-path:var(--leaf-stroke);isolation:isolate}
+.l25Reel{width:72%;margin:auto;aspect-ratio:1;position:relative;user-select:none;touch-action:pan-y pinch-zoom}
+.l25Volume .l25Reel>*{position:absolute;display:block;inset:0;width:100%;height:100%;padding:0;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:pointer;background:#d9bb84}
+.l25Reel .l25Side[data-dir="-1"]{left:-100%}
+.l25Reel .l25Side[data-dir="1"]{left:100%}
+.l25Reel .l25Paper:first-child{left:-200%}
+.l25Reel .l25Paper:last-child{left:200%}
+.l25Reel .l25Paper{pointer-events:none;filter:brightness(.66)}
+.l25Reel img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.l25Side::after,.l25Hero::after{content:"";position:absolute;inset:0;pointer-events:none}
+.l25Side::after{background:linear-gradient(90deg,#10223e9e,#142b487d 12%,#061929a8 22%);box-shadow:inset 9px 0 12px #0e1f33a4}
+.l25Side[data-dir="-1"]::after{transform:scaleX(-1)}
+.l25Hero::after{box-shadow:inset -6px 0 9px #321e1b36,inset 7px 0 14px #f4e5c246;border-inline:3px solid #fff4d6}
+.rBook .l25Hero:focus-visible{outline:4px dashed #fff2ba;outline-offset:-9px;z-index:1}
+.l25Guide{display:flex;align-items:center;justify-content:center;gap:3.4%;padding-top:2.1svh}
+.l25Guide button svg{width:76%}
+.l25Guide .rBack svg{transform:scaleX(-1)}
+.l25Path{flex:0 1 65%;position:relative;display:grid;align-items:center;isolation:isolate}
+.l25Path::before,.l25Path::after{content:"";position:absolute;inset:calc(50% - 1px) 8px auto;height:3px;background:var(--rN);clip-path:polygon(0 28%,8% 3%,23% 25%,65% 0,89% 14%,100% 0,100% 70%,54% 77%,30% 58%,5% 100%,0 87%)}
+.l25Path::after{inset:calc(50% - 4px) 12px auto;height:8px;clip-path:none;background:repeating-linear-gradient(90deg,#16385898 0 1px,transparent 1.5px calc(100% / 34))}
+.l25Path input{position:relative;z-index:1;width:100%;height:44px;margin:0;appearance:none;cursor:ew-resize;background:transparent;padding:0;border:none;border-radius:0;color:var(--rR)}
+.l25Path input::-webkit-slider-thumb{appearance:none;width:25px;height:25px;border-radius:54% 45% 49% 52%;background:#df5120;border:2px solid #ba381a;box-shadow:inset 1px 0 #f7973b,1px 1px 0 2px #f6e6c2}
+.l25Path input::-moz-range-thumb{width:22px;height:22px;border-radius:54% 45% 49% 52%;background:#df5120;border:2px solid #ba381a}
+.l25Path input:focus-visible{outline:2px dashed var(--rR);outline-offset:1px}
+.l25Volume .rBookMarks{gap:8px 23px;align-items:baseline;padding-bottom:14px}
+.l25Volume .rBookMarks h2{font-size:clamp(38px,3.5vw,54px);margin-right:0}
+.l25Top{font:700 17px/1 var(--rK);min-height:44px;color:var(--rL);margin-right:auto}
+.rBook .l25Blurb{margin:0 0 21px;font:500 clamp(16px,1.45vw,22px)/1.8 var(--leaf-body)}
+.l25Volume .entry span i,.l25Pair .arrow i{color:#2b5e54;font:italic 1em/1.2 Georgia,serif}
+.l25Volume .contents h3 a::after{content:"看地图";font:700 15px/1 var(--rK);letter-spacing:0;color:var(--rL);margin:0 0 0 7px;vertical-align:middle}
+.l25Volume .contents .entry:focus strong::after{opacity:1;background:var(--rR)}
+.l25Volume .contents .entry strong{font-weight:800}
+/* A chapter spread. On small screens the title precedes its picture. */
+#main .rBook.l25Chapter{width:min(88vw,1230px)}
+.l25Chapter>.sub:first-child{padding-top:8px}
+.l25Chapter .l25Map{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.l25Chapter .l25Map:hover{color:var(--rR)}
+#main .l25Chapter .rSpread{display:grid;grid-template-columns:minmax(0,51fr) minmax(0,49fr);grid-template-rows:auto auto;align-items:start;column-gap:6%;row-gap:0;align-content:center;margin:clamp(18px,3.3svh,35px) 0 clamp(22px,4.1svh,52px)}
+.l25ChapterHead{grid-area:1/1;align-self:end;width:100%}
+.l25Chapter .rSpread article{grid-area:2/1;align-self:start}
+.l25Chapter .l25Pair{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between}
+.l25Pair .arrow{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:800 clamp(17px,1.47vw,23px)/1.2 var(--rK);color:var(--rN)}
+.l25Pair .arrow::after{display:none}
+.l25Pair .arrow .readerface{display:block;width:38px;margin:0;border-radius:54% 42% 45% 50%}
+.l25Pair .l25Game{font-size:clamp(16px,1.24vw,19px)}
+.l25Chapter .l25ChapterHead h1{margin:.32em 0 0 -.025em;font:900 min(clamp(43px,5.55vw,80px),calc(min(43vw,545px) / var(--letters)))/1.14 var(--rK);letter-spacing:-.04em}
+body[data-place=read] .l25Chapter .rSpread .prose{font:500 clamp(19px,1.54vw,23px)/1.8 var(--leaf-body);letter-spacing:.014em;margin:1.1em 0 .74em;color:#10243d}
+.l25Chapter .prose p{font:inherit;letter-spacing:inherit;line-break:strict;word-break:normal;text-wrap:pretty;text-align:justify;text-justify:inter-character}
+.l25Chapter .prose p,.rBook .l25Excerpt,.rBook .l25Blurb{-webkit-text-stroke:.014em currentColor}
+.l25Chapter .prose p+p{margin-top:.72em}
+.l25Chapter .rSpread .actions{align-items:center;gap:0 16px;margin:15px 0 8px}
+.l25Chapter .rSpread .rPass{order:2;margin-left:auto}
+.l25Chapter .rSpread .rPass::before{display:none}
+.l25Chapter .rSpread .rPass::after{background:#dc8c19;height:5px}
+.l25Chapter .rSpread .rPass svg{width:1.5em}
+.l25Chapter .rSpread .piece{grid-area:1/2/3;align-self:center;max-width:none;margin:auto;width:min(100%,58svh,492px);position:relative;top:auto;min-width:0}
+.l25Chapter .rSpread.full .piece{width:100%}
+.l25Chapter .rSpread .rSheet{transform:none;box-shadow:none;position:relative;isolation:isolate}
+.l25Chapter .rSpread .rSheet .rPage{transform:none;box-shadow:none;clip-path:var(--leaf-stroke);position:absolute;inset:0;overflow:hidden}
+.l25Chapter .rPage::after{display:none}
+.l25Chapter .piece .caption{margin-top:12px;justify-content:center}
+.l25Chapter .rTurn{font-size:clamp(17px,1.4vw,21px)}
+.l25Chapter .rTurn span:after{height:2px}
+.l25Chapter .rNote{z-index:1}
+.l25Chapter .rNote p{font:600 clamp(16px,1.43vw,22px)/1.85 var(--rK)}
+.l25Chapter .rNote small,.l25Chapter .rNote a{font-size:clamp(16px,1.35vw,20px)}
+.l25Chapter .rSheet.rInkBack{min-height:260px}
+.l25Chapter .l25Zoom{display:grid;place-items:center;background:#fff3ce;box-shadow:2px 2px 0 #79552470;color:var(--rN);width:53px;height:53px;border-radius:48% 46% 55% 45%;position:absolute;right:-12px;bottom:-10px;z-index:3;touch-action:manipulation}
+.l25Chapter .l25Zoom svg{width:66%}
+.l25Chapter .l25Zoom[aria-pressed=true]{color:var(--rN);background:#ffca4b}
+.l25Chapter .l25Zoom[aria-pressed=true] path{d:path("M30 29 L43 42 M31 26 L43 39 M31 8 C21 0 6 3 4 16 S17 38 29 28 S33 6 19 4 M11 18 L26 17")}
+.l25Chapter .l25Lens{position:absolute;z-index:2;border-radius:49% 51% 48% 52%;background:#ffe7aa;box-shadow:0 0 0 4px #ffd054,1px 2px 0 6px #2b231940,1px 4px 15px #1515215e;width:35%;aspect-ratio:1;overflow:hidden;pointer-events:none}
+.l25Chapter .l25Lens img{display:block;max-width:none;max-height:none;position:absolute;object-fit:contain}
+.l25Chapter .rSheet:has(.l25Zoom[aria-pressed=true]),.l25Chapter .rSheet:has(.l25Zoom[aria-pressed=true]) .rPage{touch-action:none;cursor:move}
+.l25Chapter .l25Zoom[hidden],.l25Chapter .l25Lens[hidden]{display:none}
+.l25Chapter .l25Extras{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;font:700 17px/1.5 var(--rK)}
+.l25Chapter .l25Extras a{min-height:44px;line-height:44px}
+.l25Chapter .rTail{margin-top:9px}
+@media(max-width:960px){
+  .l25Opening{grid-template-columns:43% 54%;column-gap:3%;min-height:min(760px,calc(100svh - 80px))}
+  .l25Head,.l25Text{padding-left:0}
+  .l25Actions{gap:13px}
+  .rBook .l25Read{font-size:16px}
+  .l25Game{font-size:16px}
+  .l25Caption{font-size:18px}
+  .l25Reel{width:77%}
+  #main .rBook.l25Chapter{width:91vw}
+  #main .l25Chapter .rSpread{column-gap:5%;grid-template-columns:minmax(0,52fr) minmax(0,48fr)}
+  .l25Chapter .rSpread .piece{position:sticky;top:6svh;align-self:start;margin-top:40px}
+  .l25Chapter .l25Pair{column-gap:8px}
+  .l25Chapter .l25Game{font-size:15px}
+  .l25Chapter .rNote p{font-size:16px;line-height:1.6}
+  .l25Chapter .rNote small,.l25Chapter .rNote a{font-size:15px}
+  .l25Chapter .rSpread .actions .plain{font-size:15px}
+}
+@media(max-width:760px){
+  #main .rBook.l25Volume{width:91vw}
+  .l25Opening{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:4px 0 36px}
+  .l25Head,.l25Text{align-self:stretch;text-align:center}
+  .l25Start{width:min(96%,420px);margin:auto;gap:17px}
+  .l25Head h1{font-size:min(12vw,65px);margin:.24em 0 .42em;letter-spacing:-.035em}
+  .l25Head .rHeadline>span{display:inline}
+  .l25Roll{width:min(100%,48svh,525px);margin:0 auto}
+  .l25Reel{width:min(69%,34svh,350px)}
+  .l25Guide{padding-top:4px;gap:2%}
+  .l25Guide .rBack,.l25Guide .rAhead{width:42px}
+  .l25Caption{justify-content:center;font-size:clamp(18px,5.1vw,23px);gap:.12em .32em}
+  .rBook .l25Excerpt{font-size:clamp(17px,4.55vw,20px);line-height:1.55;margin:.35em auto 0;min-height:3.1em;text-wrap:balance;max-width:20em}
+  .l25Actions{margin-top:12px;justify-content:center;gap:clamp(16px,5vw,34px)}
+  .rBook .l25Read{font-size:clamp(16px,4.55vw,20px)}
+  .l25Game{font-size:clamp(16px,4.5vw,20px)}
+  .l25Volume .rBookMarks h2{width:auto;font-size:34px}
+  .l25Volume .rBookMarks{gap:8px 15px}
+  .l25Volume .rBookMarks .l25Top{margin:0 0 0 auto}
+  .l25Volume .rBookMarks small{margin-right:auto}
+  .l25Volume .rBookMarks .rResume{display:flex;flex-basis:100%}
+  .l25Volume .entry span i{display:none}
+  .l25Volume .contents h3 a::after{font-size:12px}
+  #main .l25Chapter .rSpread{display:flex;align-items:stretch;flex-direction:column;margin:8px 0 20px}
+  .l25Chapter .l25ChapterHead{margin:0 auto 17px}
+  .l25Chapter .l25ChapterHead h1{font-size:min(12vw,calc(87vw / var(--letters)),64px);margin:.17em 0 0;text-align:center}
+  .l25Chapter .l25Pair{justify-content:space-between}
+  .l25Pair .arrow{font-size:17px;gap:7px}
+  .l25Pair .arrow .readerface{width:31px}
+  .l25Chapter .rSpread .piece{position:relative;top:auto;width:min(78vw,39svh,375px);margin:auto;align-self:center}
+  .l25Chapter .rSpread.full .piece{width:min(85vw,57svh,540px)}
+  .l25Chapter .l25Zoom{width:45px;height:45px}
+  .l25Chapter .rSpread .piece .caption{margin-top:6px}
+  .l25Chapter .rTurn{font-size:16px}
+  body[data-place=read] .l25Chapter .rSpread .prose{font-size:clamp(19px,4.85vw,22px);letter-spacing:.007em;margin:.7em auto;line-height:1.79}
+  .l25Chapter .rSpread .actions .rPass{font-size:clamp(17px,4.7vw,21px);gap:6px}
+  .l25Chapter .rSpread .actions{column-gap:.6em}
+  .l25Chapter .rSpread article{width:min(100%,540px);margin:auto}
+  .l25Chapter .rSpread .rInkBack{min-height:238px}
+  .l25Chapter .rSpread .piece:has(.rInkBack){width:min(85vw,405px)}
+}
+@media(max-width:385px){
+ .l25Volume .contents .entry{font-size:18px;gap:9px}
+ .l25Volume .contents h3 a::after{content:"地图";display:inline-block;margin-left:4px}
+ .l25Volume .contents h3 .rArrow{width:.56em;margin-left:.2em}
+ .l25Chapter .rBookBack{font-size:14px}
+ .l25Chapter>.sub:first-child small span{margin-right:4px}
+ .l25Start{font-size:14px;gap:12px}
+ .l25Caption{font-size:17px}
+ .l25Pair .arrow{font-size:15px}
+ .l25Pair .arrow .readerface{width:26px}
+ .l25Actions{gap:13px}
+ .l25Opening .l25Read{font-size:16px;padding:.74em .82em}
+ .l25Game{font-size:15px}
+ .l25Chapter .rNote p{font-size:15px}
+ .l25Chapter .rSpread .actions .rPass{font-size:16px}
+}
+@media(max-height:705px) and (max-width:760px){
+  .l25Opening{padding:0 0 24px}
+  .l25Head h1{font-size:min(10.6vw,44px);margin:.1em 0 .28em}
+  .l25Roll{width:min(100%,49svh,445px)}
+  .l25Reel{width:65%}
+  .l25Guide{padding-top:0}
+  .rBook .l25Excerpt{font-size:16px}
+  .l25Actions{margin-top:8px}
+  .l25Chapter .rSpread .piece{width:min(73vw,38svh)}
+  #main .l25Chapter .rSpread{margin-top:1px}
+}
+@media(max-height:635px) and (max-width:760px){
+  .rBook .l25Excerpt{display:none}
+}
+@media(max-height:540px) and (orientation:landscape) and (min-width:550px){
+  #main .rBook.l25Volume{width:93vw}
+  .l25Opening{display:grid;grid-template-columns:46% 52%;column-gap:2%;grid-template-rows:auto auto;min-height:calc(100svh - 69px);padding:8px 0 20px}
+  .l25Head{align-self:end}
+  .l25Text{align-self:start}
+  .l25Start{font-size:14px;gap:12px}
+  .l25Head h1{font-size:min(5.25vw,10.3svh);margin:9px auto 16px}
+  .l25Head h1 .rHeadline>span{display:inline;padding-left:0}
+  .l25Roll{width:min(100%,79svh);align-self:center;margin:0 auto}
+  .l25Reel{width:73%}
+  .l25Guide{padding-top:0}
+  .l25Actions{margin-top:15px;gap:13px;justify-content:center}
+  .l25Caption{font-size:16px;justify-content:center}
+  .l25Start>span,.l25Game{font-size:14px}
+  .rBook .l25Read{font-size:15px;padding:.8em}
+  .l25Opening .l25Excerpt{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .l25Read,.l25Stamp,.l25Game>svg,.l25Side::after,.l25Zoom{transition:transform .24s ease,opacity .24s}
+  .l25Read:is(:hover,:focus-visible){transform:rotate(-2deg) translateY(-2px)}
+  .l25Game:is(:hover,:focus-visible) .l25Stamp{transform:rotate(5deg) translateY(-4px)}
+  .l25Game:is(:hover,:focus-visible)>svg{transform:translate(3px,-2px) rotate(-24deg)}
+  .l25Side:hover::after{opacity:.35}
+  .l25Zoom:hover{transform:scale(1.08)}
+  .l25Stamp b{animation:leaf25Call .52s .4s ease-out}
+}
+@keyframes leaf25Call{40%{transform:translateY(-.21em) rotate(9deg)}72%{transform:translateY(.09em) rotate(-3deg)}}

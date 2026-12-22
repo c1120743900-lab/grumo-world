@@ -1,0 +1,104 @@
+/* Nothing here affects a moving picture. ecAfter exists only while the end cue is open. */
+.night .theater.ecAfter{align-items:start}
+.ecAfter .projector{position:sticky;top:12px}
+/* The first four shorts already offer this same post-show link over the film.
+   The larger version is visible directly outside the frame until dismissed. */
+.ecAfter .projector>a.gCurtain{display:none}
+.ec23{--paper23:#fff3d6;--gold23:#ffcf65;--dim23:#b9ddcf;--hand23:var(--letter,var(--type));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:clamp(19px,3.8svh,33px);min-height:min(80svh,900px);width:100%;padding:20px 0 27px;margin-bottom:35px;border-bottom:1px solid #c8ebdf4a;color:var(--paper23);isolation:isolate}
+.ec23 :is(a,button){color:inherit;line-height:1.4;font-weight:700}
+.ec23 :is(a,button):focus-visible{outline:3px solid var(--gold23);outline-offset:5px}
+.ecVoice{display:flex;align-items:center;gap:clamp(22px,2.5vw,42px)}
+.ecWho{display:flex;flex-direction:column;align-items:center;gap:13px;position:relative;flex:0 0 23%;max-width:132px}
+.ec23 .ecWho .face{display:block;width:100%;height:auto;aspect-ratio:1;transform:rotate(-6deg);border-radius:57% 46% 49% 54% / 47% 52% 47% 58%;box-shadow:0 0 0 3px #ffe2a2,1px 2px 0 4px #123249}
+.ecWho:before{content:'';width:104%;aspect-ratio:1;position:absolute;left:-4%;top:-4%;border:1.8px solid #ffcd69;border-radius:48% 53% 52% 48% / 57% 45% 54% 48%;transform:rotate(7deg)}
+.ecWho:after{content:'';height:8%;width:18%;position:absolute;right:-6%;top:2%;border-bottom:2px solid var(--gold23);border-top:3px solid var(--gold23);transform:rotate(-43deg)}
+.ecWho>span:last-child{font:700 clamp(15px,1.5vw,19px)/1.28 var(--hand23);color:var(--dim23);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:#b9ddcf77;white-space:nowrap}
+.ec23 .ecVoice h2{font:800 clamp(27px,3.15vw,46px)/1.3 var(--hand23);letter-spacing:-.03em;color:var(--paper23);margin:0;position:relative;text-wrap:balance}
+.ecVoice h2 strong{display:block;margin-top:.1em;color:var(--gold23);font-weight:inherit;transform:rotate(-2deg);transform-origin:left}
+.ecGame{display:flex;align-items:center;gap:clamp(16px,2.1vw,32px);padding:4px 6px 6px;width:fit-content;max-width:100%}
+.ec23 .ecGame{color:#ffb58d}
+.ecProp{display:block;flex:none;width:clamp(74px,8vw,106px);color:#fff2cb;filter:drop-shadow(0 3px 2px #092335)}
+.ecGame>span{font:800 clamp(24px,2.4vw,35px)/1.4 var(--hand23);letter-spacing:.015em;position:relative;transform:rotate(-1.5deg);white-space:nowrap}
+.ecUnderline{position:absolute;height:.4em;width:100%;left:0;bottom:-.15em}
+.ecArrow{width:clamp(35px,3.6vw,58px);transform:rotate(6deg)}
+.ecNext{position:relative;display:flex;gap:24px;align-items:center;width:fit-content;max-width:100%}
+.ecStill{position:relative;display:block;flex:none;width:clamp(58px,5.9vw,81px);aspect-ratio:.72;background:#fcefcc;transform:rotate(6deg);box-shadow:0 2px 0 #fee0a1,0 6px 10px #091c31;isolation:isolate;padding:3px}
+.ecStill:before{content:'';position:absolute;inset:1px 0 -2px -2px;background:#f1dcb2;transform:rotate(-9deg);z-index:-1}
+.ecStill img{display:block;height:100%;width:100%;position:absolute;inset:0;object-fit:cover;border:3px solid #fff0cb}
+.ecNext small{display:block;color:var(--dim23);font-size:15px;letter-spacing:.12em;margin-bottom:4px}
+.ecNext b{display:block;font:700 clamp(23px,2.1vw,29px)/1.4 var(--hand23);letter-spacing:-.035em;text-wrap:balance;margin-left:-.4em}
+.ecPlay{flex:none;width:24px;height:25px;color:var(--gold23)}
+.ecTools{display:flex;align-items:center;gap:clamp(20px,3vw,45px);padding-top:4px}
+.ec23 .ecTools>*{display:inline-flex;align-items:center;min-height:44px;color:var(--dim23);font-size:16px;letter-spacing:.03em}
+.ecTools .ecRepeat{width:21px;margin-right:.4em}
+.ecTools .ecClose{margin-left:auto;font-size:14px;min-width:44px;justify-content:center}
+.ec23 :is(.ecGame,.ecNext,.ecTools a,.ecTools button):hover,.ecWho:hover span:last-child{color:var(--gold23)}
+.ec23 :is(.ecArrow,.ecStill,.face,.ecProp){transition:transform .24s ease-out}
+.ecWho:hover .face{transform:rotate(3deg)}
+.ecNext:hover .ecStill{transform:rotate(-2deg) translateX(3px)}
+.ecGame:hover .ecArrow{transform:rotate(4deg) translateX(7px)}
+.ecGame:hover .ecProp{transform:rotate(var(--ecWind,-6deg)) translateY(var(--ecRise,-5px))}
+.ec23 .ecGame:active .ecProp{transform:scale(.92)}
+@media(min-width:721px) and (max-height:740px){
+ .ec23{gap:12px;padding:6px 0 12px}.ecWho{max-width:106px}.ecProp{width:75px}.ecStill{width:51px}
+}
+@media(min-width:721px) and (max-width:1000px){
+ .ec23{gap:19px;min-height:64svh}.ec23 .ecVoice h2{font-size:3vw}
+ .ecGame>span{font-size:2.55vw}.ecGame{gap:15px;padding:5px 0}
+ .ecProp{width:66px}.ecArrow{width:36px}
+ .ecNext{gap:16px}.ecStill{width:55px}
+ .ecNext b{font-size:2.4vw}.ecTools{gap:22px}
+}
+@media(max-width:720px) and (orientation:portrait), (max-width:539px){
+ .night .theater.ecAfter{gap:18px}
+ .ecAfter .projector{position:relative;top:auto}
+ .night .theater.ecAfter .projector video{height:clamp(155px,35svh,465px)}
+ .ec23{width:min(100%,455px);margin:0 auto 22px;min-height:0;gap:12px;padding:8px 0 11px}
+ .ecVoice{gap:7%;padding-left:2%}
+ .ec23 .ecVoice h2{font-size:min(6.4vw,32px)}
+ .ecWho{max-width:89px;flex-basis:23%;gap:9px}
+ .ecWho>span:last-child{font-size:14px}
+ .ecGame{gap:5vw;padding:0 3px}
+ .ecGame>span{font-size:clamp(21px,5.8vw,27px)}
+ .ecProp{width:min(17vw,74px)}
+ .ecArrow{width:36px}
+ .ecNext{gap:17px;margin-left:5px}
+ .ecStill{width:46px}.ecNext b{font-size:clamp(19px,5.1vw,24px)}.ecNext small{margin:0;font-size:13px}
+ .ecPlay{width:18px}
+ .ecTools{gap:25px;padding-top:0}.ec23 .ecTools>*{font-size:14px}.ecTools .ecClose{font-size:13px}
+}
+@media(max-width:480px) and (max-height:690px){
+ .night .theater.ecAfter{gap:12px}
+ .night .theater.ecAfter .projector video{height:30svh;min-height:146px}
+ .ec23{gap:9px;padding:4px 0}
+ .ecWho{flex-basis:19%;gap:8px}.ecWho>span:last-child{font-size:12px}
+ .ec23 .ecVoice h2{font-size:6.1vw}
+ .ecProp{width:44px}.ecGame{padding:0 5px}.ecGame>span{font-size:20px}
+ .ecStill{width:35px}.ecNext{gap:13px}.ecNext b{font-size:17px}.ecNext small{font-size:12px}
+}
+@media(min-width:540px) and (max-height:600px) and (orientation:landscape){
+ .night .theater.ecAfter{grid-template-columns:40% 55%;gap:5%}
+ .night .theater.ecAfter .projector{position:sticky;top:8px}
+ .ec23{gap:9px;padding:5px 0 0;min-height:0;margin-bottom:21px}
+ .ecVoice{gap:6%}.ecWho{gap:8px;max-width:60px;margin-left:2px}
+ .ecWho>span:last-child{font-size:12px}.ec23 .ecVoice h2{font-size:clamp(19px,3vw,28px)}
+ .ecGame{gap:17px;padding:0}.ecGame>span{font-size:clamp(19px,2.7vw,25px)}
+ .ecProp{width:51px}.ecArrow{width:32px}
+ .ecStill{width:34px}.ecNext{gap:15px}.ecNext small{font-size:11px;margin:0}.ecNext b{font-size:clamp(16px,2.3vw,21px)}
+ .ecPlay{width:17px}.ecTools{padding-top:0;gap:18px}.ec23 .ecTools>*{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ec23{animation:ecArrive .34s ease-out}
+ .ecProp{animation:ecName .86s ease-out}
+ .ecUnderline{animation:ecLine .44s .12s ease-out both}
+ .ecNext:hover .ecPlay{animation:ecJump .48s ease-out}
+ @keyframes ecArrive{from{opacity:.5;translate:0 7px}}
+ @keyframes ecName{0%{translate:-5px 8px;rotate:-9deg}48%{translate:1px -4px;rotate:3deg}100%{translate:0 0;rotate:0deg}}
+ @keyframes ecLine{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+ @keyframes ecJump{50%{transform:translateX(6px)}}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:720px) and (orientation:portrait){
+ .ecAfter .projector video{animation:ecSettle .38s cubic-bezier(.3,.05,.2,1)}
+ @keyframes ecSettle{from{height:min(64svh,710px)}}
+}
+@media(prefers-reduced-motion:reduce){.ec23 *{transition:none!important;transform:none}}

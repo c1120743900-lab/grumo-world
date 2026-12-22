@@ -1,0 +1,199 @@
+/* Six places after dusk. The map, its red route and its ticket are the
+   original illustration and guide. Extra light is confined to the paper. */
+#main .amAtlas.m26{
+  --m-cream:#fff2cf;--m-blue:#112b49;--m-gold:#ffc64e;--m-leaf:#b4dacf;--m-rust:#af351e;
+  --m-edge:polygon(.4% .8%,13% .4%,30% .75%,46% .1%,59% .45%,79% .12%,99.6% .72%,99.86% 15%,99.58% 39%,100% 67%,99.5% 99.1%,85% 99.54%,65% 99.28%,43% 99.83%,22% 99.24%,4% 99.96%,.28% 99.32%,.52% 85%,0 64%,.36% 52%,.08% 34%,.38% 22%);
+  --m-brush:polygon(.8% 9%,25% 6%,18% 2%,53% 4%,98% 0,96.3% 7%,100% 5%,98% 30%,99.7% 58%,98.2% 67%,99% 90%,74% 96%,80% 99%,32% 96%,1.4% 100%,2% 75%,.1% 81%,.78% 49%,0 41%);
+  width:100%;max-width:none;min-height:calc(100svh - 78px);color:var(--m-cream);position:relative;isolation:isolate;
+  padding:clamp(16px,3vh,44px) max(4vw,(100% - 1450px)/2) clamp(32px,5vh,79px);
+  display:flex;align-items:center;overflow:clip;background:#112c47;
+  background-image:radial-gradient(ellipse at 12% 26%,#28476399,transparent 55%),radial-gradient(ellipse at 80% 122%,#192942,transparent 65%)
+}
+.amAtlas.m26::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 395 375'%3E%3Cg fill='none' stroke='%23e1e7d0' opacity='.042'%3E%3Cpath d='M18 90l87-75M32 68L93 20M214 70l58-51M231 48l33-30M300 179l78-65M110 200l150-126M42 219l68-49M299 359l73-56M197 322l16-13M125 315l42-35M74 345l76-65M12 167l30-27M273 205l35-28M356 61l23-20M223 231l35-25M162 114l39-35M12 308l26-22M300 187l41-37M247 302l109-89M272 269l65-55M118 246l14-12'/%3E%3Cpath d='M279 26l13-11M264 36l28-25M124 95l86-79M336 122l28-25M37 201l83-68M29 216l39-34M38 252l102-84M234 135l57-48M202 190l40-36M288 123l14-13M126 322l88-65M159 304l80-58M177 292l47-34M50 350l35-33M35 360l41-37M225 355l130-111M209 354l76-66M266 319l34-29M297 293l37-37M32 101l44-37' stroke-width='3' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:clamp(300px,32vw,470px)
+}
+.m26 .am22{width:100%;grid-template-columns:minmax(0,60fr) minmax(0,36fr);column-gap:5%;align-items:center}
+.m26 a:focus-visible{outline:3px dashed currentColor;outline-offset:4px}
+.m26 .amHead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:clamp(14px,1.55vw,24px);padding-inline:.42%}
+.m26 .amName{font:900 clamp(36px,3.85vw,62px)/1.1 var(--amLetter);letter-spacing:-.052em;white-space:nowrap}
+.m26 .amName i,.m26 .amName .amUnder{color:var(--m-gold)}
+.m26 .amName .amUnder{width:51%;right:-.22em;bottom:-.17em}
+.m26 .amDirection{padding:0;display:flex;align-items:center;justify-content:flex-end;gap:.64em;font:700 clamp(16px,1.38vw,23px)/1.35 var(--amLetter);color:var(--m-leaf);letter-spacing:0}
+.m26 .amDirection span+span{color:#ffda76}
+.m26 .amDirection span+span:before{content:"·";margin-right:.64em}
+.m26 .amSheet{align-self:center}
+.m26 .amSheet .map{transform:none;background:none;box-shadow:none;filter:drop-shadow(1px 4px 0 #071c324a);overflow:visible}
+.m26 .map>img{clip-path:var(--m-edge);user-select:none;-webkit-user-drag:none}
+.m26Glow{position:absolute;inset:0;clip-path:var(--m-edge);background:radial-gradient(ellipse 49% 61% at var(--m26-x,18%) var(--m26-y,27%),#ffca4a14,transparent 48%,#172f5010 80%,#122a4826);pointer-events:none}
+.m26 .amStops{z-index:2}
+.m26 .amStop span{transition:transform .22s,filter .22s}
+.m26 .amStop[aria-current] span{filter:drop-shadow(1px 2px 1px #42110270)}
+.m26 .amStops .amStop.m26Chosen span{--amTag:#ffd65e;--amColor:#092844;transform:rotate(1deg) translateY(-.29em) scale(1.09);filter:drop-shadow(0 0 5px #fcdb53)}
+.m26 .amStops a:focus-visible{outline-color:#102e4e;outline-offset:1px}
+.m26 .amStops .amStop:focus-visible span{box-shadow:0 0 0 3px #fff1ab}
+.m26 .amRoute{margin:clamp(6px,1.25vh,19px) .7% 0}
+.m26 .amRoute .amNext{color:var(--m-gold);font-size:clamp(18px,1.56vw,24px)}
+.m26 .amRoute .amPrev{color:var(--m-leaf)}
+.m26 .amRoute a:is(:hover,:focus-visible){color:#fff8d9}
+.m26 .m26Moon{
+  display:flex;position:absolute;top:43%;left:50%;transform:translateX(-50%);justify-content:center;align-items:flex-start;
+  min-height:44px;width:39%;padding-top:6%;z-index:3;touch-action:none;user-select:none;-webkit-user-drag:none;
+  -webkit-touch-callout:none;cursor:grab;color:var(--m-cream);font:900 clamp(14px,1.72vw,27px)/1.22 var(--amLetter)
+}
+.m26 .m26Moon:focus-visible{outline-color:var(--m-rust);outline-offset:5px;border-radius:12px}
+.m26 .m26Orb{position:absolute;left:50%;top:0;translate:-50% -50%;width:31%;display:block;line-height:1;min-width:40px;filter:drop-shadow(1px 2px 1px #68331439)}
+.m26Orb svg{display:block;width:100%;pointer-events:none}
+.m26 .m26Play{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.25em;white-space:nowrap;color:var(--m-cream);padding:.51em .73em .52em .83em;letter-spacing:-.045em;isolation:isolate;transform:rotate(-2deg)}
+.m26Play b{font-weight:900}
+.m26Play::before,.m26Play::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--m-brush);background:#122d4b}
+.m26Play::after{inset:3px 5px;background:#bfcdbb;opacity:.6;clip-path:polygon(0 7%,80% 2%,26% 8%,0 8%,0 94%,34% 90%,97% 89%,78% 93%,0 96%)}
+.m26Play svg{display:block;width:1.34em;color:var(--m-gold)}
+.m26 .m26Held{cursor:grabbing}
+.m26 .m26Held .m26Orb{opacity:.86}
+.m26 .m26Held .m26Orb svg{transform:scale(.86)}
+.m26 .m26Held .m26Play{color:#ffdb79}
+.m26 .m26Held .m26Play svg{display:none}
+.m26 .m26Moon:is(:hover,:focus-visible) .m26Play::before{background:#9f321c}
+/* The hand-lettered station name, the rule, the local encounters. */
+.m26 .am22 .location{--amInk:var(--m-cream);--amSea:var(--m-leaf);--amRust:var(--m-gold);padding:0;align-self:center}
+.m26 .amHeading .amNumber{font:700 clamp(15px,1.25vw,20px)/1.45 var(--amLetter);letter-spacing:.01em;color:var(--m-leaf)}
+.m26 .amNumber i{color:var(--m-gold)}
+.m26 .amHeading .amSeal{color:#ffd271;width:18%;max-width:100px;top:.14em;right:.5%}
+.m26[data-station="1"] .amHeading .amSeal{width:14%;top:-.45em}
+.m26 .am22 .amHeading h2{width:fit-content;margin:.23em 0 .31em;font:900 clamp(56px,6.1vw,100px)/1.08 var(--amLetter);letter-spacing:-.067em;transform:rotate(-1.5deg)}
+.m26 .am22 .amHeading h2.amLong{font-size:min(4.46vw,70px);margin:.36em 0 .44em}
+.m26 .amHeading h2 span{display:inline-block;position:relative}
+.m26 .amHeading h2 span:nth-child(even){transform:translateY(-.055em) rotate(3deg)}
+.m26 .amHeading h2 .m26Hot{color:#ffcd56;transform:translateY(.025em) rotate(-5deg)}
+.m26Hot svg{position:absolute;left:-5%;bottom:-.05em;width:118%}
+.m26 .amStory h3{font:700 clamp(19px,1.62vw,26px)/1.5 var(--amLetter);color:#ffdea0;letter-spacing:-.018em;margin:0 0 .25em}
+.m26 .amStory p{font:400 clamp(17px,1.3vw,21px)/1.82 "FangSong","STFangsong","Songti SC",SimSun,serif;color:#fff4d9;line-break:strict;text-wrap:pretty;-webkit-text-stroke:.008em currentColor}
+.m26 .amActions{margin-top:clamp(17px,1.55vw,26px);gap:8px clamp(16px,2.4vw,34px)}
+.m26 .amActions .amShow{--amTag:#ffca53;color:var(--m-blue);padding:.68em .94em .71em 1em;letter-spacing:-.045em}
+.m26 .amActions .amShow::before{clip-path:var(--m-brush)}
+.m26 .amActions .amShow:is(:hover,:focus-visible){--amTag:var(--m-cream);color:var(--m-blue)}
+.m26 .amActions .amRead{font-size:clamp(18px,1.44vw,24px);color:var(--m-cream)}
+.m26 .amAside:not(:empty){margin:4px 0 0;gap:0 1.3em}
+.m26 .amAside .amDot{position:static;transform:none;width:auto;height:auto;min-height:44px;display:inline-flex;align-items:center;justify-content:flex-start}
+.m26 .amAside .amDot::after,.m26 .amDot .amRays{display:none}
+.m26 .amAside .amDot span{font:inherit;letter-spacing:inherit;display:inline-flex;margin:0;gap:.35em;padding:0;color:inherit}
+.m26 .amAside a{font:700 clamp(15px,1.18vw,19px)/1.45 var(--amLetter);color:var(--m-leaf)}
+.m26 .amFolks{margin-top:clamp(14px,1.25vw,25px)}
+.m26 .amFolks h3{min-height:1.5em;gap:.45em;white-space:nowrap;margin-bottom:12px}
+.m26 .amFolks h3 i{font:italic .9em/1 Georgia,serif;color:var(--m-leaf)}
+.m26 .amFaces{gap:2%}
+.m26 .amGuest .face{width:100%;max-width:80px;margin:auto;outline:2px solid #fff2ce9c;outline-offset:0}
+.m26 .amGuest b{font-weight:700}
+.m26 .location a:not(.amShow):is(:hover,:focus-visible){color:var(--m-gold)}
+.m26 .amGuest:is(:hover,:focus-visible) .face{outline-color:#ffcb59;outline-offset:2px}
+@media(max-width:1110px){
+  .m26 .am22{grid-template-columns:minmax(0,57fr) minmax(0,39fr);column-gap:4%}
+  .m26 .amHead{gap:8px}
+  .m26 .amHead .amName{font-size:3.8vw}
+  .m26 .amDirection{font-size:1.58vw;gap:.35em}
+  .m26 .amDirection span+span::before{margin-right:.35em}
+  .m26 .amStory p{font-size:17px;line-height:1.77}
+  .m26 .am22 .amHeading h2{font-size:5.75vw}
+  .m26 .am22 .amHeading h2.amLong{font-size:4.7vw}
+  .m26 .amActions .amShow{font-size:16px}
+  .m26 .amActions .amRead{font-size:16px}
+  .m26 .amActions{gap:5px 14px}
+  .m26 .amFolks h3{font-size:16px}
+  .m26 .amAside a{font-size:15px}
+}
+@media(max-width:890px) and (orientation:portrait),(max-width:539px){
+  #main .amAtlas.m26{padding:17px 4.4vw 40px;display:block;min-height:0}
+  .m26 .am22{display:flex;flex-direction:column;align-items:stretch;gap:clamp(14px,3vw,24px);max-width:695px;margin:auto}
+  .m26 .amSheet{width:100%}
+  .m26 .amHead{margin-bottom:14px}
+  .m26 .amHead .amName{font-size:clamp(27px,7.3vw,45px)}
+  .m26 .amDirection{font-size:clamp(13px,3.45vw,19px);gap:.38em}
+  .m26 .amDirection span+span:before{margin-right:.38em}
+  .m26 .m26Moon{font-size:clamp(14px,3.82vw,23px)}
+  .m26 .amRoute{margin-top:6px}
+  .m26 .amRoute .amNext,.m26 .amRoute .amPrev{font-size:clamp(15px,4vw,20px)}
+  .m26 .am22 .location{align-self:stretch}
+  .m26 .am22 .amHeading h2{font-size:clamp(41px,10.8vw,64px);margin:.18em 0 .22em}
+  .m26 .am22 .amHeading h2.amLong{font-size:clamp(34px,9.35vw,56px);margin:.24em 0 .24em}
+  .m26 .amHeading .amSeal,.m26[data-station="1"] .amHeading .amSeal{top:.1em;width:16%;max-width:77px}
+  .m26 .amStory h3{font-size:clamp(18px,4.85vw,24px)}
+  .m26 .amStory p{font-size:clamp(17px,4.29vw,21px);line-height:1.68}
+  .m26 .amActions{gap:5px 23px;margin-top:15px}
+  .m26 .amActions .amShow,.m26 .amActions .amRead{font-size:clamp(17px,4.55vw,22px)}
+  .m26 .amAside a{font-size:clamp(15px,4.22vw,20px)}
+  .m26 .amFolks{margin-top:12px}
+  .m26 .amFolks h3{font-size:clamp(16px,4.42vw,20px)}
+  .m26 .amFaces{width:min(100%,505px)}
+}
+@media(max-width:370px){
+  #main .amAtlas.m26{padding:12px 4vw 28px}
+  .m26 .amHead .amName{font-size:25px}
+  .m26 .amDirection{font-size:13px;gap:0}
+  .m26 .amDirection span+span:before{margin:0 3px}
+  .m26 .m26Play{padding:.59em .62em}
+  .m26 .amActions{gap:4px 15px}
+  .m26 .amActions .amShow,.m26 .amActions .amRead{font-size:16px}
+  .m26 .amFaces{gap:1.5%}
+  .m26 .amHeading .amNumber{font-size:14px}
+}
+@media(max-height:705px) and (orientation:portrait) and (max-width:470px){
+  .m26 .am22{gap:5px}
+  .m26 .amHead{margin-bottom:11px}
+  .m26 .am22 .amHeading h2{margin:.17em 0 .17em;font-size:38px}
+  .m26 .am22 .amHeading h2.amLong{font-size:32px;margin-top:.22em}
+  .m26 .am22 .amStory h3{font-size:17px}
+  .m26 .amActions{margin-top:6px}
+  .m26 .amStory p{margin-top:8px}
+}
+@media(orientation:landscape) and (min-width:540px) and (max-width:890px){
+  #main .amAtlas.m26{padding:15px 3.5vw 28px;display:block}
+  .m26 .am22{display:grid;grid-template-columns:54% 42.5%;column-gap:3.5%;align-items:start}
+  .m26 .amHead{margin-bottom:12px}
+  .m26 .amHead .amName{font-size:3.85vw}
+  .m26 .amDirection{font-size:1.93vw;gap:.32em}
+  .m26 .amDirection span+span:before{margin-right:.32em}
+  .m26 .amSheet{align-self:start;position:sticky;top:12px}
+  .m26 .amRoute .amNext,.m26 .amRoute .amPrev{font-size:14px}
+  .m26 .m26Moon{font-size:clamp(13px,2.18vw,19px)}
+  .m26 .am22 .amHeading h2{font-size:5.6vw}
+  .m26 .am22 .amHeading h2.amLong{font-size:5vw}
+  .m26 .amHeading .amNumber,.m26 .amNumber i{font-size:15px}
+  .m26 .amStory h3{font-size:clamp(16px,2.3vw,19px)}
+  .m26 .amStory p{font-size:16px}
+  .m26 .amActions{margin-top:8px}
+  .m26 .amActions .amShow,.m26 .amActions .amRead{font-size:15px}
+  .m26 .amAside:not(:empty){gap:0 9px}
+  .m26 .amAside a{font-size:14px}
+  .m26 .amFolks h3{font-size:15px;white-space:normal}
+}
+@media(max-height:590px) and (orientation:landscape) and (max-width:700px){
+  #main .amAtlas.m26{padding-top:9px}
+  .m26 .amHead{margin-bottom:8px}
+  .m26 .amRoute{margin-top:1px}
+  .m26 .m26Play{padding:.4em .55em}
+  .m26 .amActions{gap:1px 11px}
+  .m26 .amActions .amShow{padding:.65em}
+}
+@media(max-width:610px) and (orientation:landscape){
+  .m26 .amActions .amShow,.m26 .amActions .amRead{font-size:14px}
+  .m26 .amRead .amArrow{width:1.05em}
+  .m26 .m26Moon{padding-top:5.6%}
+  .m26 .amStops .amStop:nth-child(4){top:76%!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  .m26 .m26Landed .m26Orb{transition:transform .12s ease-out}
+  .m26 .m26Orb svg{animation:m26Tug 3.4s .45s ease-in-out infinite}
+  .m26 .m26Held .m26Orb svg{animation:none}
+  .m26 .m26Play{transition:transform .22s}
+  .m26 .m26Moon:is(:hover,:focus-visible) .m26Play{transform:translateY(-1px) rotate(1deg)}
+  .m26 .m26Moon:is(:hover,:focus-visible) .m26Orb svg{animation:none;transform:rotate(-9deg)}
+  .m26 .amHeading h2 .m26Hot{animation:m26Turn .52s ease-out both}
+}
+@keyframes m26Tug{
+  0%,22%,100%{transform:none}
+  10%{transform:translateY(-6%) rotate(-8deg)}
+  15%{transform:translateY(1%) rotate(4deg)}
+}
+@keyframes m26Turn{from{transform:translateY(.09em) rotate(-14deg)}}

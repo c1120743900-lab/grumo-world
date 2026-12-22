@@ -1,0 +1,188 @@
+/* 24 · One signal for the new ensemble, three earlier shows and the original book. */
+.pyHouse.door24{--dk:#152e4f;--brick:#b6341d;--fern:#20574d;--felt:var(--ppHand);--rule:#5c614f51;width:min(89%,1360px);padding:clamp(30px,5svh,72px) 0 56px}
+.door24 :is(.d24Head,.d24Trio,.ppBook,.ppIndex,.d24Tip,.pyLast){max-width:1210px;margin-inline:auto}
+.door24 :is(a,button):focus-visible{outline:3px solid var(--brick);outline-offset:5px}
+.door24 .d24Head,.door24 .d24Head:hover{display:grid;grid-template-columns:39.5% minmax(0,57%);gap:0 3.5%;grid-template-rows:auto auto;grid-template-areas:"title art" "action art";width:100%;align-items:center;position:relative;color:var(--dk);text-decoration:none}
+.d24Head:focus-visible{outline:none!important}
+.d24Head:focus-visible .d24Go{outline:3px solid var(--dk);outline-offset:7px}
+.d24Copy{grid-area:title;align-self:end}
+.d24Byline,.d24How,.d24Go,.d24Browse,.d24Next .ppDown,.d24Back,.d24Return,.d24Arrow,.d24Title strong,.d24Line .ppDirect{display:flex;align-items:center}
+.d24Byline{gap:14px;color:var(--fern);font:700 clamp(15px,1.24vw,19px)/1.35 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.04em}
+.d24Byline svg{width:43px;stroke-width:5;color:var(--brick)}
+.d24Head .d24Copy h1{position:relative;font:900 clamp(57px,6.8vw,98px)/1.05 var(--felt);margin:clamp(14px,2vw,27px) 0 .37em -.025em;letter-spacing:-.082em;white-space:nowrap;transform:rotate(-3deg);transform-origin:left center}
+.d24Copy h1 span{display:block;position:relative;width:fit-content}
+.d24Copy h1 i{display:inline-block;font-style:normal}
+.d24Copy h1 span:first-child{font-size:1.08em}
+.d24Copy h1 span:first-child i:first-child{transform:rotate(-6deg)}
+.d24Copy h1 span:first-child i+i{transform:rotate(4deg) translateY(-.025em)}
+.d24Copy h1 span+span{margin-top:.01em}
+.d24Copy h1 span+span i{color:var(--brick)}
+.d24Copy h1 span+span i:first-child{transform:rotate(-5deg) translateY(.014em)}
+.d24Copy h1 span+span i:nth-child(2){transform:rotate(4deg)}
+.d24Copy h1 span+span i:nth-child(3){transform:rotate(-6deg) translateY(-.036em)}
+.d24Copy h1 span+span i:nth-child(4){transform:rotate(2deg)}
+.d24Scratch{position:absolute;color:var(--brick);bottom:-.13em;left:.01em;width:25%}
+.d24Copy h1 .d24Scratch{color:#e9a331;left:20%;width:55%;bottom:-.18em}
+.d24Invite{grid-area:action;align-self:start}
+.d24How{font:700 clamp(19px,1.78vw,27px)/1.55 var(--felt);flex-direction:column;align-items:start}
+.d24Go{gap:.65em;font:800 clamp(21px,2vw,29px)/1.3 var(--felt);margin:1em 0 0 -.12em;width:fit-content;position:relative;color:#fff6df;isolation:isolate;padding:.59em 1.06em .55em;transform:rotate(-1.4deg)}
+.d24Go:before,.d24Go:after{content:'';position:absolute;inset:0;z-index:-1;clip-path:polygon(2% 5%,18% 4%,23% 1%,28% 5%,33% 3%,69% 3%,88% 0,96% 4%,99% 3%,98% 11%,100% 14%,99% 33%,98% 39%,100% 60%,98% 89%,100% 94%,91% 95%,71% 99%,67% 97%,47% 99%,21% 96%,13% 100%,5% 95%,1% 98%,2% 72%,0 53%,1% 21%,0 17%);background:var(--brick)}
+.d24Go:after{transform:rotate(1.7deg);opacity:.55;inset:2px 0 0 -3px}
+.d24Head:is(:hover,:focus-visible) .d24Go:before{background:#a62a15}
+.d24Arrow{width:1.62em;flex:none;transition:transform .22s}
+.d24Head:is(:hover,:focus-visible) .d24Arrow,.d24Trio :is(a,button):hover .d24Arrow{transform:translateX(.17em)}
+.d24Art{grid-area:art;display:block;position:relative;isolation:isolate;transform:rotate(1.1deg);transition:transform .45s cubic-bezier(.2,.7,.3,1);width:100%}
+.d24Art:before{content:'';position:absolute;inset:-1.1%;z-index:-1;background:#fffdf4;box-shadow:0 3px 2px #71442118,2px 11px 22px #62421e24;transform:rotate(-.45deg)}
+.d24Art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.d24Art:after{content:'';position:absolute;left:42.4%;top:54.3%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff7aeed 0%,#ffcd5150 26%,#ffa71900 68%);mix-blend-mode:screen;opacity:.24}
+.d24Hit{position:absolute;top:-6%;right:-6%;width:8.5%;color:var(--brick);stroke-width:4}
+.d24Head:is(:hover,:focus-visible) .d24Art{transform:rotate(.17deg)}
+.d24Head:active .d24Go{transform:translateY(2px)}
+.door24 .d24Browse{font:700 clamp(17px,1.4vw,21px)/1.5 var(--felt);gap:.72em;min-height:48px;color:var(--fern);margin:clamp(18px,4svh,54px) auto clamp(49px,9svh,121px)}
+.d24Browse svg{width:1.12em;transition:transform .18s}
+.d24Browse:hover svg{transform:translateY(5px)}
+/* Three originals stay in the open. Only the other twenty-two are filtered. */
+.pyHouse.pp21 .pChoices.d24Trio{width:min(100%,1150px);display:block;padding:0;margin-inline:auto;scroll-margin-top:24px}
+.d24Next{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.d24Next h2,.door24 .ppIndex h2{font:800 clamp(36px,3.65vw,56px)/1.25 var(--felt);position:relative;letter-spacing:-.065em}
+.d24Next h2 .d24Scratch,.door24 .ppIndex h2 .d24Scratch{left:auto;right:6%;bottom:-.16em;width:37%}
+.door24 .d24Next .ppDown{margin:0;font-size:clamp(17px,1.7vw,23px);gap:.48em}
+.d24Row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8%;padding:clamp(34px,5.4vw,70px) 2% clamp(50px,6vw,88px);align-items:center;max-width:1070px;margin:auto}
+.door24 .pChoices article.d24Film,.door24 .d24Film a.pGame{display:block;position:relative}
+.d24Film:nth-child(2){margin-top:1%}
+.d24Film:nth-child(3){margin-top:-1%}
+.door24 .d24Film .pPair{position:static;font-size:clamp(13px,1.12vw,16px);flex-wrap:wrap;gap:0 14px}
+.door24 .d24Film .pPair a{display:inline-flex;align-items:center;min-height:44px}
+.d24Film .d24Print{display:block;position:relative;transform:rotate(-3deg);transition:transform .32s;isolation:isolate}
+.d24Film:nth-child(2) .d24Print{transform:rotate(3.5deg)}
+.d24Film:nth-child(3) .d24Print{transform:rotate(-1.8deg)}
+.d24Film .pGame:is(:hover,:focus-visible) .d24Print{transform:rotate(.2deg) translateY(-3px)}
+.d24Film .d24Print:before{content:'';position:absolute;inset:-5px;z-index:-1;background:#fffcf4;box-shadow:2px 6px 9px #54341121}
+.d24Film .d24Print:after{content:'';height:14%;width:40%;background:repeating-linear-gradient(88deg,#e6b45c94 0 4px,#f8cd768a 7px 13px,#eab9609c 15px 17px);position:absolute;top:-8%;left:30%;clip-path:polygon(0 3%,100% 0,98% 11%,100% 29%,96% 60%,99% 65%,99% 99%,0 96%,3% 88%,1% 73%,4% 63%,0 60%);transform:rotate(6deg)}
+.d24Film:nth-child(2) .d24Print:after{transform:rotate(-9deg)}
+.door24 .d24Print img{aspect-ratio:.8;object-fit:cover;object-position:50% 58%}
+.door24 .d24Film:nth-child(2) .d24Print img{aspect-ratio:.645;object-position:50% 38%}
+.door24 .d24Title{display:block;margin-top:clamp(20px,2.5vw,35px)}
+.door24 .d24Title strong{font:800 clamp(24px,2.43vw,35px)/1.4 var(--felt);justify-content:space-between}
+.d24Title .d24Arrow{width:1.25em;color:var(--brick)}
+.d24Title>span{display:block;font:500 clamp(15px,1.25vw,19px)/1.65 'Songti SC',STSong,SimSun,serif;margin-top:4px}
+.door24 .d24Film .pGame:focus-visible{outline:3px solid var(--brick)}
+/* A plain-language direction and a labelled direct play link on every row. */
+.door24 .ppIndex,.door24 .d24Tip{width:min(100%,1150px)}
+.door24 .ppIndex{scroll-margin-top:24px}
+.door24 .ppFilter button{font-size:clamp(18px,1.72vw,24px)}
+.d24Tip{margin-block:19px 0;font-size:15px;color:var(--fern)}
+.door24 .ppBook{padding-top:23px;padding-bottom:55px;gap:6%;grid-template-columns:44% minmax(0,50%);align-items:start}
+.d24Line button span{display:block}
+.door24 .d24Line.ppChosen button span:after{display:none}
+.door24 .d24Line{padding:10px 0}
+.door24 .d24Line button{font-size:clamp(21px,1.96vw,30px);min-height:54px;gap:.7em}
+.door24 .d24Line button small{display:block;font:500 clamp(14px,1.12vw,16px)/1.6 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.018em;color:var(--fern);margin-top:2px}
+.door24 .d24Line .ppDirect{gap:.3em;width:auto;min-width:72px;justify-content:end;font:700 20px/1.3 var(--felt)}
+.d24Line .ppDirect .ppArrow{width:1.2em}
+.door24 .d24Line.ppChosen i{position:relative}
+.door24 .d24Line.ppChosen i:after{content:'';position:absolute;inset:-.43em -.45em;border:2px solid var(--brick);border-radius:47% 50% 52% 56%;transform:rotate(-16deg)}
+.door24 .pyShelf{scroll-margin-top:16px}
+.d24Back{color:var(--fern);font:700 18px/1.35 var(--felt);min-height:44px}
+.door24 .ppTabBar .d24Back{display:none}
+.d24Return{justify-content:center;gap:clamp(24px,4vw,60px);margin-top:23px}
+.door24 .d24Return .ppUp,.door24 .d24Return .d24Back{margin:0;font:700 18px/1.4 var(--felt)}
+.door24 .pyLast h2{font-size:clamp(26px,2.8vw,38px)}
+.door24 .pyLast p{margin-inline:auto}
+@media(min-width:781px) and (max-height:800px){
+ .pyHouse.door24{padding-top:4.3svh}
+ .door24 .d24Head{max-width:min(1210px,max(785px,151svh))}
+ .d24Head .d24Copy h1{font-size:min(6.86vw,max(56px,10.5svh))}
+ .d24How{font-size:min(23px,max(18px,3.2svh))}
+ .d24Go{margin-top:.87em;font-size:min(24px,max(19px,3.3svh))}
+ .d24Byline{font-size:15px}
+}
+@media(min-width:781px) and (max-width:1000px){
+ .door24 .d24Head{grid-template-columns:40% minmax(0,56%);gap:0 4%}
+ .d24Head .d24Copy h1{font-size:6.9vw;margin:.28em 0 .35em}
+ .d24Byline{font-size:14px;gap:8px}.d24Byline svg{width:32px}
+ .d24How{font-size:19px}.d24Go{font-size:20px}
+ .d24Row{gap:6%;padding-inline:1%}
+ .d24Title>span{font-size:14px}.door24 .d24Film .pPair{font-size:12px;gap:0 11px}
+ .door24 .ppIndex h2,.d24Next h2{font-size:3.86vw}
+ .door24 .ppFilter{gap:2vw}
+ .door24 .d24Line{padding:8px 0}
+ .door24 .d24Line button{font-size:21px;gap:.65em}
+ .door24 .d24Line .ppDirect{font-size:18px;min-width:55px}
+}
+@media(max-width:780px){
+ .pyHouse.door24{width:88%;padding-top:23px}
+ .door24 .d24Head,.door24 .d24Head:hover{display:flex;flex-direction:column;width:min(100%,555px);gap:0}
+ .d24Byline{justify-content:center;gap:8px;font-size:14px}.d24Byline svg{width:32px}
+ .d24Copy,.d24Invite{align-self:stretch}
+ .d24Head .d24Copy h1{font-size:min(10.8vw,66px);letter-spacing:-.064em;line-height:1.17;transform:rotate(-2deg);display:flex;justify-content:center;margin:.18em -.2em .6em 0}
+ .d24Copy h1 span:first-child{font-size:1em}
+ .d24Art{width:99%;transform:rotate(.6deg)}
+ .d24Invite{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:clamp(21px,5.4vw,33px)}
+ .d24How{font-size:clamp(15px,4.24vw,24px);letter-spacing:-.04em;line-height:1.46}
+ .d24Go{flex:none;margin:0;padding:.58em .67em;gap:.32em;font-size:min(4.87vw,25px);white-space:nowrap;min-height:45px}
+ .d24Arrow{width:1.33em}
+ .door24 .d24Browse{font-size:16px;margin:12px auto 42px}
+ .d24Next{gap:10px}
+ .d24Next h2,.door24 .ppIndex h2{font-size:clamp(23px,5.9vw,36px)}
+ .door24 .d24Next .ppDown{font-size:16px;gap:7px;white-space:nowrap}
+ .d24Row{display:block;padding:15px 0 52px;max-width:500px}
+ .door24 .pChoices article.d24Film{position:relative;padding:14px 0 13px;margin:0}
+ .door24 .d24Film a.pGame{display:grid;grid-template-columns:34% 1fr;gap:8%;align-items:center}
+ .d24Film .d24Print:before{inset:-3px}
+ .door24 .d24Print img{aspect-ratio:.87}
+ .door24 .d24Title{margin:0;align-self:center;transform:translateY(-20px)}
+ .door24 .d24Title strong{font-size:clamp(22px,5vw,29px)}
+ .d24Title>span{font-size:clamp(14px,3.55vw,18px);margin-top:1px}
+ .door24 .d24Film .pPair{position:absolute;left:42%;bottom:calc(50% - 60px);gap:0 15px;font-size:clamp(13px,3vw,16px)}
+ .door24 .ppFilter{margin-top:17px;gap:12px}
+ .door24 .ppFilter button{font-size:clamp(17px,4.5vw,22px)}
+ .d24Tip{font-size:14px;margin-top:16px}
+ .door24 .ppBook{padding:9px 0 40px}
+ .door24 .d24Line{padding-block:7px}
+ .door24 .d24Line button{font-size:21px;padding-left:5px}
+ .door24 .d24Line button small{font-size:13px}
+ .door24 .d24Line .ppDirect{font-size:18px;min-width:60px}
+ .door24 .ppTabBar .d24Back{display:flex;width:auto;margin-right:auto;font:700 16px/1.3 var(--felt);white-space:nowrap}
+ .door24 .ppTabBar{left:0;right:0;top:calc(min(58vw,290px) + 2px)}
+ .door24 .pySheet{padding-top:52px}
+ .door24 .d24Return .ppUp,.door24 .d24Return .d24Back{font-size:16px}
+}
+@media(max-width:380px){
+ .d24Next h2{font-size:5.65vw}.door24 .d24Next .ppDown{font-size:14px}
+ .door24 .d24Film .pPair{font-size:12px;gap:0 9px;bottom:calc(50% - 53px)}
+ .d24Title>span{font-size:13px}
+ .d24How{font-size:4.22vw}
+ .door24 .d24Line button{font-size:20px}
+ .door24 .d24Line .ppDirect{font-size:17px;min-width:52px}
+ .door24 .ppFilter{gap:4px}
+ .door24 .ppFilter button{font-size:16px}
+ .d24Return{gap:11px}.door24 .d24Return .ppUp,.door24 .d24Return .d24Back{font-size:15px}
+}
+@media(max-height:530px) and (orientation:landscape) and (min-width:560px){
+ .pyHouse.door24{padding-top:13px}
+ .door24 .d24Head,.door24 .d24Head:hover{display:grid;grid-template-columns:41% 54%;grid-template-rows:auto auto;gap:0 5%;max-width:min(98%,164svh)}
+ .d24Copy,.d24Invite{display:block}
+ .d24Head .d24Copy h1{display:block;font-size:min(6.7vw,12svh);letter-spacing:-.075em;line-height:1.03;transform:rotate(-2deg);margin:.15em 0 .25em}
+ .d24Copy{align-self:end}.d24Byline{justify-content:start;font-size:12px;gap:6px}.d24Byline svg{width:27px}
+ .d24How{font-size:16px}.d24Invite{align-self:start;margin-top:0}
+ .d24Go{font-size:17px;min-height:40px;gap:9px;padding:8px 15px;margin:11px 0 0}
+ .door24 .d24Browse{margin:5px auto 31px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .d24Art:after{animation:d24Light 2.9s ease-in-out 2}
+ .d24Head:is(:hover,:focus-visible) .d24Art:after{animation:d24Light 2.1s ease-in-out infinite}
+ @keyframes d24Light{0%,100%{opacity:.2;transform:translate(-50%,-50%) scale(.75)}45%{opacity:.79;transform:translate(-50%,-50%) scale(1.15)}}
+ .d24Head .d24Byline svg{animation:d24Beat .62s ease-out;transform-origin:center}
+ .d24Hit{animation:d24Flash .42s .18s ease-out both;transform-origin:bottom left}
+ @keyframes d24Beat{0%{scale:1 .3}50%{scale:1 1.2}}
+ @keyframes d24Flash{from{scale:0}}
+}
+@media(prefers-reduced-motion:reduce){.door24 *{transition:none!important;animation:none!important}}
+.door24 .two24{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(20px,5vw,85px);margin:clamp(15px,3.6svh,49px) auto clamp(40px,8svh,116px)}
+.door24 .two24 .d24Browse{margin:0}
+.door24 .listen24{display:inline-flex;align-items:center;min-height:46px;font:700 clamp(17px,1.4vw,22px)/1.5 var(--felt);color:var(--red,#b43d1d);text-decoration:underline dashed;text-underline-offset:.34em;text-decoration-thickness:1px;transform:rotate(-1deg)}
+.door24 .listen24:hover{text-decoration-style:solid}
+@media(max-width:770px){.door24 .two24{margin:13px auto 36px;gap:0 20px}.door24 .listen24,.door24 .two24 .d24Browse{font-size:15px}}
+@media(max-width:385px){.door24 .two24{margin:6px auto 24px;gap:0}.door24 .listen24,.door24 .two24 .d24Browse{font-size:16px;width:100%;justify-content:center;min-height:44px}}
+
