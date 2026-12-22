@@ -4,7 +4,7 @@
  const src=document.currentScript.src
  const base=new URL('index.html',src).href
  const legacy=decodeURIComponent(location.pathname).endsWith('/work/27/格鲁莫世界/index.html')
- const returnGame=document.querySelector('a[href*="index.html#play/"]')
+ const returnGame=document.querySelector('a[href*="#play/"]')
  const host=document.createElement('div')
  host.id='river-stub-33'
  let slot=host.attachShadow({mode:'open'})
@@ -45,6 +45,13 @@
    anchor.append(host)
  }else document.body.append(host)
  const d=slot.querySelector('dialog')
+ if(typeof d.showModal!=='function'){
+  const compat=document.createElement('style')
+  compat.textContent='dialog:not([open]){display:none!important}dialog[open]{position:fixed;display:block;top:12vh;left:0;right:0;z-index:9020;overflow:auto;box-shadow:0 0 0 160vmax rgba(11,19,41,.84)}'
+  slot.append(compat)
+  d.showModal=()=>{d.setAttribute('open','');d.querySelector('button').focus()}
+  d.close=()=>{d.removeAttribute('open');slot.querySelector('.fold').focus()}
+ }
  slot.querySelector('.fold').onclick=()=>d.showModal()
  d.querySelector('button').onclick=()=>d.close()
  d.onclick=e=>{if(e.target===d)d.close()}

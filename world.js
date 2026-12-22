@@ -67,7 +67,14 @@ function lastWatch(){
    item.replaceChildren(btn('上次看过 · '+f.title,'',()=>project(f)))
  }catch{}
 }
-const fastSource=src=>src
+// Keep the initial request on the current host. Each variant uses its own CDN.
+const reserveNames=new Set(["9489028423a548f318.mp4","181667a1494cc32448.mp4","c559f83e94ed3a9386.mp4","1f6ebaede47a739faf.mp4","13704a92819432e97c.mp4","ccf2fe959ca55bfd17.mp4","ab7ad58790d498c441.mp4","627d1c205f6db3af95.mp4","8d2034a2b00145ba3d.mp4","fd733c2749c25247c9.mp4","4806d60ab5da8f3195.mp4","6e1c65b88d8117db21.mp4","f201949dbe43baac2c.mp4","1afad16efb13fffafb.mp4","f19f4e63925b589f21.mp4","4e8d1248fc200f72a8.mp4","45050ff31a64a9c9e4.mp4","6a7c06b567867f471e.mp4","54fa22c989f3c45434.mp4","c890386de7a90855cf.mp4","331a1ff265a6704720.mp4","daa7adccc9ef4b2370.mp4","75f0b50523f83a0c30.mp4","2c9bc819537707d2dd.mp4","b0d5a0a64fd4d29d23.mp4"])
+const selectSources=(f,added)=>{
+ const file=(f.src||'').split('/').pop()
+ if(added||!reserveNames.has(file)||!/^https?:$/.test(location.protocol))return [f.src]
+ const lite='reserve/'+file
+ return [lite,f.src]
+}
 // Keep a single active player. Loading another film invalidates all pending callbacks.
 let leaveScreen=null
 function project(f,added=false){ if(!added)window.dispatchEvent(new CustomEvent('grumo-project',{detail:f.id}));
@@ -84,7 +91,7 @@ function project(f,added=false){ if(!added)window.dispatchEvent(new CustomEvent(
  controls.append(notice,again)
  movie.append(image,controls)
  panel.setAttribute('aria-label',f.title)
- const streams=[...new Set([fastSource(f.src),f.src].filter(Boolean))]
+ const streams=selectSources(f,added)
  let current=0,live=null,timer=0,buffer=0,serial=0
  const title=make('small','',added?'新放映':f.kind+'　/　'+seconds(f.duration))
  const select=make('div','quality30')
@@ -141,7 +148,7 @@ function project(f,added=false){ if(!added)window.dispatchEvent(new CustomEvent(
    const fail=()=>{
      if(!valid())return
      const at=position()
-     if(!index&&streams.length>1&&!auto){openStream(1,at,true);return}
+     if(streams.length>1&&!auto){openStream(1-index,at,true);return}
      cancel()
      movie.dataset.phase='failed'
      message('影片暂时没连上',()=>openStream(0,at),'重新播放')
@@ -155,7 +162,7 @@ function project(f,added=false){ if(!added)window.dispatchEvent(new CustomEvent(
        if(!valid()||postponed||video.currentTime>initialTime+.25)return
        if(started&&video.paused){message('');return}
        fail()
-     },started?10500:8500)
+     },streams.length>1&&!auto?(started?6100:4600):(started?10500:8500))
    }
    function play(){
      if(!valid())return
@@ -195,7 +202,7 @@ function project(f,added=false){ if(!added)window.dispatchEvent(new CustomEvent(
  if(streams.length>1){
    select.setAttribute('role','group')
    select.setAttribute('aria-label','清晰度')
-   for(const [i,quality] of ['流畅','原片'].entries())select.append(btn(quality,'',()=>{
+   for(const [i,quality] of ['省流','清晰'].entries())select.append(btn(quality,'',()=>{
      if(current===i&&live)return
      openStream(i,live?.currentTime||0)
    }))
