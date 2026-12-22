@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10294d">
-<title>格鲁莫世界　/　作品总览</title>
+<title>格鲁莫世界　/　作品总览</title><script>document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
+},true)</script>
 <style>*{box-sizing:border-box}
 :root{--night:#10294d;--paper:#fff7e5;--red:#ae3422;--gold:#ffce6e;--blue:#142d52;--sea:#135149;--kai:KaiTi,STKaiti,"Kaiti SC","Songti SC",SimSun,serif}
 html{color:var(--blue);background:var(--paper);font:16px/1.65 "Microsoft Yahei","PingFang SC",sans-serif;scroll-behavior:smooth}
@@ -289,12 +292,18 @@ html:has(#finder[open]){overflow:hidden}
 #moon26 .lit26 h2{font-size:clamp(28px,3.64vw,54px);line-height:1.45}
 @media(max-width:740px){#moon26 .lit26 h2{font-size:clamp(18px,5.1vw,28px);margin:0;line-height:1.24}#moon26 .lit26 h2 span{display:block}#moon26 .lit26 small{display:inline-block;font:600 12px Georgia,serif;letter-spacing:.05em;margin-bottom:6px}#moon26 .lit26 p{margin:.38em auto}}
 </style><script>
+(()=>{
+const warnings=new WeakMap();
+function clear(v){const a=warnings.get(v);if(a){a.remove();warnings.delete(v);delete v.dataset.sourceWarning}}
+for(const type of ['playing','emptied','loadstart'])document.addEventListener(type,e=>clear(e.target),true);
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
- if(!v.src.startsWith('https:')||v.dataset.sourceWarning)return;
+ clear(v);if(!v.src.startsWith('https:'))return;
  v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
- v.insertAdjacentElement('afterend',a);v.addEventListener('playing',()=>{a.remove();delete v.dataset.sourceWarning},{once:true});
+ if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
+ warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
+})()
 </script></head>
 <body id="top">
 <div class="night">
@@ -409,7 +418,9 @@ for(const a of opener){
   if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
   e.preventDefault()
   const f=a.href;startSession(a);box.showModal();document.documentElement.style.overflow='hidden'
-  screen.src=f;screen.play().catch(()=>{})
+  const covers={"https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/air.mp4": "../../art/f-air.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/beak.mp4": "../../art/f-beak.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/bloom.mp4": "../../art/f-bloom.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/bookflip.mp4": "../../art/f-bookflip.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/breath.mp4": "../../art/f-breath.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/door.mp4": "../../art/f-door.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/echo.mp4": "../../art/f-echo.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/found.mp4": "../../art/f-found.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/geruo.mp4": "../../art/f-geruo.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/hush.mp4": "../../art/f-hush.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/lap.mp4": "../../art/f-lap.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/laugh.mp4": "../../art/f-laugh.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/quiet.mp4": "../../art/f-quiet.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/rain.mp4": "../../art/f-rain.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/rift.mp4": "../../art/f-rift.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/shadow.mp4": "../../art/f-shadow.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/snap.mp4": "../../art/f-snap.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/snips.mp4": "../../art/f-snips.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/sun.mp4": "../../art/f-sun.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/tide.mp4": "../../art/f-tide.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/twins.mp4": "../../art/f-twins.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/18/格鲁莫世界/assets/voice.mp4": "../../art/f-voice.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/19/格鲁莫世界/assets/mirror.mp4": "../../art/f-mirror.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/27/格鲁莫世界/assets/pop.mp4": "../../art/f-pop.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/27/格鲁来帮忙·三部连映.mp4": "../../art/f-trio.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/27/格鲁，别打拍子！· 演示.mp4": "../../art/rhythm.webp", "https://grumo-world.nice-bow-9789.chatgpt.site/work/27/字跑了！.mp4": "../../art/letters.webp"};
+  const cover=covers[decodeURI(f)]||opener.find(x=>x.href===f&&x.querySelector('img'))?.querySelector('img')?.src||'../../art/geruo.webp';
+  screen.poster=cover;screen.src=f;screen.play().catch(()=>{})
  })
 }
 for(const n of ['#hand','#collect'])$(n).addEventListener('click',()=>{if(box.open)box.close()})

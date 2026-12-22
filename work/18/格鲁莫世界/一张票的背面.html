@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcf4df">
-<title>一张票的背面　·　格鲁莫全员小剧场</title>
+<title>一张票的背面　·　格鲁莫全员小剧场</title><script>document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
+},true)</script>
 <style>:root{--red:#b82e1c;--blue:#143461;--green:#115b52;--gold:#f8c152;--ink:#162f4c;--mid:#3b5463;--fine:#16324d42;--milk:#fcf4df;--serif:"Songti SC","SimSun","STSong",serif;--hand:"Kaiti SC","KaiTi",serif;color:var(--ink);background:var(--milk);font:16px/1.61 system-ui,"Microsoft YaHei",sans-serif;scrollbar-gutter:stable}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,article,figure{margin:0}
@@ -326,12 +329,18 @@ body.show{background:#102941;color:var(--milk)}
 @media(max-width:760px){.speech{grid-template-columns:1fr;gap:9px;margin:18px 0}.line{min-height:78px;padding:9px 12px;gap:15px;font-size:20px}.mask{margin-top:18px}.line em{font-size:22px}.mask p{font-size:15px;line-height:1.65;margin-top:12px}}
 </style>
 <script>
+(()=>{
+const warnings=new WeakMap();
+function clear(v){const a=warnings.get(v);if(a){a.remove();warnings.delete(v);delete v.dataset.sourceWarning}}
+for(const type of ['playing','emptied','loadstart'])document.addEventListener(type,e=>clear(e.target),true);
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
- if(!v.src.startsWith('https:')||v.dataset.sourceWarning)return;
+ clear(v);if(!v.src.startsWith('https:'))return;
  v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
- v.insertAdjacentElement('afterend',a);v.addEventListener('playing',()=>{a.remove();delete v.dataset.sourceWarning},{once:true});
+ if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
+ warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
+})()
 </script></head>
 <body>
 <script id="invite" type="application/json">null</script>

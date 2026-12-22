@@ -1,7 +1,23 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>格鲁莫 · 林间乐团</title>
+<title>格鲁莫 · 林间乐团</title><script>
+(()=>{
+const warnings=new WeakMap();
+function clear(v){const a=warnings.get(v);if(a){a.remove();warnings.delete(v);delete v.dataset.sourceWarning}}
+for(const type of ['playing','emptied','loadstart'])document.addEventListener(type,e=>clear(e.target),true);
+document.addEventListener('error',function(e){
+ const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
+ clear(v);if(!v.src.startsWith('https:'))return;
+ v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
+ if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
+ warnings.set(v,a);v.insertAdjacentElement('afterend',a);
+},true)
+})()
+</script><script>document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
+},true)</script>
 <style>
 :root{background:#ffeece;color:#122543;font:bold 21px KaiTi,STKaiti,serif}
 *{box-sizing:border-box}
@@ -40,7 +56,7 @@ button:focus-visible{outline:2px dashed #fff7dc;outline-offset:5px}
 <iframe id="band" title="格鲁，别打拍子！"></iframe>
 <iframe id="album" title="各响各的" hidden></iframe>
 <dialog id="watch" aria-label="格鲁，别打拍子！演示">
- <video id="show" controls playsinline preload="none" aria-label="林间乐团演奏示范，26 秒，无对白"></video>
+ <video id="show" poster="../../art/rhythm.webp" controls playsinline preload="none" aria-label="林间乐团演奏示范，26 秒，无对白"></video>
  <button id="escape" aria-label="返回刚才的页面">×</button><aside>
   <small>格鲁莫　/　林间乐团</small>
   <b>让格鲁<br><i>先来一遍。</i></b>

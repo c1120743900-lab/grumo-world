@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 const art=(s,lazy=true)=>{const a=make('img');a.alt='';if(lazy)a.loading='lazy';a.decoding='async';a.src=s;return a}
 const actor=id=>'art/actor'+id+'.webp',name=id=>cast[id-1].cn
-const a=(to,css,label)=>{let x=make('a',css,label);x.href=to;return x}
+const a=(to,css,label)=>{let x=make('a',css,label);x.href=to;if(x.hostname==='grumo-world.nice-bow-9789.chatgpt.site'){x.target='_blank';x.rel='noopener noreferrer'}return x}
 function btn(label,cls,act){let n=make('button',cls,label);n.type='button';n.onclick=act;return n}
 const label={image:'画页',text:'故事',video:'影片',audio:'声音',html:'互动'}
 let extras=[]
@@ -173,8 +173,8 @@ $('#downloads').onclick=()=>{
  sheet();setHeading('带走一份')
  for(let [t,s,file] of downloads){
   let line=a(file.endsWith('.mp4')?'https://grumo-world.nice-bow-9789.chatgpt.site/work/releases/'+file:file,'hit download')
-  line.download=file
-  const text=make('div','',t);text.append(make('small','',s));line.append(text,make('span','',file.split('.').pop().toUpperCase()+' ↓'));view.append(line)
+  if(!file.endsWith('.mp4'))line.download=file.split('/').pop()
+  const text=make('div','',t);text.append(make('small','',s));line.append(text,make('span','',file.endsWith('.mp4')?'原片 ↗':file.split('.').pop().toUpperCase()+' ↓'));view.append(line)
  }
 }
 install();fresh()

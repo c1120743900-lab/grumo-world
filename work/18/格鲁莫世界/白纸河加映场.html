@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff5dc"><title>白纸河加映场　·　格鲁莫世界</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff5dc"><title>白纸河加映场　·　格鲁莫世界</title><script>document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
+},true)</script>
 <style>
 :root{--milk:#fff5dc;--dark:#102f54;--orange:#bf321c;--dim:#496066;--rule:#ad9f83}
 *{box-sizing:border-box}
@@ -162,12 +165,18 @@ html:has(#cin[open]) body{height:100svh;overflow:hidden}
  #paperHouse small,#paperHouse .afterShow,#paperHouse #afterlinks,.cFoot,.cNav{font-size:12px;padding:4px 0}.cNav strong{font-size:18px}
  #paperHouse .act{font-size:14px;padding:6px;margin-top:10px;min-height:40px}
 }</style><script>
+(()=>{
+const warnings=new WeakMap();
+function clear(v){const a=warnings.get(v);if(a){a.remove();warnings.delete(v);delete v.dataset.sourceWarning}}
+for(const type of ['playing','emptied','loadstart'])document.addEventListener(type,e=>clear(e.target),true);
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
- if(!v.src.startsWith('https:')||v.dataset.sourceWarning)return;
+ clear(v);if(!v.src.startsWith('https:'))return;
  v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
- v.insertAdjacentElement('afterend',a);v.addEventListener('playing',()=>{a.remove();delete v.dataset.sourceWarning},{once:true});
+ if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
+ warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
+})()
 </script></head>
 <body>
 <header><div class="brand">GRUMO <b>格鲁莫世界</b></div><nav><button id="audio" aria-pressed="false">声音　关</button><button id="again">重来</button></nav></header>

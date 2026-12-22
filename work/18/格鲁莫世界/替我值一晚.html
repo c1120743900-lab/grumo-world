@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102333">
-<title>再往左一点  ·  格鲁莫夜场</title>
+<title>再往左一点  ·  格鲁莫夜场</title><script>document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
+},true)</script>
 <style>*{box-sizing:border-box}
 :root{--paper:#f9ebc8;--soft:#c0ccbc;--saffron:#ffbd50;--line:#718276;--body:#102333;color-scheme:dark;font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--paper);background:var(--body)}
 [hidden],body:not(.hallOn) .hall,body:not(.packOn) .pack,body:not(.hallOn):not(.packOn) .pair{display:none!important}
@@ -112,12 +115,18 @@ body.play{overflow:hidden}
 }
 </style>
 <script>
+(()=>{
+const warnings=new WeakMap();
+function clear(v){const a=warnings.get(v);if(a){a.remove();warnings.delete(v);delete v.dataset.sourceWarning}}
+for(const type of ['playing','emptied','loadstart'])document.addEventListener(type,e=>clear(e.target),true);
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
- if(!v.src.startsWith('https:')||v.dataset.sourceWarning)return;
+ clear(v);if(!v.src.startsWith('https:'))return;
  v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
- v.insertAdjacentElement('afterend',a);v.addEventListener('playing',()=>{a.remove();delete v.dataset.sourceWarning},{once:true});
+ if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
+ warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
+})()
 </script></head>
 <body>
 <script type="application/json" id="letter">null</script>

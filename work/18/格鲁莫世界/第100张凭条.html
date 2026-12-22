@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123e3e">
-<title>第100张凭条　·　格鲁莫失物坡</title>
+<title>第100张凭条　·　格鲁莫失物坡</title><script>document.addEventListener('click',e=>{
+ const a=e.target.closest?.('a[href]');if(a&&a.hostname==='grumo-world.nice-bow-9789.chatgpt.site'&&a.pathname.endsWith('.mp4')){
+ a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')}
+},true)</script>
 <style>*{box-sizing:border-box}
 :root{--wood:#123e3e;--sea:#0e3638;--paper:#fff0ce;--ink:#162e37;--mint:#155654;--rust:#a9321e;--saffron:#ffba48;--serif:"Songti SC","STSong","SimSun",serif}
 body{margin:0;background:var(--wood);color:var(--paper);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
@@ -132,12 +135,18 @@ body.play{overflow:hidden}
 }
 </style>
 <script>
+(()=>{
+const warnings=new WeakMap();
+function clear(v){const a=warnings.get(v);if(a){a.remove();warnings.delete(v);delete v.dataset.sourceWarning}}
+for(const type of ['playing','emptied','loadstart'])document.addEventListener(type,e=>clear(e.target),true);
 document.addEventListener('error',function(e){
  const v=e.target;if(!v||v.tagName!=='VIDEO'||!v.hasAttribute('src')||!v.isConnected||v.closest('.meet22'))return;
- if(!v.src.startsWith('https:')||v.dataset.sourceWarning)return;
+ clear(v);if(!v.src.startsWith('https:'))return;
  v.dataset.sourceWarning='1';const a=document.createElement('a');a.textContent='原片暂时连不上，点此重试';a.href=v.src;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;padding:10px 12px;background:#fff6da;color:#122946;font-size:15px;line-height:1.6;z-index:8;position:relative';
- v.insertAdjacentElement('afterend',a);v.addEventListener('playing',()=>{a.remove();delete v.dataset.sourceWarning},{once:true});
+ if(v.closest('#projection,#watch'))a.style.cssText+='position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:max-content;max-width:90%;border-radius:8px;text-align:center';
+ warnings.set(v,a);v.insertAdjacentElement('afterend',a);
 },true)
+})()
 </script></head>
 <body>
 <header id="rail"><div><button class="bare" id="home"><b>GRUMO</b>　失物坡</button><a class="hall" href="../../27/格鲁莫世界/index.html#play">回到展厅</a><a class="pack" href="https://grumo-world.nice-bow-9789.chatgpt.site/work/18/特别场/第100张凭条/第100张凭条.mp4">高清影片</a></div><button class="bare" id="sound" aria-pressed="true">声音　开</button></header>
