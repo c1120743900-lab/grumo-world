@@ -745,7 +745,7 @@ mount()
     if(!set.open&&a)last=a
  },true)
  set.oncancel=e=>{e.preventDefault();stop()};btn.onclick=stop
- document.getElementById('mini-brand').onclick=()=>{stop();window.scrollTo(0,0)}
+ document.getElementById('mini-brand').onclick=()=>{location.href='../../index.html#play/6'}
  set.onclick=e=>{if(e.target===set)stop()}
  window.addEventListener('hashchange',show)
  const sr=document.querySelector('#search')

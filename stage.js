@@ -2589,8 +2589,178 @@ if(ix===0){
 })()
 const cues=['','请把票给我。别把嘴当成剪刀。','有好玩的事，四只眼才肯开会。','等一下，还有一只眼没看清。','有根毛离家出走了。我去送送它。','下一级台阶，我们再比身高。','再理一下围巾。再送你一小段。','这只耳朵，专听说完话以后的事。','一张嘴就想剪点什么。能剪吗？','河那头挺好看。我刚才站哪儿来着？','看过了你的脸。现在，看看吃的。','我检查过了，前排没有角挡着你。','这么大一张嘴，就为了吐这么小一个泡。','袜子挂那么高，是晾给我的吗？','先闭眼接住。再猜是什么。','信读完了，折痕得放回原位。','出门挑根长刺，看能带什么回来。','人都走了。现在可以鼓掌了。','散场了吗？该我练习谢幕了。','泡泡别怕，我把刺收起来。','借一只眼看戏。另两只先睡了。','别人都在看戏。我在看别人。','数着数着，怎么数到你头上了？','丢的是圆的？你看看是不是我。','白天撕开的票根，夜里再拼好。','没偷看。只是过桥前，再数一次。','最下面的眼睛，专等晚归的人。','唱完这一句，有几颗蓝音掉下来了？','话太长？顺着这条线慢慢说。','左眼先出去，没事再叫右眼。','最后一个音，我想多留半拍。','两颗牙量一量。嗯，叼得动。','等嘴里的乘客下完车，我就开饭。','你换个坐姿。给我一点时间。','我没在看你。我在看你翻到哪一页。','先找个地方坐好。钓什么，等会儿想。']
 const queue=[11,20,16,34,35,6,17,18,19,7,2,14,25,13,5,10,28,3,23,9,21,22,1,31,30,29,8,4,27,24,32,12,15,33,26]
+// Paper theatre. Pigment stays fixed while the three actors look at the visitor.
+window.night32=()=>{
+ const btn=document.querySelector('#lantern'),sky=document.querySelector('#sky'),film=document.querySelector('#stars32')
+ const c=film.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const R=BeamInk.rng
+ function ink(g,x,y,X,Y,w,color){
+   g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=color;g.lineWidth=w;g.stroke()
+ }
+ function hatch(g,path,pal,rect,seed,len=60){
+   const [x,y,w,h]=rect,r=R(seed)
+   g.save();g.fillStyle=pal[0];g.fill(path);g.clip(path)
+   for(let i=0;i<w*h*.009;i++){
+    const X=x+w*r(),Y=y+h*r(),s=(.04+r()**2)*len
+    g.globalAlpha=.07+.47*r()
+    ink(g,X,Y,X+s*.78,Y-s*(.78+.37*r()),.4+r()**2*7,pal[i%pal.length])
+   }
+   g.restore()
+ }
+ function bush(g,x,y,W,H,pal,seed){
+   const r=R(seed),path=new Path2D()
+   path.moveTo(x,y+H)
+   for(let i=0;i<19;i++){
+     const t=i/18,X=x+t*W,Y=y+H*(.30*r()+.07+.54*(t-.5)**2)
+     path.lineTo(X,Y);path.lineTo(X+W*.053,Y-H*(.036+.21*r()))
+   }
+   for(let i=19;i>=0;i--){
+     const t=i/19,dx=W*t
+     path.lineTo(x+dx,y+H*(.41+.49*Math.sin(t*Math.PI)+.13*r()))
+     path.lineTo(x+dx-7,y+H*(.33+.43*Math.sin(t*Math.PI)+.12*r()))
+   }
+   path.closePath()
+   hatch(g,path,pal,[x,y,W,H],seed,27)
+   for(let i=0;i<158;i++){
+    const q=r(),a=x+W*q,b=y+H*(.15+.6*r()+.55*(q-.5)**2)
+    ink(g,a,b,a+12+r()*19,b-19-r()*21,1+r()*6,pal[i%3])
+   }
+ }
+ const midnight=['#102947','#17365a','#183c65','#1e476f','#33587d','#94aab759']
+ const green=['#102239','#152d42','#142e43','#205467','#234665','#35677a']
+ const dark=['#0b1b32','#0d1e34','#132337','#183047','#153451']
+ function skyPaint(){
+   let g=sky.getContext('2d'),w=sky.clientWidth,h=sky.clientHeight
+   if(!w||!h)return
+   const r=R(180),k=Math.min(devicePixelRatio||1,1.6,2050/w)
+   sky.width=w*k;sky.height=h*k;g.scale(k,k);g.lineCap='round'
+   g.fillStyle=midnight[0];g.fillRect(0,0,w,h)
+   for(let i=0;i<w*h*.009;i++){
+     const x=w*r(),y=h*r(),s=11+111*r()**2
+     g.globalAlpha=.034+.11*r()
+     ink(g,x,y,x+s,y-s*(.62+.48*r()),1+r()**2*14,midnight[i%6])
+   }
+   for(let i=0;i<w*h*.011;i++){
+     const x=w*r(),y=h*r(),s=.3+r()**4*7
+     g.globalAlpha=.08+.23*r()
+     ink(g,x,y,x+s,y-s*.75,r()+.3,'#ffefc4')
+   }
+   g.globalAlpha=1
+   const mobile=w<741
+   for(let i=0;i<58;i++){
+     let x=r()*w,y=r()*h
+     if(!mobile&&x>.06*w&&x<.48*w&&y>.14*h&&y<.76*h||mobile&&y<.4*h&&x>.1*w&&x<.9*w)continue
+     let q=r()**3*6+1
+     ink(g,x-q,y,x+q,y-q*.39,q*.48+.6,'#ffda72')
+     ink(g,x,y-q*1.3,x+q*.09,y+q,q*.51,'#ffe4a5')
+   }
+   for(let s of [0,1]){
+     g.save();if(s){g.translate(w,0);g.scale(-1,1)}
+     const u=Math.min(w,h*1.47),T=u*(mobile?.05:.065)
+     for(let i=0;i<2;i++){
+      let p=new Path2D(),a=i*T*1.25-T*.9
+      p.moveTo(a,h);p.lineTo(a+T*.63,h*.44);p.lineTo(a-T*1.2,-8);p.lineTo(a-.3*T,-8)
+      p.lineTo(a+T*.92,h*.34);p.lineTo(a+T*1.8,h*.18);p.lineTo(a+T*2.4,h*.16);p.lineTo(a+T*1.09,h*.42);p.lineTo(a+T*1.2,h)
+      p.closePath();hatch(g,p,i?dark:green,[a-T*1.2,0,T*4,h],926+i)
+     }
+     bush(g,-u*.095,-u*.06,u*(s?.37:.265),u*.142,dark,120+s)
+     bush(g,-u*.10,-u*.01,u*.23,u*.113,green,77+s)
+     bush(g,-u*.09,h-u*.18,u*.29,u*.28,green,141+s)
+     bush(g,-u*.13,h-u*.115,u*.46,u*.19,dark,182+s)
+     g.restore()
+   }
+   bush(g,-.04*w,h-uSafe()*.044,1.08*w,uSafe()*.137,dark,41)
+   function uSafe(){return Math.min(w,h*1.5)}
+ }
+ const scene=cv26(960,880),r=R(83)
+ const disk=new Path2D()
+ for(let i=0;i<199;i++){
+    let a=i/199*PI*2,rr=307+4*r()+3*cos(3*a)
+    disk.lineTo(482+cos(a)*rr,400+sin(a)*rr)
+ }
+ disk.closePath()
+ hatch(scene,disk,['#ffda76','#f3b63c','#ffeb99','#ffeaa7','#ffe391'],[145,74,673,651],123,124)
+ for(let i=0;i<1800;i++){
+    const a=i/1800*PI*2,d=302+r()*14,x=482+d*cos(a),y=400+d*sin(a)
+    ink(scene,x,y,x+r()*15,y-13*r(),.6+r()*3,['#ffdb75','#ffe69d','#ffcd62'][i%3])
+ }
+ for(let i=0;i<52;i++){
+   let x=r()*605+201,y=r()*510+176
+   if(Math.hypot(x-482,y-400)>274)continue
+   ink(scene,x,y,x+29*r(),y-19*r(),1+r()*6,'#db9f253d')
+ }
+ for(let i=0;i<370;i++){
+   let x=92+r()*701,y=715+sin(x*.011)*20+r()*63
+   ink(scene,x,y,x+r()*55,y-3+4*r(),1+3.8*r(),['#25496a','#255071','#1b415b','#142c43'][i%4])
+ }
+ const front=cv26(960,880)
+ bush(front,3,704,289,173,dark,790);bush(front,697,653,260,225,dark,168)
+ function botanical(g,x,y,angle,size){
+  g.save();g.translate(x,y);g.rotate(angle);g.scale(size,size)
+  for(let i=0;i<6;i++){
+    const side=i%2?-1:1
+    g.save();g.translate(0,-i*25);g.scale(side,1)
+    const path=new Path2D('M0 0Q13 -43 47 -49Q41 -17 0 0')
+    hatch(g,path,['#21616a','#328077','#245060','#3b9183'],[0,-50,50,51],261+i,24)
+    zig(g,[0,0,27,-30],2,'#5c9281',i);g.restore()
+  }
+  zig(g,[0,0,-1,-158],4,'#3a786c',3);g.restore()
+ }
+ botanical(front,203,756,-.48,.94);botanical(front,759,760,.39,1.14);botanical(front,801,731,.92,.72)
+ const gaze=[-.55,.64],point=[-.55,.64]
+ let lit=false,open=0,last=-1,clock=0,dirty=true
+ function draw(t){
+    if(document.body.dataset.room!=='start'||document.hidden)return
+    const ease=reduce.matches?1:.28
+    open+=((lit?1:0)-open)*ease
+    for(let i=0;i<2;i++)gaze[i]+=(point[i]-gaze[i])*ease
+    c.clearRect(0,0,960,880);c.drawImage(scene.canvas,0,0)
+    const blink=reduce.matches?0:t%5.3>5.12?sin((t%5.3-5.12)*PI/.18):0
+    c.save();c.translate(557+139*open,672);c.scale(.84,.84)
+    if(open>.01){c.globalAlpha=Math.min(1,open*1.5);noMi.white(c,0,84,484,t,{eyes:[0,open,0],gaze:[-.66,-.33]})}
+    c.restore()
+    ger.draw(c,470,743,566,t,{lean:open*-.044,gaze,blink,swing:open*.09})
+    c.save();c.translate(157+open*61,797-open*123);c.scale(.72,.72);c.globalAlpha=Math.min(1,open*1.8)
+    pico(c,.03,0,[.7,-.8],0);c.restore()
+    c.drawImage(front.canvas,0,0)
+    const pt=ger.measure(470,743,566,{lean:open*-.044}).far
+    for(let i=0;i<5;i++){
+      const a=PI*(.47+.177*i),L=69+4*sin(t*2.8)+open*6
+      if(open>.25&&i>1)continue
+      zig(c,[pt[0]+L*cos(a),pt[1]+94+L*sin(a),pt[0]+(L+15+i%2*8)*cos(a),pt[1]+94+(L+15+i%2*8)*sin(a)],5,'#ffda5e',751+i,0)
+    }
+    for(const [x,y,q]of [[87,775,1],[854,767,.94],[798,806,.59]]){
+       if(!lit&&x>780)continue
+       for(let i=0;i<2;i++){
+        c.fillStyle='#ffefce';c.fill(ring(x+i*29*q,y+2*i,12*q,14*q,.2))
+        c.fillStyle='#0d1725';c.fill(ring(x+(i*29+(x>500?-5:5))*q,y-5*q,4.9*q,6*q,.2))
+       }
+    }
+ }
+ function frame(v){
+   if(document.body.dataset.room!=='start'||document.hidden){clock=0;return}
+   if(dirty||!reduce.matches&&v-last>82){
+     draw(reduce.matches?1:v/1000);last=v;dirty=false
+   }
+   clock=reduce.matches?0:requestAnimationFrame(frame)
+ }
+ function wake(){dirty=true;if(!clock)clock=requestAnimationFrame(frame)}
+ btn.onpointermove=e=>{const rect=btn.getBoundingClientRect();let x=(e.clientX-rect.left)/rect.width-.49,y=(e.clientY-rect.top)/rect.height-.42
+   const f=Math.max(.13,Math.hypot(x,y));point[0]=x/f;point[1]=y/f;wake()}
+ btn.onpointerleave=()=>{point[0]=-.55;point[1]=.64;wake()}
+ btn.onclick=()=>{lit=!lit;btn.setAttribute('aria-pressed',String(lit));btn.querySelector('.lampnote').textContent=lit?'让他们再睡会儿':'碰一碰灯';wake()}
+ let resize
+ const paint=()=>{if(document.body.dataset.room==='start'){skyPaint();wake()}}
+ window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(paint,120)})
+ document.addEventListener('visibilitychange',wake)
+ reduce.addEventListener?.('change',wake)
+ paint()
+ return paint
+}
+
 const root=document.querySelector('#curtain'),solo=root.hasAttribute('data-solo')
 let dispose=null,recall=0,quiet27=false
+if(location.hash==='#cast'&&Number.isInteger(history.state?.castPos)&&history.state.castPos>=0&&history.state.castPos<35)recall=history.state.castPos
 function install(){
  let has=root.querySelector('#low27')
  if(has)return
@@ -2605,7 +2775,7 @@ function install(){
  <div class="name27" aria-live="polite" aria-atomic="true"><div class="index27"></div>
  <h1></h1><p></p></div>
  <div class="do27"><button type="button" class="tug27"></button><a class="bio27"></a></div>
- <div class="tail27"><button class="whos27" type="button">按名字找 ↓</button><button class="photo27" type="button">拍全员合影 ↘</button><button type="button" class="prev27">← 上一位</button></div>
+ <div class="tail27"><button class="whos27" type="button">按名字找</button><button class="photo27" type="button">拍全员合影 ↘</button><button type="button" class="prev27">← 上一位</button></div>
  </div></div>
  <dialog><form method="dialog"><button aria-label="关上" class="exit27">×</button></form><section></section></dialog>`
  root.prepend(slot)
@@ -2648,6 +2818,7 @@ function install(){
  function label(){
   const id=queue[pos],d=locals26[id]
   page=pos;recall=pos
+  if(location.hash==='#cast')history.replaceState({...history.state,castPos:pos},'')
   slot.classList.toggle('found',!!pos)
   const say=$('h1')
   say.innerHTML=pos?'<span>'+d.cn+'</span><i>'+d.en+'</i>':'<span>格鲁，</span><em>低一点！</em>'
@@ -2679,7 +2850,7 @@ function install(){
  pic.onclick=$('.tug27').onclick=()=>skip(pos+1)
  $('.prev27').onclick=()=>skip(pos-1)
  $('.whos27').onclick=()=>{
-  if(!solo){location.hash='cast';return}
+  if(!solo){document.dispatchEvent(new Event('grumo:cast'));return}
   const el=$('dialog section')
   el.innerHTML='<h2>找一位邻居</h2><div class="names27"></div>'
   for(let j of queue){let b=document.createElement('button');b.textContent=locals26[j].cn+' '+locals26[j].en
