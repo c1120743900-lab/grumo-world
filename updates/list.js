@@ -1,0 +1,1 @@
+window.GRUMO_UPDATES = [];
