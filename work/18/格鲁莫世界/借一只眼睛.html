@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff5dc"><title>借一只眼睛　·　格鲁莫世界</title>
+<style>
+:root{--milk:#fff5dc;--dark:#102f54;--orange:#bf321c;--dim:#496066;--rule:#ad9f83}
+*{box-sizing:border-box}
+body{background:var(--milk);color:var(--dark);font:16px/1.72 'Microsoft YaHei','PingFang SC',sans-serif;margin:0 auto;max-width:1260px;width:91%}
+button{appearance:none;font:inherit;letter-spacing:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer;touch-action:manipulation;min-height:42px;line-height:1.54;transition:color .18s,background-color .18s}
+button:focus-visible{outline:3px dashed #b63c21;outline-offset:4px}
+button:active{transform:translateY(1px)}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+header,footer,.more,.dtop,nav,#label{display:flex;align-items:center;justify-content:space-between}
+header{height:74px;border-bottom:1px solid}
+.brand{font:bold italic 1.52rem Georgia;color:#143d74;letter-spacing:-.04em}
+.brand b{font:600 .88rem 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.09em;margin-left:9px;vertical-align:3px}
+nav{gap:24px;font-size:.91rem}
+main{display:grid;grid-template-columns:minmax(350px, min(55%,calc((100svh - 165px) * .949))) minmax(280px,410px);grid-template-rows:auto auto;gap:24px 7%;justify-content:center;padding:clamp(18px,3.2vh,64px) 0}
+#picture{grid-column:1;grid-row:1/3;position:relative;align-self:center;overflow:hidden;background:#edd4a8;isolation:isolate;contain:size;aspect-ratio:960/1012;width:100%}
+#paint{display:block;width:100%;height:auto;touch-action:none}
+[data-view=pond] #paint{cursor:ns-resize}
+[data-view=ask] #paint{cursor:pointer}
+#targets{position:absolute;inset:0;pointer-events:none}
+#targets button{position:absolute;pointer-events:auto;border-radius:50%;min-height:0;color:transparent}
+#targets button:focus-visible{outline-color:var(--dark)}
+#resume,#preload{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--milk);border:1px solid;padding:7px 22px;font-weight:bold;font-size:18px}
+#label{grid-column:2;grid-row:1;flex-direction:column;align-items:flex-start;align-self:end}
+.small,.stamp,.dtop{font:bold .88rem/1.65 'Microsoft YaHei','PingFang SC',sans-serif;color:var(--orange);letter-spacing:.08em}
+h1,h2{letter-spacing:-.028em;text-wrap:balance;line-height:1.25;font-weight:800}
+h1{font-size:clamp(2.1rem,4.45vw,4rem);margin-top:13px}
+h2{font-size:2.4rem;margin:21px 0 19px}
+#text{grid-column:2;grid-row:2}
+p{font:clamp(1.15rem,1.63vw,1.42rem)/1.8 'KaiTi','STKaiti','Noto Serif SC',serif;text-wrap:pretty}
+.large{font-size:clamp(1.27rem,2.24vw,1.75rem);line-height:1.65}
+.notice{color:var(--dim);font:400 .91rem/1.7 'Microsoft YaHei','PingFang SC',sans-serif;margin:17px 0}
+#control{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.93rem}
+#control button,.outline{border:1px solid;min-height:48px;font-weight:600}
+#control i{display:inline-block;width:.81em;height:.81em;margin-right:6px;vertical-align:0;background:var(--orange);border-radius:50%}
+#right i{background:#176954}
+#control span{margin-left:8px;font-weight:400}
+.outline{padding:6px 19px}
+.act{display:block;width:100%;margin-top:13px;padding:9px 10px;background:#102f54;color:var(--milk);font-weight:bold;min-height:53px}
+.line{height:2px;background:#d0c2a3;margin:31px 0}
+.line span{display:block;background:var(--orange);width:100%;height:100%;transform-origin:left}
+.line+.outline{min-height:37px;font-size:.9rem}
+.under{font-size:.94rem;margin-top:8px;text-decoration-line:underline;text-underline-offset:.35em;color:#0f4b56}
+#repeat{margin-left:16px}
+#sharing{margin-bottom:0}
+#reading{display:flex;flex-wrap:wrap;gap:0 20px;border-top:1px solid var(--rule);padding-top:7px;margin-top:9px;font-size:.94rem}
+#reading button:first-child{color:var(--orange);font-weight:bold}
+footer{border-top:1px solid var(--rule);font-size:.85rem;color:var(--dim);padding:3px 0 12px}
+footer button{color:var(--dark)}
+dialog{padding:23px clamp(18px,4vw,44px) 38px;color:inherit;background:var(--milk);border:0;margin:auto;max-width:min(92vw,568px);max-height:88svh;overscroll-behavior:contain}
+dialog::backdrop{background:#021a35bf}
+#words p{font-size:1.24rem;line-height:1.9;margin:0 0 1em}
+#peer{margin-top:25px}
+.dtop{border-bottom:1px solid}
+.dtop button{color:var(--dark)}
+@media(hover:hover){button:not(.act):hover{color:var(--orange)}.act:hover{background:#1f5968}#control button:hover,.outline:hover{background:#fffaf0}#targets button:hover{outline:2px dashed #ffffffc4}}
+@media(min-width:761px) and (max-width:1050px){body{width:94%}main{column-gap:4%;grid-template-columns:minmax(355px, min(52%,calc((100svh - 165px) * .949))) 43%}#control{font-size:.87rem}}
+@media(max-height:745px) and (min-width:761px){header{height:55px}main{grid-template-rows:auto 1fr;gap:17px 5%;padding:15px 0}#label{align-self:end;padding-top:6%}h1{font-size:2.36rem;margin-top:10px}p{font-size:1.21rem}.notice{margin:12px 0}.large{font-size:1.34rem}.act{min-height:48px}#reading{margin-top:4px}}
+@media(max-width:760px){
+ body{width:min(92%,526px)}
+ header{height:58px}.brand{font-size:1.27rem}.brand b{font-size:.76rem;margin-left:4px;letter-spacing:0}
+ nav{gap:14px;font-size:.81rem}
+ main{display:flex;flex-direction:column;gap:0;padding:11px 0 13px}
+ #label{width:100%;flex-direction:row-reverse;align-items:center;gap:10px;margin:0 0 12px}
+ h1{font-size:clamp(1.58rem,7vw,2.16rem);margin:0}
+ #label .small{font-size:.72rem;letter-spacing:.02em;white-space:nowrap}
+ #picture{max-width:min(100%, max(256px,53svh))}
+ #text{margin:12px 0 0}
+ #control{gap:8px;font-size:.88rem}#control span{margin-left:5px}
+ p{font-size:1.13rem;line-height:1.75}.large{font-size:1.14rem}.large br{display:none}
+ .notice{font-size:.84rem;margin:4px 0 10px}.act,#control button,.outline{min-height:44px}
+ .act{margin-top:10px;font-size:.97rem}
+ .under,#reading{font-size:.86rem}
+ footer{font-size:.74rem}#drawlots{margin-top:6px}
+ #read{font-size:.76rem}.stamp{font-size:.78rem}#before{font-size:1.12rem}
+ .line{margin:16px 0}
+ #words p{font-size:1.1rem}
+}
+@media(max-width:370px),(max-height:670px) and (max-width:760px){
+ header{height:44px}main{padding-top:8px}
+ #label{margin-bottom:8px}#label .small{font-size:.69rem}
+ h1{font-size:1.39rem}#text{margin-top:7px}
+ p,.large,#before{font-size:1rem}#control{font-size:.77rem}
+ #control i{margin-right:4px}
+ #sharing{margin-top:7px}.notice{font-size:.78rem;margin:4px 0 8px}
+ .act{margin-top:7px}footer{gap:6px;font-size:.7rem}footer span{display:none}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+@media(orientation:landscape) and (max-height:520px) and (min-width:560px){
+ body{width:96%;max-width:980px}
+ header{height:45px}
+ main{display:grid;grid-template-columns:min(47%,max(218px,calc((100svh - 72px)*.949))) minmax(258px,47%);grid-template-rows:auto auto;align-content:center;gap:10px 5%;padding-top:9px}
+ #label{padding:0;margin:0;display:flex;flex-direction:row-reverse;align-self:end;align-items:center}
+ #label .small{font-size:.7rem}
+ h1{font-size:1.38rem;margin:0}
+ #text{margin-top:0}
+ .notice{margin:5px 0 9px;font-size:.79rem}
+ p,.large,#before{font-size:1rem;line-height:1.55}
+ .large br{display:none}
+ #picture{max-width:100%;align-self:start}
+ #control{font-size:.79rem;gap:7px}
+ #control button,.outline,.act{min-height:40px}
+ #control i{margin-right:3px}
+ #control span{margin-left:5px}
+ .act,.outline{font-size:.89rem}
+ .act{margin-top:7px}
+ .under,#reading{font-size:.78rem;margin-top:2px}
+ #reading{gap:0 5px;padding-top:0}
+ .under,#reading button{min-height:32px}
+}
+
+</style></head>
+<body>
+<header><div class="brand">GRUMO <b>格鲁莫世界</b></div><nav><button id="audio" aria-pressed="false">声音　关</button><button id="again">重来</button></nav></header>
+<main id="book" data-view="pond">
+ <div id="label"><div class="small" id="pagination">白纸河　/　01</div><h1>借一只眼睛</h1></div>
+ <section id="picture">
+  <canvas width="1440" height="1518" id="paint" aria-label="沐澄在水里看菲娅和汐亚，左边的眼睛蒙着一片红纸"></canvas>
+  <div id="targets" hidden></div>
+  <button id="resume" hidden>继续看</button>
+  <span id="preload" role="status">河水正在涨起来</span>
+ </section>
+ <section id="text" aria-live="polite">
+  <article id="pond">
+   <p class="large">沐澄的两只眼睛，<br>想去不同的地方。</p>
+   <p class="notice">把眼睛拖到水上或水下，也可以点按钮。</p>
+   <div id="control"><button id="left" data-eye="0"><i></i>红纸眼<span>水上 ↓</span></button><button id="right" data-eye="1"><i></i>另一只<span>水下 ↑</span></button></div>
+   <button class="act" id="play">闭一只眼，透过红纸看</button>
+  </article>
+  <article id="gift" hidden>
+   <p id="giftpath" class="stamp"></p>
+   <p class="large">有人替你选好了两只眼睛的位置。</p>
+   <button class="act" id="open">看看那个人看见了什么</button>
+  </article>
+  <article id="watch" hidden>
+   <p id="observation" class="large"></p>
+   <div class="line"><span></span></div>
+   <button id="hold" class="outline">暂停</button>
+  </article>
+  <article id="handoff" hidden>
+   <p id="before"></p>
+   <button id="meet" class="act">把红纸送给菲娅　→</button>
+   <p id="sharing" class="notice">也可以把这段河留给另一个人，请他接着演。</p>
+   <button id="send" class="under">保存给下一位的网页　↓</button>
+   <button id="repeat" class="under">回放</button>
+  </article>
+  <article id="ask" hidden>
+   <p class="large">五只眼睛都没睡。<br>你把红纸给哪一只？</p>
+   <p class="notice">点画里的眼睛，让莫里替它蒙上。</p>
+   <button class="outline" id="drawlots">让莫里自己挑</button>
+  </article>
+  <article id="rise" hidden><p id="named" class="large"></p></article>
+  <article id="answer" hidden>
+   <p id="result"></p>
+   <button id="save" class="act">留下这两幅画　↓</button>
+   <div class="more"><button id="change" class="under">换一只眼睛</button><button id="pick" class="under">回到水面</button></div>
+   <div id="reading"><button id="next"></button><button id="album">读《眨眼合照》</button></div>
+  </article>
+ </section>
+</main>
+<footer><button id="read">沐澄的原故事《眼罩》　↗</button><span>白纸河　 /　两个人的番外</span></footer>
+<dialog id="story" aria-labelledby="storytitle"><div class="dtop"><div id="guest"></div><button id="back">合上　×</button></div>
+ <h2 id="storytitle"></h2><div id="words"></div><button class="act" id="peer"></button>
+</dialog>
+<script id="relay" type="application/json">null</script>
+<script>
+const residents=[{"id":1,"name":"布莱","title":"多打一张","story":"今天的戏，布莱想看很久了。给最后一张客票打好孔，他把售票窗往下一拉。里面又传来两声，笃，笃。他买了两张红票。\n第二张放在右边的黄椅子上。打下来的小圆片挨着票，一面橘红，一面奶白。铃一响，风把圆片吹上格鲁的灯罩。\n第三声铃响，空椅啪地折起，他忙用长嘴压住。台上开演了。布莱歪着头，给一个还没来的人占座。","peer":11},{"id":2,"name":"维洛","title":"第五条路","story":"一张圆纸片停在草尖，维洛的眼睛头一次凑得这样近。从东看是红的，从西看是白的，从南看薄得像一根线。\n北边那只眼闭上了，纸片正贴在它脸上。就在这时候，背后响起一阵滚动声。欧泊顺着刚长出来的第五条路滚下坡，带起的风掀走了纸片。\n四只眼睛一起转过去。路已经不见了，远处有一大一小两个橘色的点。","peer":23},{"id":3,"name":"奎因","title":"局部有雨","story":"那轮纸太阳落进晒场上的一把倒伞里。奎因的四只眼已经攒够了蓝天。最后一只里还在下雨。\n他正要眨眼，瞧见索尔在那一点雨底下，仰着小圆嘴接水。每接一滴，就吹出一颗泡泡。雨只剩一滴了。奎因瞪着那只眼，瞪得直流泪。索尔接到一滴，又一滴。\n下午，晒场上收走了四把干伞。剩下那把倒撑着，伞里养了一小池水，水上还漂着一轮有缺口的纸太阳。","peer":19},{"id":4,"name":"费兹","title":"一张票的收入","story":"费兹把挣来的橘红圆片藏进毛里，打算天亮就去看一场正经的戏。夜里他翻了个身。圆片找不到了。\n他抖一抖，一根毛带着圆片滚出来，学他刚才的样子，把钱藏进一团更黑的毛里。那团黑毛睁开一只眼。又一只。又一只。\n费兹怔在原地。那根毛立刻也学他怔在原地。这一晚，奈特头一次看了一出有两位演员的戏。","peer":26},{"id":5,"name":"柯奇","title":"最轻的奖牌","story":"第一届轻东西大赛，柯奇把红圆片搁上秤盘。芬恩往另一边放了一根细毛。天平纹丝不动。\n柯奇悄悄朝细毛呵气，把细毛吹下去，对面的空盘立刻升到最高。空盘得了第一。柯奇不服，把圆片也挑掉。两只空盘打成平手。\n等裁判们争完，芬恩已经把圆片衔在两颗牙之间，像挂了块奖牌。柯奇低下头。天平底下，那根毛还在一点点往回爬。","peer":31},{"id":6,"name":"莫里","title":"岸边还有一只手","story":"莫里捏着那片没挡住一只眼睛的红纸，上了船。皮可来送行。莫里一只手挥呀挥，另一只攀着岸边的木桩。纸船漂出一条胳膊远，打了半个转，又回来了。\n皮可踮着脚，等那只手挥完。莫里放下手，一根刺伸进他湿漉漉的指缝，轻轻挑走了那枚圆纸片。他把蓝围巾铺到膝头，给皮可腾了个座。\n皮可摇摇头，顶着纸片往前走了两步。这次是他先走。莫里终于松开木桩，坐在船里，沿岸送了他好远。","peer":16},{"id":7,"name":"伊芙","title":"省下的一口气","story":"伊芙等着修伊开口。等了半天，听见书架背后很轻的一声吸气，接着是合书声。她用耳尖把掉在地上的橘红圆片卷起来，包住中间那一点安静。\n瑞德来收件，把纸片贴在胸前，一动也不动。忽然，纸片鼓了个小包，噗地吹散了他头顶的碎毛。\n伊芙一听就知道。书架后面那个小家伙，忍了这么久，原来是想笑。","peer":28},{"id":8,"name":"斯尼","title":"咔嚓","story":"鹤岚请斯尼替她拆信。有一条规矩，信封上的旧折痕，一道也不能剪坏。他把信举到窗前。阳光一照，折痕东一道西一道，连成一座小迷宫。\n窗下的赛拉等得睡着了。咔嚓，咔嚓。斯尼沿着迷宫里唯一一条通路，拐过十七个弯，轻轻一抖。\n信封展开，垂成一道长梯。橘红纸花沿着旧折痕，一级一级蹦下去。到最后一级，稳稳地挂在赛拉的尖嘴上。","peer":15},{"id":9,"name":"悠娜","title":"回程票","story":"悠娜的脑袋坐船回来了，嘴里还衔着那张潮湿的圆票。她舍不得吐掉，低头向水里的自己炫耀。倒影嘴里也有一张。\n金吉从桥洞里甩出细线，钩住水面上那一点红。她把脖子往上一提。金吉跟着提竿。她一偏头，金吉便沿着倒影一路小跑似的游。\n她玩得兴起，张嘴笑了。扑通。金吉的线还在半空，票已经趴在它脑袋顶上。","peer":35},{"id":10,"name":"提奥","title":"水下那位","story":"提奥挨着乔恩坐下。最上一只眼看见他摘掉线上的红圆片。中间那只看见他把圆片搁在水上。\n最底下一只，瞧见水底有张蓝色大嘴，正张得老大。提奥急得往前一探，三只眼全没进了水里。巴洛吓了一跳，赶紧把嘴合上。\n提奥贴着白牙，一眼对准一条缝。缝里，三条小鱼正稳稳当当地坐着。每条都衔着一张船票。","peer":32},{"id":11,"name":"格鲁","title":"再往左一点","story":"格鲁合上灯罩的小圆盖，咔哒，从粘在玻璃上的红纸片边缘咬走一弯小月牙。灯光把一轮缺了角的太阳印在诺眠的肚子上。\n偏了。他把灯往左挪。诺眠也往左挪。再往左，诺眠还往左。好不容易居中了，他靠着木墩打了个盹。\n诺眠睁开一只眼，用身下的波浪边轻轻蹭了蹭灯座。那轮纸太阳转了个弯，刚好罩住格鲁露在外面的一只毛脚。","peer":20},{"id":12,"name":"汐亚","title":"水开了","story":"汐亚驮着金吉的圆浮子，要给芦苇间那两只绿眼睛看一场好戏。她吸足一肚子气，鳞片底下鼓鼓囊囊。\n刚要翻身，两只眼睛沉下去了。她憋住。眼睛升起来，她把头一昂，眼睛又沉下去。\n第三回，她闭紧了嘴，赌气翻了个身。河面从头开到尾，圆片挣脱了松线圈，啪地盖住沐澄的一只眼睛。另一只眼睛看完了全场。","peer":29},{"id":13,"name":"洛尼","title":"长高一阵","story":"风把挂在洛尼头上的纸龙吹起来，连他一起提离地面，升到屋檐那么高。经过一排袜子，他昂起头，头一回挑下一只。经过高树，挑下两只旧风筝。再往上，他终于能和站在山尖上的柯奇平视了。\n柯奇盯着他看了很久，忽然往低处挪了一步。洛尼还没来得及生气，风就小了。\n他往下沉一尺，柯奇便下一级台阶。直到落地，两双眼睛始终在同一个高度。风一停，纸龙那只橘红的眼睛掉下来，正落在柯奇头顶。","peer":5},{"id":14,"name":"弥拉","title":"天刚亮了一下","story":"弥拉接住圆纸片的那一瞬，山上起了雾。她的眼皮颤了三下，听见奎因在对岸数日出。一，二，三。\n哪来这么多太阳？她把眼睛睁开一条小缝。一线橘红从睫毛间漏出来。四！她一惊，又闭上眼。\n奎因等啊等，眼看第五声要憋不住了。弥拉把睫毛一下抬到最高，橘红圆片借着风升起来。这回，奎因的五只眼睛全看见了。","peer":3},{"id":15,"name":"赛拉","title":"漏下来的红","story":"赛拉从喙上取下圆片，想递回窗里去。抬头看，鹤岚早已飞远了。\n修伊把倒着的图册从架子后面推过来，要补一张海景。纸页中间烂了个圆洞。赛拉试着垫进一片蓝。修伊摇头。再换片白。还是摇头。\n两只小手偷偷伸过来，挑走了那片有缺口的橘红。海上多了一轮残缺的落日。赛拉把胶水盖好了，没舍得粘死。","peer":34},{"id":16,"name":"皮可","title":"有人坐吗","story":"皮可赶到幕布林，布莱已经歪着头看完三场戏。每到散场，客人就换一批。右边那把黄椅子始终由他的长嘴压着。\n皮可一低头，刺上的纸片落回了原处。它还带着点河水，牢牢粘在票孔上，只漏出一弯小月牙。布莱抬嘴衔起票。椅子要弹起来，皮可一跳，刚好坐住。\n第四场，格鲁还没熄灯。一线光从红票漏下去。两位观众脚边，一小团刺在那弯月牙里慢慢舒展开来。","peer":1},{"id":17,"name":"珀恩","title":"迟到的掌声","story":"珀恩一觉醒来，错过了整场戏。掌心里搁着一枚小纸片。他也没细看，两掌一合，急忙抄近路，从台板底下穿过去。\n空台上，艾芮正在练谢幕，刚弯下腰，珀恩恰好松了一根指头。地板底下，啪！\n艾芮又鞠一躬。底下安安静静。攒的那一下已经用完了。珀恩看看空空的指缝，把圆纸片从板缝里顶上去。艾芮收下了这束全世界最扁的花。","peer":18},{"id":18,"name":"艾芮","title":"花瓶","story":"艾芮得了一朵纸花。花瓶太深，掉进去，只看得见一个小小的红点。浅碟太平，一阵风就带着花走了。\n鹤岚来收最后一班信，看见他把花夹在一根短芒上，对着水洼转来转去。一会儿是领花，一会儿是帽花。水洼干了，他还没选好。\n鹤岚衔着一只空信封，把喙伸过去。艾芮郑重地鞠了一躬。花落进她的信封里，鹤岚成了第二个收到花的人。","peer":25},{"id":19,"name":"索尔","title":"两份早饭","story":"天一亮，鲁音想喝一口水，伞沿上坐着索尔，伞里的水上还浮着一个索尔。她啄了下面那个一口，呸，纸的。\n上面那个气坏了，朝她吹了一颗大泡泡。泡泡在尖刺上破了，剩下半截水膜，恰好把纸片扣在鸟嘴上。鲁音甩不开，只好张着嘴吃早饭。\n圆纸片跟着上喙一抬一落。索尔也张开小嘴，隔着一把伞，准时吃到了每一粒弹出来的面包屑。","peer":27},{"id":20,"name":"诺眠","title":"最软的那一块","story":"灯罩一凉，圆纸片掉了，轻飘飘落到诺眠身边。两只蓝手从木墩背后伸来，先摸左边，再摸右边。\n诺眠把一圈白边往下一压，连苔藓也不给摸了。珀恩缩回手，在光秃秃的树桩上蜷成一团。\n过了好一会儿，诺眠掀起一角，把纸片往珀恩那边扇。再掀一角，自己也悄悄挪过去一点。等纸片落在珀恩手心，诺眠那圈最软的白边，刚好垫到了他脸底下。","peer":17},{"id":21,"name":"菲娅","title":"眨眼合照","story":"菲娅正要拍一张五只眼睛全睁着的照片。河里送来一只眼罩。莫里替他举起纸片。要挡哪只？\n第一只眨了眨。纸片才到，第二只也想试试。长手在他脸上左扑右挡。快门响了。\n洗出来的照片上，一张安静的橘脸，五只眼睛全闭着。旁边两根长胳膊还忙成一团。菲娅挑了个最大的相框，连那两只手也一起裱了进去。","peer":6},{"id":22,"name":"蒂洛","title":"中间那位","story":"草里的假眼睛看了一整夜。蒂和洛一左一右，把它托起来，夹在两颗脑袋中间。向左，三位都向左。向右，三位都向右。\n到了独木桥，两位为谁先过争了起来。照例把对方往前推，推了半天谁也没过去。\n中间那位先过去了。一粒黑草籽被吹掉，白纸片沿桥面打着滚。蒂洛争先恐后去追。桥那头，弥拉的睫毛一垂，拦住了它。","peer":14},{"id":23,"name":"欧泊","title":"认领","story":"欧泊滚进失物招领处，跟着他滚进来的还有一张橘红圆片。齐格从柜台后探出眼柄，对照墙上一张旧画像。橘色，圆脑袋，全对。\n欧泊赶紧把身子缩到木板底下。画像上只有一个小黑点，他有两只眼睛。他闭起一只。齐格也缩回一根眼柄。\n画像下露出一行小字。“寻一支掉了柄的橘子味棒冰。”欧泊走了。圆片留下，替他排队。","peer":24},{"id":24,"name":"齐格","title":"丢了半张","story":"齐格给橘红纸片开了张招领凭条。刚咬成两半，左半张丢了。只得给丢掉的半张再开一张，咔，左半张又丢了。\n咬到第九十九次，柜台底下响了个喷嚏。洛尼钻出来，两只角上各挂着一长串半张凭条。齐格挨个配好，用胶水粘成一条长长的纸龙，把圆片贴上去当眼睛。\n一阵大风。齐格仰着头，咬下第一百张凭条。寻洛尼一位。","peer":13},{"id":25,"name":"鹤岚","title":"收信人","story":"鹤岚把冠羽上的信一一分送完，嘴里还衔着一只信封。里面装着艾芮送的橘红纸花。她到了邮局，停在自己的小房门前，退回巷口，沿原路再走一遍。\n第三遍，斯尼正伸着长嘴打哈欠。她把信轻轻搁在他嘴里，飞奔回家，关上门。\n咚，咚。她等到第三下才开。斯尼举着那封信。她装出很意外的样子，头顶的白羽一根根站了起来。","peer":8},{"id":26,"name":"奈特","title":"多出来的一只眼","story":"天上那颗星，一眼没看好就往下掉。奈特想了个办法。他把费兹弄丢的圆片翻到奶白的一面，往上粘了一颗黑草籽，别进自己的毛里。\n蒂洛从左边数到右边，老觉得多了一只眼。趁他们低头再数，奈特一口气把真眼睛全闭上了。\n咚。星星掉在头顶，假眼睛飞进草里。他只好睁开一只真眼。草里也睁着一只，正好对着他。奈特盯了半天，悄悄眨一下。它连动也没动。","peer":22},{"id":27,"name":"鲁音","title":"小心轻放","story":"鲁音今天唱得很轻。最后一个音落下来，竟有蓝莓那么大。她试着用嘴衔，硬壳上立刻多了一道细纹。\n树下，露米把那张从她嘴上掉下来的圆纸片摊平。两只鸟一左一右，各叼住一边。那颗蓝粒稳稳地坐在中间。她们就这样横着往山下走。\n经过一排午睡的洞口，两只鸟同时放轻了脚。纸片上，那道裂纹悄悄张开，打了个极小的嗝。","peer":30},{"id":28,"name":"瑞德","title":"走调","story":"瑞德一声不响地送了半辈子口信。今天他想留住刚从圆纸片里漏出来的那声笑。\n他吸足气，黑缝收紧。咿。维洛齐刷刷回了头。他又试一次，咿呀。四根绿茎开始打拍子。\n他不服气，把圆片贴住黑缝，憋到浑身发颤。噗！圆片飞上草尖。他终于笑出了声。这一次维洛倒没回头，四只眼睛全忙着看那张纸往哪儿飞。","peer":2},{"id":29,"name":"沐澄","title":"眼罩","story":"沐澄戴着那片红纸游了很远。闭上露在外面的眼睛，世界就成了薄薄的橘红色，边上漏进来一小弯蓝天。再睁开眼，岸上有个橘色的家伙在看他。\n沐澄沉下去。等他再冒头，菲娅还在，四只眼闭得紧紧的，只留下一只看河。\n沐澄想了想，把纸片往岸上一送。两根眼柄都留在水面上。他想看看对方会把眼罩戴在哪一只眼上。","peer":21},{"id":30,"name":"露米","title":"回一声","story":"露米和鲁音把蓝粒送到码头。水道很窄，露米试着叫了一声。没有回音，水上只多了两圈涟漪。\n岸边的乔恩拿钓竿轻轻敲了一下木阶。隔了半拍，咚。她踩着回音跳下去一步。他又敲一下。她独自衔起包在红纸里的蓝粒，沿着一连串咚咚声往前跳。\n到了对岸，她往下一啄。好大的一声鸟鸣，震得包纸飞起来，打个旋儿，落在乔恩垂到对岸的钓线上。等那声鸣叫散了，她才试着唱了第二声。这回岸边响起了一串咚咚声。","peer":33},{"id":31,"name":"芬恩","title":"别逗我","story":"圆纸片衔得很稳。芬恩昂首走下坡，路边有一团黑毛正在追一根黑毛。大团扑过去，小根立起来，恰好插到大团头顶。两只白眼睛往上一瞧。\n芬恩赶紧背过身。费兹以为他没看见，把那根毛抖掉，又演了一遍。芬恩的嘴角往上拐了一点。圆片落地。\n费兹看一眼圆片，看看还在拼命忍笑的芬恩，郑重地把它收下了。这是今天第一笔演出费。","peer":4},{"id":32,"name":"巴洛","title":"末班船","story":"晚潮到了，巴洛张开嘴，把三位乘客一条条送进水里。终于可以吃饭了。他刚把一大块面包搁到舌头上，岸边就有谁轻轻敲他的牙。\n一张刚从水上捞起来的橘红圆票，从牙缝里递进来。巴洛叹了口气，把面包推到里边，等最后一位上船。\n伸进来一颗黄脑袋，后面是脖子，脖子，还是脖子。到了对岸，悠娜的脑袋下了船。她的身子一直在这边等着。","peer":9},{"id":33,"name":"乔恩","title":"请坐","story":"乔恩的钓线上缠着张圆纸片，风一吹，竿尖就点头。提奥经过，最上面的眼睛看见竿尖，也点点头。\n乔恩忙往旁边挪一挪。竿尖又一点，提奥又走近一步。等乔恩反应过来，他已经挪到了最后一块木板上。再一点，就得掉下去了。他赶紧把钓竿横在膝头。\n风停了。提奥正要离开，乔恩犹豫了一会儿，自己点了一下头。","peer":10},{"id":34,"name":"修伊","title":"涨潮了","story":"修伊从倒着的海景图册后面偷看伊芙。她也在看它。它把书举高一寸。那轮松松夹着的落日便在纸页间滑了一寸，沉进了天里。\n伊芙歪过头。修伊慢慢把书转正，落日又往海里沉。她倒过来看，修伊也把书倒过来。\n转到第七次，落日从书里掉出来，滚到了伊芙跟前。他们头一回看清了彼此的整张脸，两双眼睛立刻一起低了下去。","peer":7},{"id":35,"name":"金吉","title":"不上钩","story":"金吉把从天而降的圆纸片夹进线圈，当了一回浮子。浮子往下一沉，提竿，空的。又沉，又空。\n它躲到芦苇后面，探出一只眼。汐亚正仰着脸，从水底吐出一串泡泡，把浮子顶高，等它自己落下去。\n金吉把线松开，圆片自由了。汐亚不玩了。过了一会儿，竿尖被谁轻轻扯了一下。汐亚衔着那张湿漉漉的圆片，等它把线重新系上。","peer":12}];
+const LensReed=(()=>{
+ 'use strict'
+ const {PI,sin,cos,sqrt,atan2,abs,hypot,min,max,floor}=Math, TAU=PI*2
+ const paper='#fff0cb',bleach='#fff5d7',ink='#25201c',jade='#136653',
+       glade='#107762',lagoon='#0c8c71',moss='#0a493b',teal='#378f8a',
+       light='#8bc8bf',lake='#176c9e',deep='#173c72',red='#ea4532',gold='#f9ae29'
+ const sat=x=>max(0,min(1,x)), ease=x=>(x=sat(x),x*x*(3-2*x))
+ const step=(t,a,b)=>ease((t-a)/(b-a))
+ function pull(t,keys){
+  if(t<=keys[0])return keys[1]
+  for(let i=2;i<keys.length;i+=2)if(t<keys[i]){
+   const a=keys[i-1]
+   return a+(keys[i+1]-a)*step(t,keys[i-2],keys[i])
+  }
+  return keys[keys.length-1]
+ }
+ function rand(s){return ()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0)/4294967296}
+ function stroke(g,p,w,col){
+  if(p.length<4)return
+  g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1])
+  for(let j=2;j<p.length;j+=2)g.lineTo(p[j],p[j+1])
+  g.stroke()
+ }
+ function ell(x,y,a,b,start=0,end=TAU,wobble=.4,ph=0){
+  const n=max(9,Math.ceil((end-start)*(a+b)/9)),p=[]
+  for(let i=0;i<=n;i++){
+   const th=start+(end-start)*i/n
+   p.push(x+cos(th)*a+wobble*(sin(6*th+ph)+.7*cos(9*th)),y+b*sin(th)+wobble*(.6*cos(4*th)+sin(7*th+ph)))
+  }
+  return p
+ }
+ function q(x,y,u,v,a,b,n=16){
+  const p=[]
+  for(let i=0;i<=n;i++){
+   const t=i/n,k=1-t
+   p.push(k*k*x+2*k*t*u+t*t*a,k*k*y+2*k*t*v+t*t*b)
+  }
+  return p
+ }
+ function shape(p){
+  const s=new Path2D();s.moveTo(p[0],p[1])
+  for(let j=2;j<p.length;j+=2)s.lineTo(p[j],p[j+1])
+  s.closePath();return s
+ }
+ function layer(w,h,render){
+  const b=document.createElement('canvas')
+  b.width=1.5*w;b.height=1.5*h
+  const g=b.getContext('2d')
+  g.scale(1.5,1.5);g.lineJoin='round';g.lineCap='round';render(g)
+  // Flush the many dry strokes once during make(), before the first exposure.
+  g.getImageData(0,0,1,1)
+  return (ctx,x=0,y=0)=>ctx.drawImage(b,x,y,w,h)
+ }
+ // Several lopsided contours with little dry skips along the edge.
+ function scuff(g,p,w,col,r,grain=.6,closed=false){
+  if(closed)p=p.concat(p[0],p[1])
+  const path=[]
+  for(let j=0;j<p.length-2;j+=2){
+   const dx=p[j+2]-p[j],dy=p[j+3]-p[j+1],nn=max(1,Math.round(hypot(dx,dy)/3))
+   for(let i=0;i<nn;i++)path.push(p[j]+dx*i/nn+grain*(r()*2-1),p[j+1]+dy*i/nn+grain*(r()*2-1))
+  }
+  path.push(...p.slice(-2))
+  stroke(g,path,w*.71,col)
+  for(let i=0;i<path.length-2;i+=2){
+   const dx=(r()-.5)*w*.95,dy=(r()-.5)*w*.95,b=min(path.length-2,i+2*(1+floor(r()*5)))
+   stroke(g,[path[i]+dx,path[i+1]+dy,path[b]+dx*.7,path[b+1]+dy*.7],w*(.13+r()*.47),col)
+  }
+ }
+ // Edge, side, then point of crayon travel parallel to the local stroke.
+ function wax(g,p,base,a,b,ang,r,dose=.052,border=0,edge=ink){
+  const s=shape(p)
+  let x=1e4,y=1e4,u=-1e4,v=-1e4
+  for(let j=0;j<p.length;j+=2){x=min(x,p[j]);y=min(y,p[j+1]);u=max(u,p[j]);v=max(v,p[j+1])}
+  g.fillStyle=base;g.fill(s)
+  g.save();g.clip(s)
+  for(let layer=0;layer<3;layer++){
+   const count=dose*(u-x)*(v-y)*[.08,.29,1][layer],sz=[64,24,7][layer]
+   g.lineCap=layer===0?'round':'butt'
+   for(let i=0;i<count;i++){
+    const A=ang+(r()-.5)*.4,l=sz*(.18+r()**1.65),px=x+r()*(u-x),py=y+r()*(v-y),dx=l*cos(A),dy=l*sin(A)
+    const w=layer===0?3+r()*6:layer===1?.6+2*r():.45+r()*1.2
+    const col=layer<2?(r()>.5?a:b):(r()<.48?paper:r()<.4?a:b)
+    g.globalAlpha=layer===0?.55:layer===1?.72:.9
+    stroke(g,[px-dx,py-dy,px+r()-.5,py+r()-.5,px+dx*.35,py+dy*.35],w,col)
+   }
+  }
+  g.restore()
+  if(border)scuff(g,p,border,edge,r,.9,true)
+ }
+ function paperGround(g,r){
+  g.fillStyle=paper;g.fillRect(0,0,960,720)
+  for(let i=0;i<17500;i++){
+   const x=r()*960,y=r()*280
+   g.fillStyle=r()<.66?'#cc93481d':'#fff8eeb0';g.fillRect(x,y,r()*1.6+.45,r()*1.7+.5)
+  }
+  for(let i=0;i<650;i++){
+   const x=r()*1070-70,y=330*r()-20
+   if(y>239||r()<y/365)continue
+   const L=6+r()*54
+   const angle=-.63+r()*.2
+   for(let n=0;n<3;n++){
+    const p=x+10*r(),q=y+5*r()
+    stroke(g,[p,q,p+L*cos(angle)*.68,q+L*sin(angle)*.71,p+L*cos(angle),q+L*sin(angle)],.6+r()*1.5,n?'#f2b53e7b':'#ffd0526d')
+   }
+   for(let k=0;k<14;k++){
+    const p=x+r()*L,q=y-(p-x)*.63+r()*10
+    stroke(g,[p,q,p+5*r(),q-3*r()],.5+r(),k%3?'#ffefca':'#d9942846')
+   }
+  }
+ }
+ function reed(g,x,y,u,v,l,h,w,a,b,r){
+  const p=q(x,y,u,v,l,h,22)
+  for(let j=0;j<24;j++){
+   const t=(r()-.5)*w,st=[]
+   for(let i=0;i<p.length;i+=2){
+    const k=1.15-i/(p.length-2)
+    st.push(p[i]+t*k+(r()-.5)*2,p[i+1]+(r()-.5)*2)
+   }
+   stroke(g,st,.7+r()*2.4,j%6===0?b:a)
+  }
+  for(let j=0;j<28;j++){
+   const t=(r()-.5)*w*1.3,start=floor(r()*22),st=[],end=min(23,start+2+floor(4*r()))
+   for(let i=start;i<end;i++){
+    const k=1.04-i/22
+    st.push(p[i*2]+t*k+(r()-.5)*2,p[i*2+1]+(r()-.5)*3)
+   }
+   stroke(g,st,.5+r()*1.2,j%3?b:paper)
+  }
+ }
+ function clump(g,x,y,size,bias,n,colors,r){
+  for(let i=0;i<n;i++){
+   const a=colors[floor(r()*colors.length)],b=colors[floor(r()*colors.length)]
+   const h=size*(.42+r()*.55),s=x+(r()-.5)*size*.67,l=(r()-.5+bias)*size
+   reed(g,s,y+10,s+l*.38,y-h*1.15,s+l,y-h*(1-abs(l/size)*.64),.072*size*(1+r()),a,b,r)
+  }
+ }
+ function stalk(seed,dir){
+  return layer(148,330,g=>{
+   const r=rand(seed),foot=[59,106,56,191,57,325,90,325,89,194,91,101]
+   wax(g,foot,jade,lagoon,moss,1.56,r,.076)
+   scuff(g,[56,116,56,196,57,325],4,moss,r)
+   scuff(g,[83,130,83,191,85,226],2,'#79b564',r)
+   scuff(g,[61,149,62,195],2,glade,r)
+   const rim=ell(74,67,55,56,0,TAU,1.02,dir)
+   wax(g,rim,moss,jade,glade,2.15,r,.093,3,moss)
+   scuff(g,ell(74,67,53,52,.45,2.93,.88),6,jade,r)
+   scuff(g,ell(74,67,55,53,2.82,5.7,.78),2,moss,r)
+   wax(g,ell(74,67,42,42,0,TAU,.95,dir),paper,bleach,'#ffe9c1',2.4,r,.033,3.7,moss)
+   for(let i=0;i<50;i++){
+    const a=r()*TAU,h=46+r()*9,x=74+h*cos(a),y=67+h*sin(a)
+    stroke(g,[x,y,x-6*r()*sin(a),y+6*r()*cos(a)],.72+r(),i%4?glade:paper)
+   }
+  })
+ }
+ function pupil(seed){
+  return layer(38,38,g=>{
+   const r=rand(seed)
+   wax(g,ell(19,19,14,14,0,TAU,.5),ink,'#241f19','#33291e',1.9,r,.044,2.3,ink)
+  })
+ }
+ function head(){
+  return layer(412,350,g=>{
+   const r=rand(6317)
+   const body=[...q(33,37,34,11,62,18),...q(62,18,192,39,253,78),...q(253,78,369,135,399,315),
+               390,343,146,342,...q(146,342,120,235,35,185),...q(35,185,2,165,19,150),
+               ...q(19,150,24,143,42,149),...q(42,149,81,155,120,170),...q(120,170,32,77,33,37)]
+   scuff(g,body,14,paper,r,.78,true)
+   wax(g,body,glade,lagoon,jade,1.0,r,.069,7)
+   g.save();g.clip(shape(body))
+   for(const [x,y,w,h]of [[303,121,61,63],[251,92,59,63],[196,68,57,66],
+                          [309,186,58,66],[259,158,54,66],[210,143,55,65],[153,132,55,68],
+                          [316,257,60,59],[262,225,61,66],[207,211,59,62],[154,198,56,71]]){
+    const m=[...q(x,y+h*.7,x+w*.42,y+h*1.21,x+w*.83,y+h*.87),...q(x+w*.83,y+h*.87,x+1.18*w,y+.67*h,x+.74*w,y+.23*h)]
+    scuff(g,m.map((x,j)=>j%2?x+4:x+3),10,moss,r,.8)
+    scuff(g,m,8,paper,r,.8)
+    for(let i=0;i<13;i++){
+     const u=x+w*(.12+r()*.54),v=y+h*(.1+r()*.37)
+     stroke(g,[u,v,u+3+r()*9,v+r()*13+8],1.2+r()*2.3,i%4?jade:i%2?paper:moss)
+    }
+   }
+   scuff(g,[46,25,101,36,162,55],9,paper,r)
+   scuff(g,[218,64,261,87,292,105],5,paper,r)
+   scuff(g,[70,48,104,74,125,105],5,jade,r)
+   const lips=[...q(39,32,61,32,94,81),...q(94,81,122,121,125,168),...q(125,168,120,175,111,171),...q(111,171,42,145,20,154)]
+   scuff(g,lips,16,paper,r)
+   const mouth=[...q(36,42,33,11,71,55),...q(71,55,104,92,120,164),...q(120,164,94,157,76,154), ...q(76,154,37,75,36,42)]
+   wax(g,mouth,'#c43629',red,'#ad2819',1.16,r,.069,6)
+   scuff(g,[49,48,57,64,63,76],2,ink,r)
+   scuff(g,[73,82,87,111,92,133],2.6,ink,r)
+   scuff(g,[64,60,72,68,81,82],3,ink,r)
+   scuff(g,[56,77,67,103,69,117],3,'#ff7740',r)
+   scuff(g,[84,133,97,131,107,147],3,ink,r)
+   wax(g,[74,151,83,142,100,142,112,128,120,164],ink,ink,'#412120',.8,r,.042,3)
+   const jaw=[...q(16,159,17,143,43,149),...q(43,149,84,158,114,167)]
+   scuff(g,jaw.map((x,j)=>j%2?x+5:x),11,paper,r)
+   scuff(g,jaw,5.6,ink,r)
+   scuff(g,[20,168,67,205,100,244,130,293],4,paper,r)
+   for(const [x,y,w,h] of [[93,45,4,2],[105,50,7,4]]){
+    wax(g,ell(x,y,w,h),ink,ink,ink,1.0,r,.06,2.4)
+   }
+   wax(g,ell(158,95,34,35,0,TAU,.83),paper,bleach,'#ffe9c3',-.4,r,.038,5)
+   scuff(g,ell(158,95,36,35,-1.2,1.98),4,ink,r)
+   g.restore()
+  })
+ }
+ // The surface cuts the drawings. Broken mirror marks stay below that cut.
+ return {rand,stroke,ell,q,shape,layer,scuff,wax,clump,reed,stalk,pupil,head}})();
+;
+const LensBlink=(()=>{
+  const pi=Math.PI,tau=pi*2,{sin,cos,hypot}=Math
+  const ink='#231d1b',cream='#ffedc8',ocher='#ff8610',sea='#154881',pine='#186956',vermilion='#d73627',skin='#ff7963'
+  const clamp=t=>Math.min(1,Math.max(0,t)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
+  const tween=(x,a,b)=>smooth((x-a)/(b-a))
+  function at(t,A){let i=0;while(i<A.length&&A[i][0]<t)i++;if(i===0)return A[0].slice(1)
+    if(i>=A.length)return A[A.length-1].slice(1)
+    return A[i].slice(1).map((v,j)=>A[i-1][j+1]+(v-A[i-1][j+1])*tween(t,A[i-1][0],A[i][0]))
+  }
+  const range=(t,a,b,c,d)=>tween(t,a,b)*(1-tween(t,c,d))
+  function rng(n){return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
+  function plate(w,h,fn){
+    const el=document.createElement('canvas');el.width=w*1.5;el.height=h*1.5
+    const c=el.getContext('2d');c.scale(1.5,1.5);c.lineCap='round';c.lineJoin='round';fn(c)
+    return (ctx,x=0,y=0)=>ctx.drawImage(el,x,y,w,h)
+  }
+  function mark(c,x,y,X,Y,color,w){
+    c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=w;c.stroke()
+  }
+  function oil(c,path,base,dark,light,x,y,w,h,angle,seed=199,pressure=1){
+    const r=rng(seed),u=cos(angle),v=sin(angle)
+    c.save();c.fillStyle=base;c.fill(path);c.clip(path)
+    const area=w*h
+    for(let i=0;i<area*.0021;i++){
+      const a=x+w*r(),b=y+h*r(),l=10+r()*60,dx=u*l+5*r(),dy=v*l-5*r()
+      c.globalAlpha=.095+.35*r()
+      mark(c,a,b,a+dx,b+dy,r()>.55?dark:light,1+r()*6)
+      c.globalAlpha=.25;mark(c,a+2,b,a+dx+1,b+dy,light,1.2)
+    }
+    for(let i=0;i<area*.018*pressure;i++){
+      let a=x+w*r(),b=y+h*r(),l=1.2+r()**2*25,dx=(u+r()*.22-.11)*l,dy=(v+r()*.2-.1)*l
+      c.globalAlpha=.28+r()*.62
+      mark(c,a,b,a+dx,b+dy,r()<.2?dark:r()>.68?light:base,.65+r()*1.45)
+    }
+    for(let i=0;i<area*.042*pressure;i++){
+      const a=x+w*r(),b=y+h*r(),l=r()**2*6+.28
+      c.globalAlpha=.26+r()*.72
+      mark(c,a,b,a+u*l+r()-.5,b+v*l+r()-.5,cream,.4+1.32*r())
+    }
+    c.restore()
+  }
+  function black(c,p,w=4,col=ink){
+    c.save();c.strokeStyle=col;c.lineJoin=c.lineCap='round';c.lineWidth=w;c.stroke(p)
+    c.translate(1.4,-.9);c.setLineDash([8.3,3.2,5,2.1,12,5]);c.lineWidth=w*.45;c.stroke(p)
+    c.translate(-2.9,2.1);c.setLineDash([3.5,4.2,8,3.2]);c.lineWidth=w*.35;c.stroke(p)
+    c.restore()
+  }
+  function ring(x,y,a,b,n=.8){
+    const p=new Path2D()
+    for(let i=0;i<=72;i++){const t=tau*i/72,u=n*(sin(t*15)*.5+cos(9*t)*.34+cos(4*t+1)*.8)
+      p.lineTo(x+(a+u)*cos(t),y+(b+u)*sin(t))}
+    p.closePath();return p
+  }
+  function body(c){
+    let p=new Path2D('M21 670 C23 514 9 355 57 182 Q76 113 119 72 Q189 9 282 20 Q367 20 408 56 Q481 112 495 227 Q536 366 559 669 Z')
+    oil(c,p,ocher,'#d8590a','#ffb41b',5,9,565,672,-1.27,101,1.34)
+    black(c,p,5.3)
+    const r=rng(884)
+    c.save();c.clip(p)
+    for(let i=0;i<900;i++){
+      let x=r()*543,y=r()*642,X=x+(285-x)*r()*.09,Y=y-34*r()
+      mark(c,x,y,X,Y,r()<.63?'#c95b0c99':'#ffd36bba',.7+1.5*r())
+    }
+    c.restore()
+    for(let i=0;i<80;i++){
+      let a=r()*1.95+.69,x=270+185*cos(a),y=170-151*sin(a)
+      if(!c.isPointInPath(p,1.5*x,1.5*y))continue
+      mark(c,x,y,x+5+r()*7,y-7-r()*8,r()<.78?'#e87b07':'#351c0f',.8+1*r())
+    }
+  }
+  const eyes=[[202,190,49,47],[323,192,48,47],[144,313,48,49],[269,316,51,48],[381,310,36,39]]
+  function eye(c,x,y,a,b,angle,amount,lookX,lookY,tilt=0){
+    c.save();c.translate(x,y);c.rotate(tilt)
+    const p=ring(0,0,a,b,1.22);c.fillStyle=cream;c.fill(p);black(c,p,4.2)
+    c.save();c.clip(p)
+    let d=amount>.86?0:1
+    if(d){
+      c.save();c.translate((a*.654)*lookX,(b*.654)*lookY)
+      c.scale(1,Math.max(.18,1-amount))
+      c.fillStyle=ink;c.fill(ring(0,0,a*.335,b*.355,1.15));c.restore()
+    }
+    if(amount>0){
+      const z=new Path2D();z.moveTo(-a-3,-b-6);z.lineTo(a+4,-b-6);z.lineTo(a+4,-b+2*b*amount);z.quadraticCurveTo(0,-b+2*b*amount+8,-a-3,-b+2*b*amount);z.closePath()
+      c.fillStyle=cream;c.fill(z)
+      if(amount>.47){
+        const k=new Path2D();k.moveTo(-a*.63,0);k.bezierCurveTo(-a*.45,b*.46,a*.42,b*.56,a*.61,-2);black(c,k,4.7)
+      }
+    }
+    c.restore();c.restore()
+  }
+
+  function held(c){
+    const paper=new Path2D('M17 20C23 -12 36 -30 63 -40 Q92 -48 118 -30 Q92 -6 125 1 Q136 2 141 -5 C158 27 146 67 123 81 Q98 107 65 94 Q8 78 17 20Z')
+    oil(c,paper,vermilion,'#b4231e','#fd6841',11,-43,156,153,-.87,159,1.27);black(c,paper,3.6)
+    // A tiny return of the pale reverse and a scored fold give the ticket a paper edge.
+    c.save();c.clip(paper)
+    const corner=new Path2D('M22 -7 L63 -41 L50 -6 L22 -7Z')
+    oil(c,corner,cream,'#e7b27b','#fff2cc',18,-42,48,40,.78,771,.45)
+    black(c,corner,2.1)
+    for(let j=0;j<9;j++){let x=53+j*9;mark(c,x,-4+j*6,x+5,-1+j*6,'#ffcb858a',2)}
+    c.restore()
+    const thumb=new Path2D('M24 88 Q18 69 22 55 Q27 28 45 39 Q59 44 58 66 Q61 89 50 106')
+    oil(c,thumb,skin,'#d7634b','#fba083',16,37,48,74,-1.33,531)
+    const crease=new Path2D('M22 62 Q25 28 45 39 Q59 44 58 66 Q61 89 50 106')
+    black(c,crease,4.2)
+  }
+  function arm(c,x,y,ang,end,brush,seed,phase){
+    // The forearm and the hand share a single outer contour.
+    const u=cos(ang),v=sin(ang),ox=-7,oy=120,ax=x+ox*u-v*oy,ay=y+ox*v+u*oy
+    if(ax>1090)return
+    const len=Math.max(64,Math.min(163,(1040-ax)*.6))
+    const bx=ax-len*v,by=ay+len*u,dx=Math.max(1050,ax+101),dy=end,cx=Math.max(880,bx+36),cy=end+17
+    const cubic=(t,a,b,g,l)=>a*(1-t)**3+3*b*t*(1-t)**2+3*g*t**2*(1-t)+l*t**3
+    const r=rng(seed),flank=[],second=[]
+    c.save();c.translate(x,y);c.rotate(ang)
+    const inverse=(a,b)=>[(a-x)*u+(b-y)*v,(b-y)*u-(a-x)*v]
+    for(let k=0;k<=42;k++){
+      let t=k/42,a=cubic(t,ax,bx,cx,dx),b=cubic(t,ay,by,cy,dy)
+      let A=cubic(t+.001,ax,bx,cx,dx)-a,B=cubic(t+.001,ay,by,cy,dy)-b,h=hypot(A,B)||1,w=41+t*4
+      flank.push(inverse(a+B/h*w,b-A/h*w));second.push(inverse(a-B/h*w,b+A/h*w))
+    }
+    const path=new Path2D(brush?'M-48 120 Q-48 98 -54 75 Q-61 29 -44 21 Q-35 19 -25 31 Q-6 2 3 -18 Q14 -34 23 -25 Q34 -18 26 7 Q39 -4 49 3 Q62 14 47 43 Q65 32 71 48 Q80 75 47 96 Q34 106 34 120':'M-48 120 Q-48 95 -66 75 Q-88 55 -91 42 Q-93 25 -79 23 Q-62 23 -47 46 Q-78 -13 -71 -24 Q-64 -37 -51 -33 Q-40 -29 -18 28 Q-30 -33 -19 -43 Q-3 -55 8 -39 Q15 -30 13 23 Q29 -24 38 -26 Q64 -30 61 -4 Q56 21 47 63 Q43 88 34 120')
+    for(let i=1;i<=42;i++)path.lineTo(...flank[i])
+    for(let i=42;i>=0;i--)path.lineTo(...second[i])
+    path.closePath()
+    c.fillStyle=skin;c.fill(path);black(c,path,4.25)
+    c.save();c.clip(path)
+    for(let i=0;i<930;i++){
+     let a=r()*168-93,b=r()*163-51
+     mark(c,a,b,a+.8+r()*1.6,b+r()**2*14,r()<.32?'#fff0cab0':r()<.5?'#dc553d8a':'#ff9b7fc4',.6+r()*1.6)
+    }
+    const n=366+(dx-ax)*3.01
+    for(let i=0;i<n;i++){
+      const j=Math.floor(r()*42),t=r(),t2=r(),start=flank[j],back=second[j]
+      const X=(flank[j+1][0]-start[0])*(1-t)+(second[j+1][0]-back[0])*t,Y=(flank[j+1][1]-start[1])*(1-t)+(second[j+1][1]-back[1])*t
+      const a=start[0]+t*(back[0]-start[0])+X*t2,b=start[1]+t*(back[1]-start[1])+Y*t2
+      const sz=(1+14*r()**2)/Math.max(.8,hypot(X,Y))
+      mark(c,a,b,a+X*sz+r()-.5,b+Y*sz+r()-.5,r()<.39?'#ffedc8b0':r()<.6?'#d34f3e7b':'#ffac929c',.63+r()*1.68)
+    }
+    c.restore()
+    if(brush)brush(c,-79,-78)
+    c.restore()
+  }
+  function leaf(c){const paper=new Path2D('M17 20C23 -12 36 -30 63 -40 Q92 -48 118 -30 Q92 -6 125 1 Q136 2 141 -5 C158 27 146 67 123 81 Q98 107 65 94 Q8 78 17 20Z')
+    oil(c,paper,vermilion,'#b4231e','#fd6841',11,-43,156,153,-.87,159,1.27);black(c,paper,3.6)
+    // A tiny return of the pale reverse and a scored fold give the ticket a paper edge.
+    c.save();c.clip(paper)
+    const corner=new Path2D('M22 -7 L63 -41 L50 -6 L22 -7Z')
+    oil(c,corner,cream,'#e7b27b','#fff2cc',18,-42,48,40,.78,771,.45)
+    black(c,corner,2.1)
+    for(let j=0;j<9;j++){let x=53+j*9;mark(c,x,-4+j*6,x+5,-1+j*6,'#ffcb858a',2)}
+    c.restore()
+    } return {body,eye,eyes,plate,held,arm,leaf}})();
+;
+const TwoViews=(()=>{
+ const {rand,stroke,ell,q,shape,layer,scuff,wax,clump,reed,stalk,pupil,head}=LensReed
+ const {cos,sin,atan2,PI,max,min,hypot}=Math,ta=PI*2
+ const cream='#ffefcd',sun='#f3a71e',ink='#242021',pine='#0d584a',river='#175884',night='#123660',moss='#0b403b'
+ const sat=t=>min(1,max(0,t)),ease=t=>(t=sat(t),t*t*(3-2*t)),k=(t,a,b)=>ease((t-a)/(b-a)),lerp=(a,b,v)=>a*(1-v)+b*v
+ const cut=(c,x,y,w,h)=>{c.beginPath();c.rect(x,y,w,h);c.clip()}
+ function place(c,x,y,r,a,fn){c.save();c.translate(x,y);if(a)c.rotate(a);c.scale(r,r);fn(c);c.restore()}
+ const H=1012,W=960,level=456
+ const eyePos=[[191,230],[418,256]],wet=[624,664]
+ const xat=(i,y)=>eyePos[i][0]+((i===0?218:385)-eyePos[i][0])*sat((y-eyePos[i][1])/(wet[i]-eyePos[i][1]))
+ const ocular=LensBlink.eyes.map(([x,y,w,h])=>[61+x*1.58,47+y*1.58,w*1.58,h*1.58])
+ function paper(c,r,s){
+  c.fillStyle=cream;c.fillRect(0,0,W,H)
+  for(let i=0;i<1800;i++){
+   const x=-65+r()*1060,y=r()*470
+   if(y>365*r()+28)continue
+   const n=3+r()*72
+   for(let j=0;j<3;j++){
+    const p=x+r()*8,o=y+r()*22
+    stroke(c,[p,o,p+n*.54,o-.28*n,p+n,o-.59*n],.65+r()*2.7,j?'#dda8364d':'#f8b91b8f')
+   }
+   for(let j=0;j<9;j++){
+    const h=r()*n,w=x+h,o=y-h*.6+r()*13
+    stroke(c,[w,o,w+9*r(),o-4*r()],1.2*r()+.5,j%3?cream:'#fff6dd')
+   }
+  }
+  for(let i=0;i<11500;i++){
+   c.fillStyle=i%4?'#e2a05924':'#fffcf6b2';c.fillRect(W*r(),r()*400,1.4,1.6)
+  }
+  const horizon=[-15,344,116,343,251,345,361,344,527,337,697,339,920,332,973,332]
+  for(let i=0;i<9;i++)
+   clump(c,52+i*115,346-1.3*i,(i===0||i===8?137:27)+r()*52,r()-.4,8,['#418974','#74996e','#2e7864'],r)
+  scuff(c,horizon,7,pine,r,.9)
+  wax(c,[...horizon,970,473,-10,490],'#247b93',river,'#438f98',-.14,r,.028)
+  for(let i=0;i<149;i++){
+   const x=W*r(),y=347+122*r(),n=8+r()*98
+   stroke(c,[x,y,x+n*.45,y-.6,x+n,y-r()*2],1.6+r()*6,i%3?cream:'#f3ba55')
+  }
+  if(s)clump(c,-30,400,302,.23,18,[pine,'#12735b','#896d31'],r)
+ }
+ function lower(c,y0,s){
+  const r=rand(s),col=[night,river,'#1b5289','#105992','#176385','#194778']
+  c.save();cut(c,0,y0,W,H-y0)
+  c.fillStyle=river;c.fillRect(0,0,W,H)
+  for(let j=0;j<3300;j++){
+   const y=r()*(H-y0+125)+y0-48,x=r()*1150-163,n=r()**2*170+27
+   const a=-(.34+.4*r()),dx=cos(a)*n,dy=sin(a)*n
+   const tone=col[Math.floor(r()*6)]
+   for(let i=0;i<4;i++){
+    const px=x+7*r(),py=y+14*r(),a=px+dx,b=py+dy
+    stroke(c,[px,py,lerp(px,a,.55),lerp(py,b,.52),a,b],r()*7+2,i===1&&r()<.18?'#237d99':tone)
+   }
+   for(let i=0;i<33;i++){
+    const d=r(),px=x+dx*d,py=y+dy*d+r()*13,h=2+r()**1.7*15
+    stroke(c,[px,py,px+h*cos(a),py+h*sin(a)],.44+r()*1.2,i%7?i%3?'#377f9e':tone:i===7?cream:'#8fc9c4')
+   }
+  }
+  for(let i=0;i<70;i++){
+   const x=r()*1010-54,y=y0+4+r()**2*50,n=28+r()*127
+   scuff(c,[x,y,x+n*.48,y-2,x+n,y-r()*4],1+r()*7,i%3?i%2?'#64a9ac':'#1f81a7':cream,r,.67)
+  }
+  c.restore()
+ }
+ function rim(c,y,t){
+  const r=rand(14)
+  for(let i=0;i<44;i++){
+   const x=r()*1040-62,u=y+r()*15-6+3*sin(t*1.9+r()*7),w=19+r()**1.2*107
+   stroke(c,[x,u,x+w*.57,u-2,x+w,u+.4],1+5*r(),i%7?cream:night)
+  }
+  const d=rand(53+Math.floor(t*7)%4)
+  for(let i=0;i<92;i++){
+   const x=d()*W,v=d()*23+y-9
+   stroke(c,[x,v,x+14*d()+.9,v-.3],.46+1.3*d(),i%4?cream:pine)
+  }
+ }
+ function slat(c,x,y,w,h,r){
+  const p=[x,y,x+w*.42,y-5,x+w,y-8,x+w,y+h-4,x+3,y+h]
+  wax(c,p,'#cf8535','#f7b54a','#b75826',-.022,r,.06,6,ink)
+  for(let i=0;i<9;i++){
+   const u=x+4+w*.32*r(),v=y+r()*(h-12)+5
+   stroke(c,[u,v,u+w*.29,v-3,u+w*.53,v-2],.8+r()*2.8,i%4?'#8a3d26':cream)
+  }
+  for(let a=0;a<2;a++)scuff(c,ell(x+(a?w-42:36),y+h*.39,5,5),4,ink,r)
+ }
+ function props(){
+   const land=layer(W,H,c=>{paper(c,rand(34),false);lower(c,level,91)})
+   const pier=layer(W,H,c=>{
+    const r=rand(8439)
+    for(let x of [641,870]){
+     wax(c,[x,360,x+48,370,x+41,493,x+6,491],'#8e492f','#74413b','#de903f',1.57,r,.062,6)
+     for(let j=0;j<14;j++){
+      const xx=x+r()*56-9,yy=level+r()*65
+      scuff(c,[xx,yy,xx+24,yy-2],1+r()*6,j%3?night:cream,r)
+     }
+    }
+    slat(c,561,370,460,54,r)
+    c.save();c.scale(.57,1);clump(c,-18,446,404,-.03,18,[pine,'#2e7652','#177a62',moss],r);c.restore()
+    for(let [x,y] of [[59,145],[85,91]]){
+     scuff(c,q(x-32,448,x-7,y+27,x,y),8,pine,r)
+     wax(c,ell(x,y,12,48),'#b65a29','#d38436','#8c452a',1.58,r,.13,3)
+    }
+    clump(c,953,487,95,-.35,12,['#308975',moss,pine],r)
+    clump(c,6,1030,339,.09,18,[night,'#34777d','#30788d',moss],r)
+   })
+   const front=layer(W,H,c=>{
+    const r=rand(203)
+    clump(c,13,1040,177,.45,15,[pine,'#2d956c',moss],r)
+    clump(c,949,1054,253,-.27,17,[moss,pine,'#289273',night],r)
+   })
+   const coat=LensBlink.plate(585,692,LensBlink.body)
+   const glove=LensBlink.plate(174,214,c=>{c.translate(0,48);LensBlink.held(c)})
+   const leaf=LensBlink.plate(174,214,c=>{c.translate(0,48);LensBlink.leaf(c)})
+   const stalks=[stalk(72,-1),stalk(51,1)],dot=pupil(174),fish=head()
+   const jade=layer(640,267,c=>{
+    const r=rand(847)
+    const shape=[...q(20,303,47,85,209,34),...q(209,34,370,-21,484,88),...q(484,88,531,141,575,312)]
+    wax(c,shape,'#136d5a','#1b7c65','#0f5e56',-1.1,r,.055,7,pine)
+    for(let i=0;i<2300;i++){
+     const a=r()*2.57+.2,f=r()*.93+.26
+     const x=307+213*cos(a)*f,y=290-213*sin(a)*f
+     if(y<38)continue
+     stroke(c,[x,y,x-6-16*r(),y+10+32*r()],1.2+r()*6,i%9?i%4?'#177462':'#0b5752':cream)
+    }
+   })
+   return {land,pier,front,coat,glove,leaf,stalks,dot,fish,jade}
+ }
+ function make(){
+  const a=props()
+  function small(c,x,y,s,tilt,tx,ty,t){
+   place(c,x,y,s,tilt,g=>{
+    a.fish(g);a.dot(g,139+tx*17,76+ty*18)
+    const r=rand(614+Math.floor(t*8)%5)
+    for(let i=0;i<134;i++){
+     const xx=140+r()*225,yy=68+r()*214
+     if(yy<xx*.73-17||yy>xx*.7+87)continue
+     stroke(g,[xx,yy,xx+2,yy+6*r()],.7+r(),i%4?pine:cream)
+    }
+   })
+  }
+  function orange(c,x,y,s,tx,ty,t,shut,which=-1,blink=0){
+   place(c,x,y,s,0,g=>{
+    a.coat(g)
+    const r=rand(47+Math.floor(t*7)%5)
+    for(let i=0;i<333;i++){
+     const x=80+385*r(),y=125+r()*420
+     if(y<150&&(x<120||x>436))continue
+     stroke(g,[x,y,x+2,y-7*r()],.45+r(),i%4?'#ec7a16':cream)
+    }
+    LensBlink.eyes.forEach(([cx,cy,w,h],i)=>{
+     let dx=(tx-x)/s-cx,dy=(ty-y)/s-cy,d=max(hypot(dx,dy),63)
+     const lid=i===which?blink:shut
+     LensBlink.eye(g,cx,cy,w,h,0,lid>.46?1:lid,dx/d,dy/d)
+    })
+   })
+  }
+  function ripple(c,x,y,w,p){
+   if(w<1)return
+   const r=rand(6)
+   for(let i=0;i<3;i++){
+    const a=i*2.13+.22*p
+    scuff(c,ell(x,y,w,w*.14,a,a+1.65),2+2*i,cream,r)
+   }
+  }
+  function air(c,x,y,z,t,j){
+   if(z<2)return
+   c.save();c.translate(x,y)
+   const r=rand(351+j),n=ta*(.5+sin(t)*.11)
+   const p=ell(0,0,z,z*(1+.033*cos(t*4)),0,ta,.78)
+   c.fillStyle='#90ddda48';c.fill(shape(p))
+   scuff(c,p,max(1.6,z*.062),cream,r,.77)
+   scuff(c,ell(0,0,z*.8,z*.79,3.91,4.65),max(2.4,z*.124),cream,r)
+   scuff(c,ell(0,0,z*.9,z*.9,n+.73,n+1.1),max(1.3,z*.046),'#81c4c1',r)
+   c.restore()
+  }
+  function patch(c,x,y,theta,sz){
+    place(c,x,y,sz,theta,g=>a.leaf(g,-81,-75))
+  }
+  function stem(c,i,y,t,closed,atn=false){
+   const x=xat(i,y),xx=i===0?224:378,yy=859,r=rand(111+i)
+   const lin=q(x,y+41,(x+xx)*.5+(i===1?4:-13),(y+yy)*.5,xx,yy,24)
+   for(let j=0;j<58;j++){
+    let d=r()*36-18
+    stroke(c,lin.map((u,n)=>n%2?u:u+d+r()*1.8),2+r()*4.1,j===0?moss:j%3===0?'#147861':pine)
+   }
+   scuff(c,lin.map((u,n)=>n%2?u:u-19.1),3,moss,r,.45)
+   const v=rand(682+Math.floor(8*t)%3)
+   for(let j=0;j<143;j++){
+    const u=r(),s=(xx-x)*u+x+(r()-.5)*27-(i?0:7)*sin(PI*u),h=y+57+u*(yy-y-57)
+    stroke(c,[s,h,s+r()*2-2,h+r()*19],.65+v(),j%6?'#238767':cream)
+   }
+   c.save();cut(c,x-101,y-101,202,177)
+   place(c,x,y,1.34,0,g=>{
+    a.stalks[i](g,-74,-67)
+    if(closed>.02){
+      g.save();g.beginPath();g.arc(0,0,40,0,ta);g.clip()
+      a.dot(g,-2,-19+(y<level?3:-9))
+      g.fillStyle=cream;g.fillRect(-45,-45,90,closed>.61?91:closed*91)
+      if(closed>.61)scuff(g,q(-25,-3,0,32,24,-2),5,ink,r)
+      g.restore()
+    }else a.dot(g,-1,-19+(atn?-13:y<level?3:-9))
+    for(let j=0;j<51;j++){
+     const a=v()*ta,d=45+8*v()
+     stroke(g,[cos(a)*d,sin(a)*d,cos(a+.075)*d,sin(a+.075)*d],.87,j%4?pine:cream)
+    }
+   })
+   c.restore()
+   return [x,y]
+  }
+  function room(c,t,Y,pop=-1,action=-1,io=-1){
+   const [u,v]=Y,post=action>=0
+   const op=post?k(action,0,.35)*(1-k(action,5.17,5.57)):0
+   const ride=post?k(action,5.87,6.76):0
+   const lean=post?k(action,5.07,5.81):0
+   const y=[lerp(u,226,lean)-sin(PI*ride)*15,lerp(v,268,lean)]
+   const fx=xat(1,y[1]),who=y[1]<level?1:0,near=sat((level+70-y[1])/140)
+   c.save();c.lineCap=c.lineJoin='round';a.land(c)
+   c.save();cut(c,0,0,W,383)
+   orange(c,575,41+21*(1-near),.63,fx,y[1],t,post?max(k(action,.15,.52),near*.5):min(1,1-near+.02),3,k(t%6,4.9,5)*(1-k(t%6,5.05,5.25)))
+   c.restore()
+   a.pier(c)
+   small(c,601,640+54*near+17*lean,1.13,-.029+.047*(1-near),-.88,-.49,t)
+   const b=(t+.2)%3.3
+   if(b<2.5&&!post&&who===0){
+    const d=b/2.5,x=630-117*d+5*sin(d*9)
+    air(c,x,759-294*d,29*k(d,0,.19)*(1-k(d,.91,1)),t,1)
+   }
+   const xy=stem(c,0,y[0],t,0,post)
+   stem(c,1,y[1],t,op,post)
+   a.jade(c,0,768)
+   const r=rand(4783+Math.floor(7*t)%4)
+   for(let j=0;j<97;j++){
+    const x=r()*300+148,v=875+118*r()
+    stroke(c,[x,v,x-3*r(),v+11*r()],.5+r(),j%3?pine:cream)
+   }
+   a.front(c)
+   c.save();c.globalAlpha=.74
+   rim(c,level,t)
+   c.restore()
+   for(let j=0;j<2;j++){
+    const x=xat(j,y[j])
+    if(y[j]<level-63)ripple(c,x+(j?0:3),level+4,52,t)
+    const strength=sat(1-(t-pop)*1.3)
+    if(io===j&&strength>0){
+     c.save();c.globalAlpha=strength
+     ripple(c,x,level+9,68+80*(1-strength),t);c.restore()
+    }
+   }
+   patch(c,lerp(xy[0],644,ride),lerp(xy[1],359,ride)-186*sin(PI*ride),-.06+ride*ta,1.07-.46*ride)
+   c.restore()
+  }
+
+  let upper,below,stage,mat
+  function coatLight(){
+   if(!mat)mat=layer(W,H,g=>{
+     const r=rand(616)
+     // The bite in the opaque edge is the only bit of ordinary sky left.
+     const notch=[...q(529,-18,521,207,671,220),...q(671,220,826,240,910,-20)]
+     g.save();g.clip(shape(notch));wax(g,[511,-9,917,-10,917,255,511,251],'#3c83b2','#38729e','#66a3bb',-.61,r,.037);g.restore()
+     const p=[...notch,972,-20,972,1024,-10,1024,-10,-18]
+     g.fillStyle='#f4472081';g.fill(shape(p))
+     g.save();g.clip(shape(p))
+     for(let j=0;j<15361;j++){
+      const x=r()*1010,y=r()*1050,l=1+r()**2*20
+      stroke(g,[x,y,x+l,y-l],.8+r()*2,j%5?'#ff978a29':'#f7b3763f')
+     }
+     g.restore()
+     scuff(g,notch,11,'#b52c17',r,1.63)
+     scuff(g,notch.map((n,j)=>j%2?n+8:n),3,cream,r,1.25)
+   })
+   return mat
+  }
+  function sunSide(c,t,v){
+   if(!upper)upper=layer(W,H,g=>{
+     paper(g,rand(918),false)
+     lower(g,603,65)
+     const r=rand(637)
+     clump(g,964,616,501,-.03,20,[pine,'#196359','#3e7660',moss],r)
+     clump(g,-24,621,345,.18,20,[pine,moss,'#17786b'],r)
+     slat(g,110,584,768,47,r)
+   })
+   upper(c)
+   const x=139+27*(k(t,.48,1.2)-2*k(t,1.58,2.48)),y=54+41*k(t,.1,.67)
+   const eyeX=x+269*1.28,eyeY=y+316*1.28
+   const close=k(t,.19,.73)
+   c.save();cut(c,0,0,W,581)
+   orange(c,x,y,1.28,527+232*cos(t*3),737,t,close,3,0)
+   c.restore()
+   let h=k(t,.28,2.74)
+   if(v===0){
+    // The reflection stays up, despite its owner closing four eyes.
+    c.save();cut(c,0,630,W,408);c.translate(0,1216);c.scale(1,-1)
+    c.globalAlpha=.73
+    orange(c,x,y,1.28,413,748,t,0,3,k(t,1.82,1.94)*(1-k(t,2.19,2.34)))
+    c.restore()
+    rim(c,641,t)
+    for(let i=0;i<23;i++){
+      const q=i*1393%755
+      stroke(c,[65+q,635+20*i,192+q,631+20*i],i%2?1.8:7,i%3?'#19477798':'#ffedc990')
+    }
+   }else{
+     rim(c,650,t)
+     const X=eyeX+cos(t*3)*72*(1-h),Y=lerp(1005,eyeY,h)
+     ripple(c,X,653,124*(1-k(t,1.24,1.85))*k(t,.85,1.26),t)
+     air(c,X,Y,88*(1-k(t,3.03,3.15)),t,20)
+     if(t>3.04&&t<3.5){
+       const r=rand(134),d=k(t,3.04,3.5)
+       for(let i=0;i<13;i++){
+        const o=i*ta/13,x=eyeX+(101+d*89)*cos(o),y=eyeY+(101+d*89)*sin(o)
+        scuff(c,[x,y,x+cos(o)*21*(1-d),y+sin(o)*21*(1-d)],7*(1-d),cream,r)
+       }
+     }
+   }
+  }
+  function moonSide(c,t,v){
+   if(!below)below=layer(W,H,g=>{
+    paper(g,rand(165),false);lower(g,168,666)
+    const r=rand(844)
+    clump(g,20,1050,557,.15,20,[pine,'#32817c',night],r)
+    clump(g,958,1030,486,-.14,15,[night,pine,'#338673'],r)
+   })
+   below(c)
+   let pivot=lerp(499,397,k(t,.2,1.2))+
+    39*k(t,2.67,3.5)
+   const lift=627-57*k(t,.06,.93)+47*k(t,1.06,2.84)
+   if(v===2){
+    c.save();cut(c,0,173,W,439);c.translate(0,574);c.scale(1,-1)
+    orange(c,134+33*cos(t*2.6),-29,1.17,685,653,t,k(t,.09,.52),3,k(t,1.37,1.51)*(1-k(t,1.77,1.97)))
+    c.restore()
+    for(let i=0;i<12;i++){
+      const x=120+((i*161)%557),y=186+i*33
+      stroke(c,[x,y,x+66+30*cos(3*t+i),y-6],5,i%2?'#2467a499':'#7daac4cc')
+    }
+   }
+   rim(c,168,t)
+   small(c,pivot,lift,1.65,.04+.09*cos(t*2),-.48,-.94,t)
+   const m=pivot+76,y0=lift+112
+   if(v===3){
+    for(let i=0;i<5;i++){
+      const [dx,dy,rx]=LensBlink.eyes[i],q=k(t,.29+.36*i,1.53+.4*i)
+      const x=lerp(m,480+(dx-266)*1.65,q)+sin(t*4+i)*43*sin(q*PI)
+      const y=lerp(y0,380+(dy-251)*1.65,q)+7*sin(t*4+i)
+      air(c,x,y,rx*1.29*k(q,0,.27),t,i)
+    }
+   }else{
+    const pulse=k(t,.01,1.39)*(1-k(t,1.76,3.22)),x=lerp(m,442,pulse),y=lerp(y0,291,pulse)
+    air(c,x,y,56*k(t,-.1,.54)*(1-k(t,2.85,3.39)),t,0)
+   }
+  }
+  function first(c,which,sec,t){
+   const Y=whichY(which)
+   if(sec<.73||sec>=4.72)room(c,t,Y,-1,sec)
+   else{
+    const s=sec-.73
+    c.save();c.lineCap=c.lineJoin='round'
+    if(which<2)sunSide(c,s,which)
+    else moonSide(c,s,which)
+    coatLight()(c);c.restore()
+   }
+  }
+  function bench(c,which,t,choice=-1,s=-1){
+   if(!stage)stage=layer(W,H,g=>{
+    paper(g,rand(874),true);lower(g,453,922)
+    const r=rand(683)
+    clump(g,956,518,271,-.15,24,[pine,moss,'#369458'],r)
+    clump(g,22,783,225,.13,12,[pine,moss,'#378962'],r)
+   })
+   stage(c)
+   const [x,y]=ocular[choice<0?2:choice]
+   const m=k(s,.14,1.14),z=k(s,1.47,2.25),j=1-z
+   const X=lerp(407,x,m)-56*sin(PI*m)+z*(560-x)
+   const Y=lerp(778,y,m)+z*(773-y)-21*sin(PI*m)
+   const king=k(s,1.73,2.22)
+   const theta=-.32+.69*m*j
+   c.save();c.lineCap=c.lineJoin='round'
+   orange(c,61,47,1.58,X+(choice<0?180*k(t%5,2.2,2.45)*(1-k(t%5,2.75,2.9)):0),Y,t,choice<0?0:k(s,.94,1.24),choice,k(s,.75,1.2)*(1-king))
+   if(choice>=0&&s>1.85){
+    const [x,y]=ocular[choice]
+    // A tiny glint in the chosen person's view, floating independently of their hand.
+    if(which===1)air(c,x+2,y-20*king,100*king*(1-k(s,2.4,2.72)),t,11)
+   }
+   LensBlink.arm(c,X+2,Y+5,theta,954,a.glove,57,0)
+   c.restore()
+  }
+  let table
+  function duo(c,route,choice,t){
+   if(!table)table=layer(W,H,g=>{lower(g,0,4591);clump(g,1,1050,268,.07,10,[pine,night,'#186358'],rand(967))})
+   table(c)
+   const r=rand(6511)
+   c.save();c.lineCap=c.lineJoin='round'
+   for(let i=0;i<2;i++){
+    const sz=.649,sx=i?608:353,sy=i?743:269
+    place(c,sx,sy,sz,i?.054:-.051,g=>{
+     const b=[-506,-367,508,-369,508,381,-505,379]
+     wax(g,b,cream,'#ffe6b8','#fffae2',1.45,r,.001,4,ink)
+     const Y=i?200:[244,117,158,172][route]
+     g.save();cut(g,-480,-343,960,689)
+     g.translate(-480,-Y-343)
+     if(i)bench(g,route,t,choice,1.31)
+     else first(g,route,[3.78,3.56,2.06,4.42][route],t)
+     g.restore()
+     for(let a=0;a<3;a++)scuff(g,[-455,356+a*3,-320,356+a*3],1.2,'#d79a56',r)
+    })
+   }
+   c.restore()
+  }
+  return {room,first,bench,duo,xat,ocular,whichY}
+ }
+ function whichY(i){return [i&2?wet[0]:eyePos[0][1],i&1?wet[1]:eyePos[1][1]]}
+ return {make,W,H,k,level,eyePos,wet}
+})()
+
+;
+
+const Ripples=(()=>{
+ let room=null,on=false,live=new Set(),all=new Map()
+ function craft(tag){
+  const [length,base,rise,breath]={
+   up:[.49,463,517,.71],down:[.46,324,238,.63],
+   bubble:[.36,510,635,.1],small:[.25,775,361,.08],pop:[.26,1100,-650,.24],
+   dry:[.34,275,80,.88],paper:[.67,190,45,1.7],veil:[.55,180,323,.53]
+  }[tag]
+  let buf=room.createBuffer(1,Math.round(length*room.sampleRate),room.sampleRate),b=buf.getChannelData(0),r=LensReed.rand(9183+base)
+  let under=0,lo=0,phase=0,phase2=0,airy=tag==='paper'||tag==='dry'||tag==='veil',peak=0
+  for(let i=0;i<b.length;i++){
+   let t=i/room.sampleRate,u=t/length,w=r()-.5
+   under+=.28*(w-under);lo+=.085*(under-lo)
+   let f=base+rise*(1-Math.exp(-18*t))*(.75+.2*Math.cos(14*t)),p=2*Math.PI/room.sampleRate
+   phase+=p*f;phase2+=p*(f*.94+7)
+   let gas=.43*Math.sin(phase)+.32*Math.sin(phase2)+.08*Math.sin(2.05*phase2)
+   let v=(airy?.03:.58)*gas*Math.exp(-9*u)*Math.min(1,t*445)
+   let s=Math.sin(Math.PI*u)**1.3
+   let h=tag==='paper'?(.66+.34*Math.cos(27*t))*(.72+.28*Math.sin(97*t)):1
+   let sound=(under-lo)*breath*s*h+(airy?.26:.22)*lo*s
+   if(!airy)sound+=.07*Math.sin(phase*.34)*Math.exp(-7*u)
+   b[i]=(v+sound)*Math.min(1,(1-u)*68,u*83);peak=Math.max(peak,Math.abs(b[i]))
+  }
+  for(let i=0;i<b.length;i++)b[i]*=(airy?.19:tag==='pop'?.24:.31)/(peak||1)
+  return buf
+ }
+ function note(tag,side=0,rate=1,volume=.8){
+  if(!on||!room)return
+  if(!all.has(tag))all.set(tag,craft(tag))
+  const src=room.createBufferSource(),gain=room.createGain()
+  src.buffer=all.get(tag);src.playbackRate.value=rate;gain.gain.value=volume
+  src.connect(gain)
+  if(room.createStereoPanner){const pan=room.createStereoPanner();pan.pan.value=side;gain.connect(pan);pan.connect(room.destination)}
+  else gain.connect(room.destination)
+  const item=[src,gain];live.add(item);src.onended=()=>live.delete(item)
+  src.start()
+ }
+ function stop(){
+  if(!room)return
+  for(const [s,g] of live){
+   g.gain.setTargetAtTime(0,room.currentTime,.018)
+   s.stop(room.currentTime+.09)
+  }
+  live.clear()
+ }
+ function toggle(){
+  if(on){stop();on=false}
+  else{
+   try{room??=new (window.AudioContext||window.webkitAudioContext)();room.resume();on=true;note('up',0,1.1,.57)}catch{on=false}
+  }
+  return on
+ }
+ function score(w){
+  let events=[[.07,'dry',-.1],[.55,'veil',.1,1,.65],[4.85,'down',-.3,.8,.63],[5.9,'paper',.14,1,1],[6.68,'dry',.36,1,.87]]
+  if(w===0)events.push([1.15,'dry',.12,1,.57],[2.65,'small',.28,.71,.39])
+  if(w===1)events.push([.99,'bubble',.15,1.1],[2.13,'up',0,.89],[3.8,'pop',.07,1.1])
+  if(w===2)events.push([.94,'bubble',.02,.69],[2.13,'dry',.12,.72],[3.9,'down',0,.8])
+  if(w===3)for(let j=0;j<5;j++)events.push([1.06+.36*j,'bubble',-.34+.17*j,[.91,1.18,.8,1.06,1.35][j],.62])
+  if(w>1)events.push([5.42,'up',-.31,1.16])
+  if(w%2===1)events.push([5.54,'up',-.1,.91,.59])
+  return events.sort((a,b)=>a[0]-b[0])
+ }
+ function pages(i){return [[.15,'paper',.2,.89],[1.08,'dry',-.4+i*.14,1+.054*i],[1.93,'paper',0,.85,.55],[2.36,'small',-.28+i*.12,.72,.36]]}
+ return {toggle,note,score,stop,pages}
+})()
+
+;
+
+const Stories=[
+ {
+  path:'两只眼睛都在水上',name:'倒影值夜',
+  first:'菲娅把四只眼睛哄睡了。河里那四只，却越睁越大。',
+  second:'沐澄用眼柄把红纸往岸上一送。',
+  tales:[
+   ['漏掉的客人',1,'左上那只眼睛拿红纸挡住倒影。布莱来点人数，岸上一个，水下四个。他撕了五张票，给岸上那位留了靠水的座。'],
+   ['夜班交换',26,'右上那只眼睛把纸盖严。倒影替它睁了一整夜。天亮，奈特来换班，河里多了七只困得红彤彤的眼睛。'],
+   ['晚一点的手',6,'左下那只眼睛睡了，倒影还盯着那只送纸的长手。手刚收回去，河底就伸出另一只，迟迟不肯说再见。'],
+   ['多印了一张',21,'中间那只眼睛说，别惊动倒影。快门一响，洗出了两张照片。一张已经闭眼，另一张还在等大家站好。'],
+   ['侧过来看',10,'最小的眼睛躲进红纸里，从缺口看见一列竖着的眼睛。它以为河水站起来了。提奥也恰好这么想。']
+  ]
+ },
+ {
+  path:'红纸在上，另一只在水下',name:'借来的眼镜',
+  first:'水下一声咕咚。汐亚送来一枚大泡，正好把岸上唯一醒着的眼睛圈住。',
+  second:'泡破了。沐澄送上自己的红纸。',
+  tales:[
+   ['配错的镜片',12,'左上那只眼睛把红纸当成了镜片。透过缺口，它第一次看清汐亚的嘴有多大。汐亚却只吐了个比句号还小的泡。'],
+   ['留给风的座位',1,'右上那只眼睛从纸后看见一个圆洞。洞里有两把椅子，风刚坐下。旁边那个长嘴巴的，把节目单往它那边挪了挪。'],
+   ['漏了一声',27,'左下那只眼睛没来得及闭上。泡破时的一声轻响，钻进红纸的缺口。鲁音捡来放在歌尾。唱完，谁都不敢再碰它。'],
+   ['第五种天气',3,'中间那只眼睛把红纸放在岸上晾干。纸下却一直下着小雨。奎因路过，收起了专门遮自己的那把伞。'],
+   ['水上的小字',30,'最小的眼睛趴在缺口边。泡里有一只更小的鸟，正用喙写回信。信纸破了，它的话一个个自己游上来。']
+  ]
+ },
+ {
+  path:'红纸在水下，另一只在上',name:'往返一次',
+  first:'汐亚往倒挂的菲娅那里送了个泡。倒影眨了一下眼睛，泡原路回来了。',
+  second:'这一次，沐澄把红纸送给岸上那位。',
+  tales:[
+   ['原样奉还',25,'左上那只眼睛从缺口看见一个信封。鹤岚寄出去的是一声“在吗”，送回来时，信封里多了两个字。“你呢？”'],
+   ['半途而返',35,'右上那只眼睛一闭，金吉就放下了钩。钓上来的是刚才那只泡。它舍不得戳破，慢慢把尖钩退成了一个圆。'],
+   ['请勿倒放',9,'左下那只眼睛把纸翻了过来。悠娜的回程票上，船从终点开回了起点。他站在原来的地方，挥了两次手。'],
+   ['多一站',32,'中间那只眼睛看见倒影开了一班船，专送没被接住的话。巴洛等到很晚，才听见自己的名字从对岸慢慢过来。'],
+   ['半颗星',29,'最小的眼睛从缺口望出去，正对着沐澄。水面把两只眼睛各切去一半。他们同时歪了歪脑袋，拼回一颗圆的。']
+  ]
+ },
+ {
+  path:'两只眼睛都在水下',name:'水底合照',
+  first:'汐亚吐了五个泡。上面两个，下面三个。最小的那个非要挤到最右边。',
+  second:'沐澄浮上来一看，岸上真有这样一张脸。',
+  tales:[
+   ['空心一票',5,'左上那只眼睛躲了进去，五个泡一齐升上岸。柯奇捧着奖牌想颁给跑得最快的那个。低头一看，牌子也成了空心的。'],
+   ['一排座位',17,'右上那只眼睛刚闭好，水下的观众也都到齐了。珀恩等最后一个泡坐下，才轻轻合了一次手。'],
+   ['数到四',7,'左下那只眼睛躲进纸里，河里就只剩四个泡。还有一口气，被伊芙悄悄留在了明天。'],
+   ['拍好了没有',21,'中间那只眼睛请大家别动。岸上的五只闭得整整齐齐，水下的五只却一拥而上，抢着看照片。'],
+   ['最小的那个',23,'最小的眼睛把纸掀开一角。最小的泡也破了。欧泊从水里走出来，很有礼貌地问，刚才是谁在找我？']
+  ]
+ }
+]
+
+;
+
+;(()=>{
+ 'use strict'
+ const el=id=>document.getElementById(id),doc=document.documentElement
+ const seed='<!doctype html>\n'+doc.outerHTML
+ const entry=JSON.parse(el('relay').textContent),invited=Number.isInteger(entry)&&entry>=0&&entry<4
+ const canvas=el('paint'),g=canvas.getContext('2d',{alpha:false}),book=el('book')
+ const {W,H,k,level}=TwoViews
+ const eyeLabels=['左上','右上','左下','中间','最小']
+ const bits=['01　/　白纸河','02　/　红纸背后','03　/　河对岸','04　/　菲娅','05　/　后来的事']
+ const title=s=>document.querySelector('h1').textContent=s
+ const set=(id,s)=>el(id).textContent=s,act=(id,doit)=>el(id).addEventListener('click',doit)
+ let art,time=0,last=0,view='pond',lane=invited?entry:1,reply=-1,ys=[0,0],delta=[null,null],surface=-3,source=-1
+ let cue=[],perf=false,stopped=false,sec=0,drag=null,who=null
+ let narrative='',snap=false,prior=false
+ const playing=()=>view==='watch'||view==='rise'
+ const position=(x,y)=>{
+    const b=canvas.getBoundingClientRect()
+    return [(x-b.x)*W/b.width,(y-b.y)*H/b.height]
+ }
+ function setTitle(viewName,stage,header){
+    view=book.dataset.view=viewName
+    for(const a of document.querySelectorAll('article'))a.hidden=a.id!==view
+    title(header);set('pagination',bits[stage])
+    el('targets').hidden=view!=='ask'
+    el('resume').hidden=true
+    canvas.style.touchAction=view==='pond'?'none':'pan-y'
+    canvas.setAttribute('aria-label',view==='pond'||view==='gift'?'水上是菲娅，水下是汐亚。沐澄的左眼蒙着红纸。':view==='watch'?Stories[lane].path+'，'+Stories[lane].first:view==='handoff'?'沐澄把红纸送到了岸上。':view==='ask'?'点菲娅的任一只眼睛接过红纸。':'莫里给菲娅的'+eyeLabels[reply]+'那只递来红纸。')
+    resetVisible()
+ }
+ function resetVisible(){
+    if(window.scrollY>4||window.scrollX>1)scrollTo(0,0)
+ }
+ function label(){
+   for(let i=0;i<2;i++){
+    const p=lane&(2>>i),b=el(i?'right':'left')
+    const txt=p?'↑ 冒出来':'↓ 沉下去'
+    b.querySelector('span').textContent=txt
+    b.setAttribute('aria-label',(i?'另一只':'红纸眼')+'现在在'+(p?'水下':'水上')+'，点一下移到'+(p?'水上':'水下'))
+   }
+ }
+ function flip(i,y){
+    const below=y==null?!((lane>>(1-i))&1):y>level
+    const bit=(2>>i)
+    lane=(lane&~bit)|(below?bit:0)
+    const to=art.whichY(lane)[i]
+    delta[i]=[ys[i],to,time]
+    if(Math.abs(ys[i]-to)<40)Ripples.note('small',i?-.1:-.42,.72,.4)
+    label()
+ }
+ function setY(i,y){
+   if((ys[i]>level)!==(y>level)){
+    Ripples.note(y>level?'down':'up',i?-.05:-.39,i?1:.82)
+    surface=time;source=i
+   }
+   ys[i]=y
+ }
+ function start(id,asGift=false){
+   lane=id;reply=-1;perf=false;sec=0;stopped=false;drag=null
+   ys=art.whichY(lane);delta=[null,null];label()
+   if(asGift){
+    set('giftpath',Stories[lane].path)
+    setTitle('gift',0,'借一只眼睛')
+   }else setTitle('pond',0,'借一只眼睛')
+   Ripples.stop();draw()
+ }
+ function first(){
+   snap=view==='gift'
+   if(delta.some(x=>x)||drag){
+     stopped=false;set('hold','暂停')
+     drag=null
+     delta=art.whichY(lane).map((y,i)=>[ys[i],y,time-.06])
+     perf='soon';setTitle('watch',1,'借一只眼睛')
+     set('observation',Stories[lane].path);progress(0)
+     return
+   }
+   performanceStart()
+ }
+ function performanceStart(){
+   sec=0;perf='water';cue=Ripples.score(lane);stopped=false;narrative=''
+   setTitle('watch',1,'借一只眼睛');set('observation',Stories[lane].path)
+   set('hold','暂停')
+   progress(0)
+ }
+ function progress(v){
+    document.querySelector('.line span').style.transform='scaleX('+v+')'
+ }
+ function handoff(){
+   const S=Stories[lane]
+   set('before',S.first+S.second)
+   set('meet',snap?'接过红纸　→':'接着演　→')
+   el('send').hidden=el('sharing').hidden=snap
+   setTitle('handoff',2,S.name);perf=false;sec=7.6
+ }
+ function second(){
+    setTitle('ask',3,'借哪一只？')
+    reply=-1;perf=false;sec=0;stopped=false;Ripples.note('dry',0,.85,.49)
+    resetVisible()
+ }
+ function choose(i){
+   if(view!=='ask')return
+   reply=i;perf='paper';stopped=false;sec=0;cue=Ripples.pages(i)
+   setTitle('rise',3,'借哪一只？');set('named','莫里替他蒙住了'+(i===4?'最小的那只。':i===3?'中间那只。':eyeLabels[i]+'那只。'))
+ }
+ function complete(){
+   perf=false;sec=3.17
+   const [title,id,text]=Stories[lane].tales[reply]
+   setTitle('answer',4,title)
+   set('result',text)
+   const next=residents[id-1]
+   set('next',next.name+' · 《'+next.title+'》　→')
+   el('album').hidden=id===21
+   resetVisible()
+ }
+ function draw(){
+   g.save()
+   g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+   if(view==='pond'||view==='gift'||perf==='soon')art.room(g,time,ys,surface,-1,source)
+   else if(view==='watch'||view==='handoff')art.first(g,lane,sec,time)
+   else if(view==='answer')art.duo(g,lane,reply,time)
+   else art.bench(g,lane,time,reply,sec)
+   g.restore()
+ }
+ function step(dt){
+   time+=dt
+   if(view==='pond'||perf==='soon'){
+     delta.forEach((e,i)=>{
+      if(!e)return
+      const q=k(time-e[2],0,.32)
+      setY(i,e[0]+q*(e[1]-e[0]))
+      if(q===1)delta[i]=null
+     })
+     if(perf==='soon'&&!delta.some(x=>x))performanceStart()
+   }else if(perf){
+     sec+=dt
+     while(cue.length&&sec>=cue[0][0])Ripples.note(...cue.shift().slice(1))
+     if(perf==='water'){
+       progress(Math.min(1,sec/7.6))
+       const msg=sec<.73?Stories[lane].path:sec>=4.72?Stories[lane].first:'从红纸背后看过去……'
+       if(narrative!==msg){narrative=msg;set('observation',msg)}
+       if(sec>=7.6)handoff()
+     }else if(sec>=3.17)complete()
+   }
+   draw()
+ }
+ function loop(now){
+   if(!last)last=now
+   if(document.hidden||stopped||el('story').open)last=now
+   else{
+    const freq=drag||delta[0]||delta[1]||perf?24:10
+    if(now-last>=1000/freq-1){
+      const elapsed=Math.min(.108,(now-last)/1000)
+      last=now;step(elapsed)
+    }
+   }
+   requestAnimationFrame(loop)
+ }
+ function pause(active){
+   if(!playing())return
+   stopped=active
+   el('resume').hidden=!stopped
+   set('hold',stopped?'继续':'暂停')
+   if(active)Ripples.stop()
+   last=performance.now()
+ }
+ function download(link,name){
+   const node=document.createElement('a')
+   node.href=link;node.download=name;document.body.appendChild(node);node.click();node.remove()
+   if(link.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(link),30000)
+ }
+ function send(){
+   const mark=el('relay').outerHTML
+   const page=seed.replace(mark,mark.replace('>null<','>'+lane+'<').replace('>'+entry+'<','>'+lane+'<'))
+   download(URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'})),'借一只眼睛 · '+Stories[lane].name+'.html')
+ }
+ function still(){
+   const S=Stories[lane],T=S.tales[reply]
+   const board=document.createElement('canvas');board.width=1440;board.height=1940
+   const c=board.getContext('2d'),blue='#102f54',red='#be371f',serif='KaiTi,STKaiti,serif'
+   const line=(s,x,y,n,color=blue,face='sans-serif',b='')=>{
+     c.fillStyle=color;c.font=(b?b+' ':'')+n+'px '+face;c.fillText(s,x,y)
+   }
+   c.fillStyle='#fff5dc';c.fillRect(0,0,1440,1940)
+   line('GRUMO',71,108,63,blue,'Georgia','italic bold')
+   line('格鲁莫世界　 ／　 白纸河',849,102,41)
+   c.fillStyle=blue;c.fillRect(72,145,1296,3)
+   line('借一只眼睛',64,284,106,blue,serif)
+   c.font='42px sans-serif';const caption=S.name+'    /    '+T[0]
+   line(caption,1368-c.measureText(caption).width,273,42,red)
+   for(let i=0;i<2;i++){
+    const x=72+656*i
+    c.save();c.translate(x,357);c.scale(640/W,640/W);c.beginPath();c.rect(0,0,W,H);c.clip()
+    if(!i)art.first(c,lane,[3.78,3.56,2.06,4.42][lane],9)
+    else art.bench(c,lane,9,reply,1.33)
+    c.restore()
+   }
+   line('01    '+S.path,72,1106,36,red)
+   line('02    '+['左上那只','右上那只','左下那只','中间那只','最小的那只'][reply]+'接过了红纸',728,1106,36,red)
+   let y=1242
+   const paragraph=s=>{
+     c.font='49px '+serif
+     let chars=''
+     for(const ch of s){
+       if(c.measureText(chars+ch).width>1240&&!/^[，。？！、：”]$/.test(ch)){line(chars,70,y,49,blue,serif);y+=82;chars=''}
+       chars+=ch
+     }
+     if(chars){line(chars,70,y,49,blue,serif);y+=82}
+     y+=31
+   }
+   paragraph(S.first);paragraph(T[2])
+   c.fillStyle=blue;c.fillRect(72,1798,1296,3)
+   line('河上与河下    /    格鲁莫番外',72,1878,35)
+   const C=residents[T[1]-1],foot='下一位    '+C.name+'《'+C.title+'》'
+   c.font='36px sans-serif';line(foot,1368-c.measureText(foot).width,1878,36,red)
+   download(board.toDataURL('image/png'),'借一只眼睛 · '+T[0]+'.png')
+ }
+ function tell(id){
+    if(!el('story').open)prior=playing()&&!stopped
+    if(prior)pause(true)
+    const row=residents[id-1],other=residents[row.peer-1]
+    who=row
+    set('guest',row.name+'　/　居民 '+('0'+id).slice(-2));set('storytitle',row.title)
+    el('words').replaceChildren(...row.story.split('\n').map(line=>{const p=document.createElement('p');p.textContent=line;return p}))
+    set('peer',other.name+' · 《'+other.title+'》　→')
+    if(!el('story').open)el('story').showModal()
+    el('story').scrollTop=0
+ }
+ function finish(e){
+   if(!drag||drag.id!==e.pointerId)return
+   const i=drag.i
+   flip(i,drag.moved?ys[i]:null);drag=null
+ }
+ function main(){
+   art=TwoViews.make()
+   for(let i=0;i<2;i++)act(i?'right':'left',()=>flip(i))
+   canvas.addEventListener('pointerdown',e=>{
+     if(view!=='pond'||drag)return
+     const [x,y]=position(e.clientX,e.clientY)
+     const d=ys.map((v,i)=>Math.hypot(x-art.xat(i,v),y-v))
+     const i=d[0]<=d[1]?0:1
+     if(d[i]>137)return
+     drag={id:e.pointerId,i,y,start:ys[i],moved:false}
+     canvas.setPointerCapture(e.pointerId);delta[i]=null
+   })
+   canvas.addEventListener('pointermove',e=>{
+     if(!drag||drag.id!==e.pointerId)return
+     const i=drag.i,[x,y]=position(e.clientX,e.clientY)
+     if(Math.abs(y-drag.y)>8)drag.moved=true
+     if(!drag.moved)return
+     setY(i,Math.min(681,Math.max(176,drag.start+y-drag.y)))
+     lane=(lane&~(2>>i))|(ys[i]>level?2>>i:0)
+     label()
+   })
+   canvas.addEventListener('pointerup',finish)
+   canvas.addEventListener('pointercancel',finish)
+   canvas.addEventListener('lostpointercapture',finish)
+   art.ocular.forEach(([x,y,w,h],i)=>{
+      const b=document.createElement('button')
+      b.setAttribute('aria-label',eyeLabels[i]+'的眼睛');b.dataset.pick=i
+      const ww=Math.max(w*1.21,83),hh=Math.max(h*1.21,84)
+      Object.assign(b.style,{left:100*(x-ww)/W+'%',top:100*(y-hh)/H+'%',width:200*ww/W+'%',height:200*hh/H+'%'})
+      b.addEventListener('click',()=>choose(i));el('targets').append(b)
+   })
+   for(const [id,f] of Object.entries({
+    play:first,open:first,hold:()=>pause(!stopped),resume:()=>pause(false),send,
+    repeat:performanceStart,meet:second,drawlots:()=>choose(Math.floor(5*Math.random())),
+    save:still,read:()=>tell(29),album:()=>tell(21),next:()=>tell(Stories[lane].tales[reply][1]),
+    peer:()=>tell(who.peer),back:()=>el('story').close(),again:()=>start(1),pick:()=>start(lane),change:second,
+    audio:()=>{const ok=Ripples.toggle();el('audio').setAttribute('aria-pressed',ok);set('audio',ok?'声音　开':'声音　关')}
+   }))act(id,f)
+   el('story').addEventListener('close',()=>{if(prior)pause(false)})
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)Ripples.stop();last=performance.now()})
+   start(lane,invited)
+   el('preload').hidden=true;requestAnimationFrame(loop)
+   // Bake both views offscreen while the green eyes are idle.
+   const ghost=document.createElement('canvas');ghost.width=480;ghost.height=506
+   const probe=ghost.getContext('2d');probe.scale(.5,.5)
+   const idle=window.requestIdleCallback||((f)=>setTimeout(f,100))
+   idle(()=>{art.first(probe,0,1,0);idle(()=>{art.first(probe,2,1,0);idle(()=>art.duo(probe,0,2,0))})})
+ }
+ setTimeout(main,24)
+})()
+</script></body></html>
