@@ -36,8 +36,8 @@ const other=[
  ['夜访簿','跟着格鲁串门',home+'lamp/11'],['世界地图','六个地方',home+'atlas'],['成果总览','作品、印本与合作',wrap+'成果总览.html'],['合作','合作提案',home+'business']
 ]
 const downloads=[
- ['月亮，借我一下','35 张壁纸、夜游和声音','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/moon.zip'],
- ['字跑了！','字画册、翻面卡与短片链接','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/letters.zip'],
+ ['月亮，借我一下','35 张壁纸、夜游和声音','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/moonjon.zip'],
+ ['字跑了！','字画册、翻面卡与短片链接','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/lettersjon.zip'],
  ['格鲁的夜访簿','35 张中英文角色卡','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/cast.zip'],
  ['林间乐团','音乐互动与演示链接','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/forest.zip'],
  ['别眨眼！','照相馆演示','别眨眼！·格鲁的照相馆.mp4']

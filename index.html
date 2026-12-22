@@ -2191,17 +2191,74 @@ const mates25=(()=>{
      c.restore()
      e(-81,-75,20);e(-34,-82,22)
      break
-    case 33:
-     for(let x of [-31,27])curve(c,'M'+x+' 48 l-7 81 31 5',ink,7)
-     still(g=>{
-       dome(g,'M-31 -61 L16 -61 64 86 -68 86Z',['#2d2a2d','#151921','#554d4b'],3)
-       for(let j=0;j<19;j++)zig(g,[-62+j*6,62,-68+j*6,88+sin(j*28)*5],5,'#29292b',56+j)
+    case 33:{
+     // Jon · 钓上一扇门. The eyes and their light masks turn together.
+     const chalk=(key,draw)=>c.drawImage(memo('jon33/'+key,396,600,g=>{
+       g.scale(2,2);g.translate(99,150);draw(g)
+     }),-99,-150,198,300)
+     const wax=(g,s,box,swatch,angle,seed)=>{
+       const p=new Path2D(s),r=rng(seed),[x,y,w,h]=box
+       g.save();g.fillStyle=swatch[0];g.fill(p);g.clip(p)
+       for(let i=0;i<1150;i++){
+         const a=x+r()*w,f=y+r()*h,v=angle+.47*(r()-.5),l=2+35*r()**2
+         g.globalAlpha=.48+.51*r()
+         mark(g,a,f,a+Math.cos(v)*l,f+Math.sin(v)*l,swatch[i%4],.5+2.4*r())
+       }
+       for(let i=0;i<700;i++){
+         const a=x+r()*w,f=y+r()*h,v=angle+.61*(r()-.5),l=.5+10*r()**3
+         g.globalAlpha=.32+.63*r()
+         mark(g,a,f,a+Math.cos(v)*l,f+Math.sin(v)*l,'#fff3d5',.34+.94*r())
+       }
+       g.restore()
+     }
+     chalk('coat',g=>{
+       for(let [i,pts] of [[0,[-21,46,-27,91,-31,129,-11,134,-31,135]],[1,[11,47,17,89,19,129,44,133,19,135]]]){
+         zig(g,pts,5.6,'#242326',44+i,0)
+         zig(g,pts.map((v,k)=>v+(k%2?1:-1.7)),2,'#161517',67+i,.09)
+       }
+       const coal=['#29272a','#131519','#373332','#1d1a1e']
+       zig(g,[-17,-39,-47,-9,-75,32],3.6,ink,83,0)
+       zig(g,[-18,-38,-45,-8,-59,12],2.2,'#302b29',97)
+       for(let i=0;i<4;i++)zig(g,[-75,31,-82+i*4,39,-87+i*5,47-i],1.9,ink,i+411,0)
+       wax(g,'M-15 -64L5 -68L42 61L-57 69L-35 -10Z',[-60,-70,110,143],coal,-.96,377)
+       const seam=[-56,68,-34,-8,-13,-62,4,-67,42,60,-24,65,-55,69]
+       for(let i=0;i<6;i++)zig(g,seam.map(t=>t+sin(i*53+t)*3.1),1.35,coal[i%4],199+i,.13)
+       for(let i=0;i<20;i++)zig(g,[-56+i*5,68-i*.39,-47+i*4,41-i*.35],1.3,coal[i%4],112+i,.11)
+       for(let i=0;i<6;i++)zig(g,[i*2-6,-44,37+i,-6-i*1.4,61+i,9-i*2],3.4,coal[i%4],370+i,.015)
+       zig(g,[64,4,71,7,73,10],5,ink,237,0)
+       for(let i=0;i<3;i++)zig(g,[71,7,76+i,7+i*3,75+i,10+i*3],1.9,ink,470+i,0)
+       patch(g,'M60 -5Q65 -13 70 -8L64 11Q57 15 54 9Z',white,[53,-14,21,31],1.5,-1.13,114)
      })
-     c.save();c.translate(0,-57);c.rotate(.18*u)
-     for(let i=0;i<21;i++)zig(c,[-93+i*5,-6,-61+i*6,-36+sin(i*44)*8,-32+i*6,-66+cos(i*12)*13],9,[sun,'#e9960e','#f8b421'][i%3],217+i,.09)
-     e(-13,-19,15)
-     c.restore();curve(c,'M8 -37Q29 -18 72 28',ink,5);curve(c,'M-14 -44L-64 17',ink,5)
+     c.save();c.translate(-3,-58);c.rotate(.18*u)
+     chalk('ochre',g=>{
+       const gold=['#d89b29','#c48820','#f1b638','#e0a32a']
+       wax(g,'M-54 -13L-34 -41L-6 -65L35 -80L26 -69L48 -76L41 -63L56 -67L45 -45L18 -18L-7 -2L-44 7L-34 -5Z',[-58,-84,118,97],gold,-.79,910)
+       const r=rng(881)
+       for(let i=0;i<41;i++){
+         let t=i/40,x=-55+t*t*41,y=-14+21*t
+         const d=r()*7
+         zig(g,[x+d,y+d, -15+t*30,-53+t*28,19+t*35+r()*6,-79+27*t+r()*11],.75+r()*1.5,gold[i%4],110+i,.18)
+       }
+       for(let i=0;i<71;i++){
+         const x=-42+r()*68,y=-x*.69-41+r()*22
+         mark(g,x,y,x+3+r()*8,y-4-r()*7,'#fff0c68c',.48+r()*.84)
+       }
+     })
+     const tilt=.4,mag=Math.max(1,Math.hypot(dx,dy)),open=1-Math.min(1,Math.max(0,b))
+     for(const [x,y,rx,ry] of [[1,-29,9.7,12.1],[24,-41,9.1,11.7]]){
+       c.save();c.translate(x,y);c.rotate(tilt)
+       if(typeof iris26==='function')iris26(c,0,0,rx,ry)
+       if(open>.12){
+         const eyeShape=ring(0,0,rx,ry*open,.55)
+         c.fillStyle='#fff7df';c.fill(eyeShape);c.clip(eyeShape)
+         const lx=dx*cos(tilt)+dy*sin(tilt),ly=dy*cos(tilt)-dx*sin(tilt)
+         c.fillStyle='#1c1919';c.fill(ring(lx*rx*.56/mag,ly*ry*open*.55/mag,3.9,4.66*open,.39))
+       }else curve(c,'M-7 0 Q0 4 7 0',ink,1.9)
+       c.restore()
+     }
+     c.restore()
      break
+    }
    }
    c.restore()
  }
@@ -3030,8 +3087,8 @@ const other=[
  ['夜访簿','跟着格鲁串门',home+'lamp/11'],['世界地图','六个地方',home+'atlas'],['成果总览','作品、印本与合作',wrap+'成果总览.html'],['合作','合作提案',home+'business']
 ]
 const downloads=[
- ['月亮，借我一下','35 张壁纸、夜游和声音','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/moon.zip'],
- ['字跑了！','字画册、翻面卡与短片链接','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/letters.zip'],
+ ['月亮，借我一下','35 张壁纸、夜游和声音','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/moonjon.zip'],
+ ['字跑了！','字画册、翻面卡与短片链接','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/lettersjon.zip'],
  ['格鲁的夜访簿','35 张中英文角色卡','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/cast.zip'],
  ['林间乐团','音乐互动与演示链接','https://github.com/c1120743900-lab/grumo-world/releases/download/collections-0f5786506c77/forest.zip'],
  ['别眨眼！','照相馆演示','别眨眼！·格鲁的照相馆.mp4']
