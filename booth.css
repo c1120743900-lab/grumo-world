@@ -1,0 +1,44 @@
+/* Keep the portrait and the cast together, at arm's length. */
+#room-shows .ca-film i{bottom:3.1%;width:clamp(36px,15%,55px);left:83%}
+#room-shows .ca-film{box-shadow:inset 0 -3px #d49a4d}
+#room-shows .ca-film.tug35{translate:0 3px}
+html:not(.quiet) #panel.film:not(.withBill) .screen30 .still30{animation:project35 .24s cubic-bezier(.22,.6,.28,1)}
+@keyframes project35{from{transform:translateX(-6px) rotate(-.9deg)}to{transform:none}}
+html:not(.keys35) #panel.film .cross:focus,html:not(.keys35) #panel.film summary:focus{outline:none}
+html.keys35 #panel.film :is(.cross,summary):focus-visible{outline:2px solid #ffd877;outline-offset:-3px}
+#panel.film .filmBill[open]{--slip:min(39dvh,295px);height:var(--slip)}
+#panel.film .filmBill .summary{height:var(--slip);position:relative;padding:16px clamp(16px,5.3vw,36px) 30px;scroll-padding-top:18px}
+#panel.film .filmBill .summary header{margin:0 0 4px}
+#panel.film .summary .director{border:none;margin:0;padding:2px 0}
+#panel.film .summary .director img{height:clamp(58px,11dvh,100px)}
+#panel.film .filmBill .summary h2{font-size:clamp(23px,6vw,30px)}
+#panel.film .summary .fold35{font:500 15px var(--read);display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0;margin:4px auto max(54px,calc(140px - 11dvh));color:#7e3326}
+#panel.film .summary .fold35::after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+#panel.film .summary h3{font:25px/1.4 var(--hand);color:#7e2d26;margin-top:6px}
+#panel.film .summary header small{font-size:14px}
+#panel.film .summary .director button{gap:1px}
+#panel.film .summary .director button i{font-size:14px}
+#panel.film .summary .director button strong{font:500 17px/1.43 var(--read)}
+#panel.film .summary .shortcuts30{margin:0;border-top:1px solid #795c393d}
+#panel.film .summary .shortcut30 a{min-height:44px}
+#panel.film .summary .rerun34{margin:0 auto}
+#panel.film .screen30{overflow:hidden}
+#panel.film .screen30 video{object-fit:contain}
+@media(max-height:620px){
+ #panel.film .filmBill[open]{--slip:42dvh}
+ #panel.film .summary .director img{height:52px}
+ #panel.film .summary .director button i{display:none}
+ #panel.film .filmBill .summary{padding-top:12px}
+}
+@media(min-aspect-ratio:1/1) and (min-width:520px){
+ #panel.film.withBill #view{align-items:center;justify-content:center;gap:clamp(10px,1.8vw,36px);padding-inline:12px}
+ #panel.film.withBill .screen30{flex:0 1 calc((100dvh - var(--rail) - var(--bottom)) * .5625);min-width:0;height:100%}
+ #panel.film .filmBill[open]{--slip:min(calc(100dvh - var(--rail) - var(--bottom) - 16px),710px);width:clamp(300px,40%,431px);height:auto;max-height:var(--slip)}
+ #panel.film .filmBill .summary{padding:clamp(16px,3vh,32px) clamp(18px,2vw,30px) 25px;max-height:var(--slip);height:auto;clip-path:polygon(0 0,24% .4%,60% 0,100% .5%,99.6% 61%,100% 99.5%,70% 100%,12% 99.4%,0 100%,.4% 65%)}
+ #panel.film .summary .fold35{display:none}
+ #panel.film .filmBill .summary .director{margin:0 0 16px;border-bottom:1px solid #7a4d3a66;padding-bottom:12px}
+ #panel.film .filmBill .summary .director img{height:clamp(70px,12vh,114px)}
+ #panel.film .filmBill::details-content{height:auto}
+}
+@media (prefers-reduced-motion:reduce){#panel.film .filmBill[open] .summary{animation:none}}
+

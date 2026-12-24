@@ -1,0 +1,16 @@
+/* Signage is attached to the silhouettes. No zoom of the scene when a door is opened. */
+#room-world .paint33{inset:0;overflow:hidden}
+#room-world .still35[hidden]{display:none}
+#room-world .pier33,#room-world .drop33{padding:0;border:0;overflow:visible;outline-offset:2px;touch-action:manipulation;background:none}
+#room-world .pier33 i{display:block;position:absolute;transform:translate(-50%,-50%);border-radius:46%;cursor:pointer}
+#room-world .drum34,#room-world .eaves35{min-width:44px;min-height:44px}
+#room-world .pier33:focus-visible .drum34,#room-world .pier33:focus-visible .eaves35{outline:2px solid #ffedb5;outline-offset:2px}
+#room-world .pier33 span{z-index:3;font:clamp(17px,1.57vw,22px)/1.37 var(--hand);bottom:auto;top:auto;padding:.33em .67em .38em;color:#ffefbd;background:#10233b var(--paper);background-blend-mode:multiply;transform:translate(-50%,-50%) rotate(-2deg);opacity:0;visibility:hidden;clip-path:polygon(2% 0,100% 4%,99% 32%,100% 91%,95% 98%,5% 97%,0 100%,1% 63%,0 17%);transition:none}
+#room-world .pier33.whisper{z-index:4}
+#room-world .pier33.named35 span,#room-world .pier33.whisper span{opacity:1;visibility:visible;pointer-events:auto}
+#room-world .pier33.whisper::after{position:absolute;inset:-7px;content:"";border-radius:42%;z-index:-1}
+#room-world .marked35 .pier33 span{display:none}
+#room-world .pier33[aria-label="玩游戏"] span{color:#fff0c1;background-color:#0c1b33}
+#room-world .pier33[aria-label="玩游戏"].whisper span:before{content:"";position:absolute;inset:-9px auto -9px -14px;width:17px}
+#room-world .pier33:active,#room-world .drop33:active{transform:translate(-50%,-50%)}
+

@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><style>
+ body:not([data-game35]) header{visibility:hidden;animation:bar35 .01s .65s forwards}
+ @keyframes bar35{to{visibility:visible}}
+ </style><link rel="stylesheet" href="../../../ticket.css?r=35">
 <meta charset="UTF-8"><script>// Lightweight compatibility for older embedded WebViews. Native dialogs always win.
 ;(function(){
  for (var i=0;i<2;i++){
@@ -25,7 +28,7 @@
  }
  setup(document);new MutationObserver(function(rows){rows.forEach(function(m){m.addedNodes.forEach(setup)})}).observe(document.documentElement,{childList:true,subtree:true})
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var d=document.querySelector('dialog[open]');if(d){e.preventDefault();e.stopImmediatePropagation();d.close()}}},true)
-})();</script><!-- intermission-33 --><script defer src="../../../thread.js?r=f5667e246w2"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff1d0">
+})();</script><!-- intermission-33 --><script defer src="../../../thread.js?r=35arcade"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff1d0">
 <title>字跑了！ · 格鲁莫 GRUMO</title><link rel="icon" href="data:,">
 <style>*{box-sizing:border-box} [hidden],body[data-series=no] .home{display:none!important}
 :root{--blue:#183560;--red:#b62c18;--tea:#fff1d0;--orange:#ef9c22;--writing:KaiTi,STKaiti,Kaiti SC,DFKai-SB,FangSong,serif;--font:'Microsoft YaHei',PingFang SC,system-ui,sans-serif;--book:STSong,Songti SC,SimSun,serif;color:var(--blue);background:#17366c;font:16px var(--font)}
@@ -208,7 +211,14 @@ html,body{overflow-x:clip}
 @keyframes paperTurn25{from{opacity:.42;transform:scale(.962) rotate(-.82deg)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:no-preference){.arrive{animation-name:paperTurn25;animation-duration:.24s}}
 </style>
-<style>html{scroll-padding-bottom:68px}#paper{box-sizing:border-box;padding-bottom:58px}</style></head>
+<style>html{scroll-padding-bottom:68px}#paper{box-sizing:border-box;padding-bottom:58px}</style><style>
+@media(orientation:portrait) and (max-width:340px){#paper #stage{max-width:47svh}#playground{max-height:34svh}}
+@media(max-height:520px) and (orientation:landscape){
+ #paper footer{width:calc(94% - 193px);margin:0 0 0 3%!important;align-self:flex-start!important;justify-self:flex-start;min-width:0}
+ #read b{display:none}
+ #paper{padding-bottom:5px}
+}
+</style></head>
 <body data-series="yes" data-initial="11">
 <main id="paper">
 <header>
@@ -3155,7 +3165,18 @@ function paint25(c,id,t,clock=0,pointer=null,dry=false){
    c.restore()
    c.save()
    at25(c,hingeX,hingeY,(-.204+sw)*(1-act)+.043*jump+.03*act)
-   letter(688,456,545,0)
+   // The short cross stroke slips away from its ochre dry mark. When Geruo
+   // catches the post, it settles back on the bearing before the ground tips.
+   const escape35=1-e(.23,.52)
+   letter(688,456,545,0,(pen,j)=>{
+     if(j!==2||escape35<.001)return
+     pen.save();pen.globalAlpha*=escape35*.67
+     pen.strokeStyle='#b07936';pen.lineWidth=1.25;pen.setLineDash([3,2.4,2,1.8])
+     pen.beginPath();pen.moveTo(56,48);pen.lineTo(69,45);pen.lineTo(86,44);pen.stroke()
+     pen.restore()
+     pen.translate(10*escape35+2*jump,-9*escape35-1.6*jump)
+     at25(pen,56,48,-.087*escape35+.1*jump)
+   })
    c.restore()
    const reach=bump25(.008,.196,.495,.72),ang=(-.204+sw)*(1-act)+.043*jump+.03*act-sag
    const X=83,Y=-158-31*jump
@@ -3741,7 +3762,12 @@ function paint25(c,id,t,clock=0,pointer=null,dry=false){
 })();
 
 ;(()=>{
-const $=s=>document.querySelector(s),body=document.body,bk=$('#box'),page=$('#paper'),stage=$('#stage'),screen=$('#playground'),ctx=screen.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+const $=s=>document.querySelector(s),body=document.body,bk=$('#box'),page=$('#paper'),stage=$('#stage'),screen=$('#playground'),ctx=screen.getContext('2d'),motion=(function still35(){const media=matchMedia('(prefers-reduced-motion: reduce)'),state=new EventTarget()
+ Object.defineProperty(state,'matches',{get(){try{return media.matches||localStorage.getItem('gr33.still')==='1'}catch{return media.matches}}})
+ const notify=()=>{state.dispatchEvent(new Event('change'));state.onchange?.()}
+ document.addEventListener('gr35-motion',notify)
+ if(!document.querySelector('script[src*="thread.js"]'))media.addEventListener?.('change',notify)
+ return state})()
 if(cast25[0].id===1)cast25.push(cast25.shift())
 const master='<!doctype html>\n'+document.documentElement.outerHTML.replace(/<body data-series="(?:yes|no)" data-initial="\d+"/,'<body data-series="no" data-initial="@PAGE@"')
 const canvas=(w,h)=>{const q=document.createElement('canvas');q.width=w;q.height=h;const k=q.getContext('2d');k.lineCap=k.lineJoin='round';return k}
@@ -3848,6 +3874,10 @@ function owner(id){
  const k=cast25.findIndex(e=>e.id===+id)
  return k===-1?cast25.findIndex(e=>e.id===11):k
 }
+function letterMemo(){
+ if(document.body.dataset.series==='yes'&&location.protocol!=='blob:')try{sessionStorage.setItem('gr34-word',String(pageId))}catch{}
+}
+function lastLetter(){try{return sessionStorage.getItem('gr34-word')}catch{}}
 function activate(id,silent=false){
  clearSound()
  if(!silent){unlock();note('turn')}
@@ -3864,6 +3894,7 @@ function activate(id,silent=false){
  void stage.offsetWidth;stage.classList.add('arrive')
  draw(0)
  if(!silent)try{history.replaceState(null,'','#'+pageId)}catch{}
+ letterMemo()
 }
 function draw(seconds){
  ctx.clearRect(0,0,1100,830)
@@ -3886,7 +3917,19 @@ function begin(from=0){
    progress=1;note(words[8]);busy=false;stanza(true);draw(0)
  }
 }
-function frame(t){
+let frameId35=0
+ function pauseFrames35(){cancelAnimationFrame(frameId35);frameId35=0}
+ function restoreFrames35(){
+   if(document.hidden||document.documentElement.hasAttribute('data-program35')){pauseFrames35();return}
+   dirty=true
+   if(!frameId35)frameId35=requestAnimationFrame(frame)
+ }
+ document.addEventListener('visibilitychange',restoreFrames35)
+ document.addEventListener('gr34-menu',pauseFrames35)
+ document.addEventListener('gr34-resume',restoreFrames35)
+ window.addEventListener('pagehide',pauseFrames35)
+ window.addEventListener('pageshow',restoreFrames35)
+ function frame(t){
  if(!document.hidden&&!bk.open){
    if(busy){advance((t-run)/2150)}
    const dt=busy||grab?30:128
@@ -3894,7 +3937,7 @@ function frame(t){
      prevTime=t;draw(t/1000)
    }
  }
- requestAnimationFrame(frame)
+ frameId35=requestAnimationFrame(frame)
 }
 function go(){
  if(busy&&after){advance(1);return}
@@ -4053,7 +4096,10 @@ window.addEventListener('keydown',e=>{
  if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();go()}
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearSound();if(busy){progress=1;busy=false;stanza(true);dirty=true}}})
-paper();activate(location.hash.slice(1)||body.dataset.initial,true);requestAnimationFrame(frame)
+document.addEventListener('gr34-menu',()=>{clearSound();grab=null;if(busy){progress=1;busy=false;stanza(true);dirty=true}})
+document.addEventListener('gr35-hush',()=>{enabled=localStorage.getItem('gr33.hush')!=='1';if(!enabled)clearSound();$('#sound').setAttribute('aria-pressed',enabled);$('#sound span').textContent=enabled?'有声':'静音'})
+window.addEventListener('pagehide',clearSound)
+paper();activate(location.hash.slice(1)||(body.dataset.series!=='no'&&lastLetter())||body.dataset.initial,true);frameId35=requestAnimationFrame(frame)
 })()
 
 })()</script>

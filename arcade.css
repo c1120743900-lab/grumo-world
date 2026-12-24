@@ -1,0 +1,51 @@
+/* The theatre has a single hand-lettered ticket. Only its current hook is lit. */
+#room-play .toy33 {transform-origin:center;isolation:isolate;border:0;padding:0}
+#room-play .toy33 .paper34{display:none}
+#room-play.waiting34 .toy33 .paper34{position:absolute;inset:8% 2%;display:grid;place-items:center;color:var(--night);font:clamp(15px,min(2.4dvh,3.9vw),34px)/1.1 var(--hand);background:#ffdfa0 var(--paper);clip-path:polygon(3% 4%,97% 0,100% 91%,66% 95%,0 100%,4% 58%,0 34%);animation:ink34 .01s .25s both;pointer-events:none}
+#room-play.waiting34.plain34 .toy33 .paper34{animation:none}
+@keyframes ink34{0%{visibility:hidden}100%{visibility:visible}}
+#room-play .toy33 i {inset:2%;transform:none;transition:none;filter:drop-shadow(1px 4px 0 rgba(3,18,36,.43))}
+#room-play .toy33:is(:hover,:focus-visible,[aria-pressed=true]) i {filter:drop-shadow(1px 5px 0 rgba(1,11,27,.64))}
+#room-play .toy33 canvas{position:absolute;width:100%;height:100%;pointer-events:none;inset:0}
+#room-play .go33 {top:auto;left:auto;will-change:transform;min-height:44px;gap:0;display:flex;justify-content:center;position:absolute}
+#room-play .go33[hidden],#room-play .share33[hidden]{display:none}
+#room-play .punch33 {position:relative;isolation:isolate;justify-content:center;gap:5px;min-height:44px;padding:0 13px;color:#142b42;line-height:1.12;font:clamp(18px,min(1.72vw,3.3dvh),32px)/1.2 var(--hand);text-shadow:none}
+#room-play .punch33:before {content:"";position:absolute;z-index:-1;inset:3px 0;background:#ffe19a var(--paper);clip-path:polygon(0 7%,26% 3%,55% 6%,96% 0%,99% 7%,98% 60%,100% 98%,51% 94%,1% 100%,2% 72%)}
+#room-play .punch33:after{content:"";position:absolute;width:11px;height:8px;clip-path:polygon(42% 0,100% 97%,0 100%);background:#ffe19a;left:calc(var(--tip,50%) - 5px);top:-2px}
+#room-play .go33[data-above=true] .punch33:after{top:auto;bottom:-2px;transform:rotate(180deg)}
+#room-play .punch33 svg{width:.86em;height:.86em;color:#992920}
+#room-play .share33 {position:absolute;left:calc(var(--edge) + 114px);bottom:var(--floor);color:var(--cream);display:grid;place-items:center}
+#room-play .share33 svg{width:23px}
+#room-play .pick34 {position:absolute;left:50%;transform:translateX(-50%) rotate(-1deg);color:#ffdf98;white-space:nowrap;font:clamp(20px,3.45dvh,36px)/1.2 var(--hand);pointer-events:none}
+#room-play .index33{font-size:19px;min-width:98px}
+@media(max-aspect-ratio:21/20) {
+ #room-play .punch33{font-size:clamp(17px,5.2vw,26px);padding-inline:9px}
+ #room-play .pick34{font-size:clamp(20px,5.7vw,31px)}
+ #room-play .share33{bottom:max(66px,calc(var(--floor) + 52px));left:calc(var(--edge) + 2px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #room-play .pick34{display:none}
+ #room-play .punch33{font-size:17px;padding-inline:10px}
+}
+
+#room-play .go33 {align-items:center;position:absolute;z-index:4;top:0;left:0;isolation:isolate}
+#room-play .go33:before{position:absolute;inset:2px -1px;background:#ffdf90 var(--paper);z-index:-1;clip-path:polygon(1% 8%,28% 1%,54% 4%,98% 0,100% 35%,99% 99%,73% 94%,32% 100%,1% 96%,0 45%);content:""}
+#room-play .go33:after{content:"";position:absolute;inset:-6px 0;z-index:-1}
+#room-play .punch33:before{display:none}
+#room-play .punch33 {padding-right:9px;min-width:0}
+#room-play .go33 .share33{display:grid;position:relative;inset:auto;color:#213550;min-width:44px;height:44px;align-items:center;justify-content:center;padding:0 7px}
+#room-play .go33 .share33::before{content:"";position:absolute;top:11px;bottom:11px;left:0;border-left:1px dashed #56332c}
+#room-play .go33 .share33 svg{width:22px;height:22px}
+#room-play .go33 :focus-visible {outline:2px solid #0c2940;outline-offset:-3px}
+#room-play .toy33:focus-visible{outline:2px solid transparent}
+#room-play .toy33:focus-visible::after{content:"";position:absolute;inset:-2%;border-radius:52% 44% 52% 41%;transform:rotate(-7deg);border:3px solid #ffe9ac;box-shadow:0 0 0 1px #122738;pointer-events:none}
+#room-play .toy33:nth-child(2):focus-visible::after,#room-play .toy33:nth-child(3):focus-visible::after,#room-play .toy33:nth-child(6):focus-visible::after{border-radius:16% 10% 19% 9%}
+#room-play .toy33 canvas{inset:2%;width:96%;height:96%}
+#room-play.incoming35 .pick34{visibility:hidden}
+#room-play .index33 {bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:359px){#room-play .punch33{font-size:16px;padding-right:6px}#room-play .index33{font-size:16px}}
+@media(max-height:490px) and (orientation:landscape){#room-play .index33{bottom:max(4px,env(safe-area-inset-bottom))}}
+
+
+#room-play .toy33.hit35 i{clip-path:polygon(0 28%,100% 28%,100% 100%,0 100%)}
+#room-play .toy33[data-restore35]:focus-visible::after{display:none}

@@ -1,0 +1,7 @@
+/* The caption belongs in the dark seat / foreground, off the action. */
+#room-intro .arrival33 { cursor:pointer; border:0; padding:0 }
+#room-intro .prompt33 {top:87.2%; font-size:clamp(18px,2.12vw,31px);text-shadow:0 2px 2px #110b18}
+#room-intro .prompt33.lamp {top:86.2%; left:46%; color:#ffe5a6}
+#room-intro .prompt33:not(:empty) {animation:whisper34 .27s ease-out both}
+@keyframes whisper34{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce) {#room-intro .prompt33:not(:empty){animation:none}}

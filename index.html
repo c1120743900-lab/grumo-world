@@ -29,12 +29,77 @@
 <meta name="theme-color" content="#0b1e37">
 <meta name="description" content="格鲁替大家检查过了，今晚没有谁的角挡住银幕。">
 <link rel="icon" href="art/icon-192.png"><link rel="apple-touch-icon" href="art/icon-192.png"><link rel="manifest" href="world.webmanifest">
-<link rel="stylesheet" href="world.css?r=f5667e246">
+<meta name="grumo-release" content="36.1">
+<script>
+;(function(){
+ let scene=location.hash.slice(1)
+ if(!scene){try{scene=localStorage.getItem('gr33.visited')?'world':'intro'}catch{scene='intro'}}
+ if(scene!=='intro'&&scene!=='world'){
+   const hint=document.createElement('link')
+   hint.rel='preload';hint.as='script';hint.href='grumo36-15110c40ed83.js'
+   document.head.append(hint)
+   return
+ }
+ const ar=innerWidth/innerHeight
+ const name=ar<.52?'slim':ar<.66?'page':ar<.92?'book':ar<1.95?'wide':'flat'
+ const plate='art/entry35/'+scene+name+'.webp?r=361'
+ window.grPlate36={scene,plate,ar}
+ const hint=document.createElement('link')
+ hint.rel='preload';hint.as='image';hint.fetchPriority='high';hint.href=plate
+ document.head.append(hint)
+})()
+</script>
+<link rel="stylesheet" href="grumo36-a5ea850ec8e4.css">
 <script>window.GR={rooms:{}}</script>
-<script defer src="catalog.js?r=f5667e246"></script><script defer src="stage.js?r=f5667e246"></script><script defer src="world.js?r=f5667e246w2"></script>
-<script defer src="programme.js?r=f5667e246"></script><script defer src="updates/list.js"></script><script defer src="light.js?r=f5667e246"></script>
+<script defer src="updates/list.js"></script>
+<script defer fetchpriority="high" src="grumo36-b2475bccf36d.js"></script>
 </head>
-<body><main id="content">
+<body>
+<aside id="warm34" role="status" style="position:fixed;inset:0;text-align:center;background:#0e213a;color:#ffe4a0;z-index:130">
+<img id="warmPlate35" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">
+<button hidden type="button" id="warmSeat35" aria-label="轻拍格鲁，请他让一让" style="position:absolute;inset:0;background:none;border:0"></button>
+<button hidden id="warmSkip35" style="position:absolute;left:max(env(safe-area-inset-left),12px);top:max(env(safe-area-inset-top),10px);color:#ffedc8;background:#10253d;border:1px solid #b7a56d;border-radius:50%;padding:0 10px;height:44px;font:17px KaiTi,serif">跳过</button>
+<button class="ticket35" aria-label="打开全站目录" hidden id="warmDir35"></button>
+<span style="position:relative;top:44%;font-size:17px;padding:4px 8px;background:#0e213a;pointer-events:none" hidden>舞台还在准备。</span>
+<div style="position:absolute;bottom:7%;background:#0e213a;left:0;right:0;padding:12px" hidden><a href="" onclick="location.reload();return false">再试一次</a>　<a href="work/27/成果总览.html">打开作品集</a></div>
+</aside><script>
+const wait34=document.querySelector('#warm34')
+;(function(){
+ let scene=location.hash.slice(1)
+ if(!scene){try{scene=localStorage.getItem('gr33.visited')?'world':'intro'}catch{scene='intro'}}
+ const plate=wait34.querySelector('img'), text=wait34.querySelector('span')
+ const seat=document.querySelector('#warmSeat35'),skip=document.querySelector('#warmSkip35'),menu=document.querySelector('#warmDir35')
+ function relay(action){
+  if(!wait34.isConnected)return
+  window.entryIntent35=action
+  text.textContent=action==='seat'?'':action==='skip'?'去河岸…':'正在取节目单…'
+  if(action!=='seat')text.hidden=false
+  else {seat.style.cursor='wait';seat.style.background='rgba(14,33,58,.055)'}
+ }
+ seat.onclick=()=>relay('seat');skip.onclick=()=>relay('skip');menu.onclick=()=>relay('menu')
+ setTimeout(()=>{
+  if(!wait34.isConnected)return
+  menu.hidden=false
+  if(scene==='intro')skip.hidden=false
+  if(scene!=='intro'&&scene!=='world'){text.hidden=false;return}
+  const ar=innerWidth/innerHeight
+  const name=ar<.52?'slim':ar<.66?'page':ar<.92?'book':ar<1.95?'wide':'flat'
+  plate.onload=()=>{plate.hidden=false;seat.hidden=scene!=='intro';if(!window.entryIntent35)text.hidden=true}
+  plate.onerror=()=>text.hidden=false
+  plate.fetchPriority='high';plate.src=window.grPlate36?.scene===scene?window.grPlate36.plate:'art/entry35/'+scene+name+'.webp?r=361'
+ },0)
+ setTimeout(()=>{if(wait34.isConnected&&plate.hidden)text.hidden=false},600)
+})()
+let retry34=wait34.cloneNode(true)
+window.grumoRetry=()=>{
+ let panel=document.querySelector('dialog[open]');if(panel)panel.close()
+ const n=document.getElementById('warm34')||retry34
+ n.querySelector('span').hidden=false;n.querySelector('span').textContent='这页暂时没连上。';n.querySelectorAll('button').forEach(b=>b.hidden=true)
+ n.querySelector('div').hidden=false
+ if(!n.isConnected)document.body.append(n)
+}
+setTimeout(()=>{const a=document.querySelector('#warm34 div');if(a)a.hidden=false},5800)
+</script><main id="content">
 <section id="room-intro" hidden aria-label="最后一排"></section>
 <section id="room-world" hidden aria-label="散场以后的河岸"></section>
 <section id="room-map" hidden aria-label="世界地图"></section>
@@ -44,11 +109,10 @@
 <section id="room-shelf" hidden aria-label="夜读"></section>
 <section id="room-carry" hidden aria-label="行李房"></section>
 <section id="room-new" hidden aria-label="新到的作品"><div id="additions"></div></section>
-<section id="room-studio" hidden aria-label="后台"></section>
+<section id="room-studio" hidden aria-label="作品与合作"></section>
 </main>
 <nav aria-label="剧场票根"><button id="return" hidden aria-label="返回河岸"></button>
-<button id="directory" aria-label="打开目录" aria-haspopup="dialog">
-<svg viewBox="0 0 94 54" aria-hidden="true"><path d="M2 4L90 1 92 16Q81 24 93 34L91 50 4 53 2 35Q14 29 2 21Z" fill="#ffdb75" stroke="#191625" stroke-width="2.1"/><path d="M5 7L86 4M6 49L87 46M72 4l2 43M69 5l2 43" stroke="#b03324" fill="none" stroke-width="1.8" stroke-dasharray="15 2 8 1 3 2"/></svg><span>目录</span></button></nav>
+<button id="directory" class="ticket35" aria-label="打开全站目录" aria-haspopup="dialog"></button></nav>
 <dialog id="panel"><button class="cross" aria-label="关闭"></button><div id="view"></div></dialog>
 <div id="lastWatch" hidden></div><div id="notice" role="status"></div>
 <noscript><a href="work/27/成果总览.html">打开格鲁莫作品集</a></noscript></body></html>

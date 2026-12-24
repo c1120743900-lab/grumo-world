@@ -1,0 +1,23 @@
+/* One printable ticket. The torn edge may tilt, the strokes never do. */
+body button.ticket35,body[data-room] #directory.ticket35{all:unset;position:fixed;z-index:100;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:88px;height:48px;cursor:pointer;touch-action:manipulation}
+button.ticket35::before,button.ticket35::after{content:'';display:block;position:absolute;pointer-events:none}
+button.ticket35::before{inset:2px 4px;background:center/contain no-repeat url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2088%2048%22%3E%3Cpath%20fill%3D%22%23ffdf8b%22%20stroke%3D%22%23191c29%22%20stroke-width%3D%222%22%20d%3D%22M2%204%2086%202l.3%2015Q76%2024%2086%2031L85%2045%202%2046%201%2032Q11%2025%202%2019Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a34a29%22%20stroke-width%3D%221.35%22%20d%3D%22M6%207%2082%205M6%2043l76-1M68%204v4m0%203v4m0%203v3m0%204v4m0%203v4m0%203v5%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a34a29%22%20stroke-width%3D%221%22%20d%3D%22m75%2015%201%206%205%201-4%202%202%205-4-3-3%204%201-6-3-2%204-1Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23b45d31%22%20stroke-opacity%3D%22.35%22%20stroke-dasharray%3D%224%205%207%2022%201%203%22%20d%3D%22M7%2010l60-2M13%2040l55-2M5%2042l55-2M6%2035l58%202M4%2012h58%22%2F%3E%3Cpath%20stroke%3D%22%23fff7ce%22%20stroke-width%3D%221%22%20stroke-dasharray%3D%225%2010%201%2012%22%20d%3D%22M7%2033l57-5M10%2022l57-8M5%2014l57-3M11%2028l42-5M6%2037l60-2%22%2F%3E%3C%2Fsvg%3E%0A")}
+button.ticket35::after{left:16px;top:14px;width:42px;height:20px;background:center/contain no-repeat url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2046%2022%22%3E%0A%3Cg%20fill%3D%22%23321d23%22%3E%0A%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M4%203.3Q3.8%201.4%206.5%202.6L16%201.5Q19.8%202%2018%205L17.9%2019Q17.5%2022%2015.1%2019.2L7%2019.7Q5.5%2022.4%204.6%2019L4%203.3ZM6.8%204.4L7%208Q13%206.4%2014.6%207.6Q15.3%208.6%2013%209L7%209.6%207%2012.8Q14%2010.5%2014.7%2012.8L13%2013.5%207.1%2014.3%207.1%2018%2015.3%2017.3%2015.6%203.4Z%22%2F%3E%0A%3Cpath%20d%3D%22M28%203Q28%202%2030%202L39%201.2Q42%202%2040.3%204.6L39%208%2043%207.7Q46%209.3%2042.5%209.6L26%2010.6Q22%2010.4%2023.6%208.8L36.7%208.2%2037%206.4Q26%208.1%2029%205.5L37.5%204.9%2037.9%203Q29%204.7%2028%203ZM32.1%2010.3Q34%208.4%2035%2010.6L35.3%2018Q35%2023.6%2029.1%2017.6L32.7%2018ZM26%2011.8Q25.4%2010%2030%2012.3Q31.4%2016%2028%2013.9ZM24.4%2017.7Q22.7%2016.2%2026%2016L32.2%2013.6Q33.4%2014.7%2026.2%2018.3ZM35.6%2013.4Q35%2012%2036.5%2012.6L39.6%2010Q43%2010.9%2038.2%2013.6L44.2%2016.7Q46%2019.1%2042.8%2018.9Q38%2016.8%2035.6%2013.4Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%0A")}
+button.ticket35:active::before{transform:translateY(2px)}
+button.ticket35:active::after{top:16px}
+body button.ticket35:focus-visible,body[data-room] #directory.ticket35:focus-visible{outline:2px solid #fff6c6;outline-offset:2px;box-shadow:0 0 0 5px #153456}
+@media(hover:hover){button.ticket35:hover::before{rotate:-2deg}}
+#panel.directory .jump a{position:relative}
+#panel.directory .jump a:hover,#panel.directory .jump a[aria-current]{color:#262231}
+#panel.directory .jump a:hover span{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#983720}
+#panel.directory .jump a[aria-current]:after{content:'';width:9px;height:9px;flex:none;background:#15243b;border-radius:65% 44% 54% 44%;border:2px solid #fff2cc;box-shadow:0 0 0 1px #862f25;margin-left:1px}
+#panel.directory .jump a:active{translate:0 2px}
+#panel.directory .jump a:focus-visible{outline:2px solid #063654;outline-offset:0;border-radius:4% 9% 3% 8%}
+#panel.directory .jump a{white-space:nowrap;gap:6px}
+#panel.directory .pad .clear35{color:#79291c;text-decoration:underline;min-height:44px;font:16px var(--read)}
+@media(max-width:359px){#panel.directory .jump a{font-size:18px;gap:4px}}
+@media(min-width:970px){body[data-room] #directory.ticket35,body button.ticket35{right:18px;top:14px}}
+
+
+/* Inline copies are built from ticket-ink.svg and ticket-paper.svg. */
+#warm34 button[hidden]{display:none!important}
